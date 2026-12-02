@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030b16">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="세포와 오가노이드 기술을 바탕으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업.">
+<title>레트로셀랩바이오 | 재생의료 · 정밀항암 · 셀뱅킹</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<style>
+:root{
+  /* Layout: full-bleed cinematic bands alternate with a 1240px paper column; hairlines carry structure, not cards */
+  /* palette: deep navy + mint + teal only. teal = accent on light grounds, mint / teal-soft = accent on dark grounds */
+  --night:#030b16; --navy:#06192b; --navy-2:#0a2438; --paper:#05121d; --mist:#0a1c2a;
+  --ink:#e6f1f3; --muted:#9ab3bd; --line:rgba(150,210,215,.15); --rule:rgba(150,210,215,.38); --line-dark:rgba(150,220,220,.17); --on-dark:#e6f3f4; --on-dark-muted:#9bb8c2;
+  --teal:#3cc0b4; --teal-deep:#0b4552; --teal-tint:#0f2a31; --mint:#79e5cc; --teal-soft:#86d7cf;
+  --display:'Jost','Noto Sans KR',system-ui,sans-serif; --body:'Noto Sans KR','Jost',system-ui,-apple-system,'Malgun Gothic',sans-serif; --serif:'Noto Serif KR','Jost',Georgia,serif;
+  --wrap:1240px; --gutter:clamp(20px,4.4vw,64px); --header-h:88px; --ease:cubic-bezier(.22,.61,.36,1);
+  --img-hero:url(assets/hero-digital-twin.webp); --img-organoid:url(assets/organoid-nk.webp); --img-msc:url(assets/msc-cells.webp); --img-twin:url(assets/twin-platform.webp); --img-cellbank:url(assets/cellbank.jpg);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85;font-weight:400;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{width:min(100% - var(--gutter)*2,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:var(--night);padding:12px 18px;font-size:14px}
+.skip:focus{top:12px}
+
+/* preview notice + header */
+.preview{background:var(--night);color:var(--teal-soft);font:500 10.5px/1.4 var(--display);letter-spacing:.3em;text-align:center;padding:9px 16px}
+.site-header{position:sticky;top:0;z-index:60;height:var(--header-h);margin-bottom:calc(var(--header-h)*-1);color:#fff}
+.site-header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,11,20,.62),rgba(4,11,20,0));transition:background .45s,box-shadow .45s;pointer-events:none}
+.site-header.is-scrolled::before,.site-header:has(.gnb:hover)::before,.site-header:has(.gnb:focus-within)::before,html.nav-open .site-header::before{background:rgba(4,11,20,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-dark)}
+.bar{position:relative;height:100%;display:flex;align-items:center;gap:20px}
+.brand{position:relative;z-index:3;flex:none;display:block}
+.brand img{width:178px;height:auto}
+.gnb{margin-left:auto;height:100%}
+.gnb-top{display:flex;height:100%}
+.gnb-top>li{position:relative;height:100%;display:flex;align-items:center}
+.gnb-top>li>a{position:relative;display:flex;align-items:center;height:100%;padding:0 clamp(14px,1.9vw,28px);font:500 13px/1 var(--display);letter-spacing:.22em;color:rgba(255,255,255,.88);transition:color .3s}
+.gnb-top>li>a::after{content:'';position:absolute;left:clamp(14px,1.9vw,28px);right:clamp(14px,1.9vw,28px);bottom:27px;height:1px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.gnb-top>li:hover>a,.gnb-top>li:focus-within>a{color:#fff}
+.gnb-top>li:hover>a::after,.gnb-top>li:focus-within>a::after{transform:scaleX(1)}
+.gnb-sub{position:absolute;top:100%;left:clamp(14px,1.9vw,28px);z-index:2;display:grid;gap:13px;padding-top:30px;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .45s var(--ease),visibility .3s}
+.gnb-sub .cap{font:500 11px/1.4 var(--display);letter-spacing:.24em;color:var(--teal-soft);margin-bottom:6px}
+.gnb-sub a{font-size:14.5px;line-height:1.5;color:rgba(233,241,241,.7);transition:color .25s}
+.gnb-sub a:hover,.gnb-sub a:focus-visible{color:var(--mint)}
+.gnb-panel{position:absolute;left:0;right:0;top:100%;z-index:1;height:0;overflow:hidden;background:rgba(4,11,20,.96);border-bottom:1px solid transparent;transition:height .5s var(--ease),border-color .3s}
+.gnb:hover .gnb-panel,.gnb:focus-within .gnb-panel{height:262px;border-color:var(--line-dark)}
+.gnb:hover .gnb-sub,.gnb:focus-within .gnb-sub{opacity:1;visibility:visible;transform:none}
+.lang{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin-left:8px}
+.lang i{width:1px;height:11px;background:rgba(255,255,255,.3)}
+.lang-btn{background:none;border:0;padding:8px 2px;font:500 12px/1 var(--display);letter-spacing:.2em;color:rgba(255,255,255,.5);transition:color .25s}
+.lang-btn.is-active,.lang-btn:hover{color:#fff}
+.nav-toggle{position:relative;z-index:3;display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;align-items:center;justify-content:center}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:24px;height:1px;background:#fff;transition:transform .35s var(--ease),background .2s}
+.nav-toggle span{position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0}
+.nav-toggle span::before{top:-8px}.nav-toggle span::after{top:8px}
+html.nav-open .nav-toggle span{background:transparent}
+html.nav-open .nav-toggle span::before{transform:translateY(8px) rotate(45deg)}
+html.nav-open .nav-toggle span::after{transform:translateY(-8px) rotate(-45deg)}
+
+/* shared pieces */
+.label{display:flex;align-items:center;gap:16px;font:500 12px/1.4 var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
+.label::before{content:'';flex:none;width:44px;height:1px;background:currentColor}
+.label b{font-weight:500;color:var(--ink);letter-spacing:.2em}
+.on-dark .label{color:var(--teal-soft)}.on-dark .label b{color:#fff}
+.title{font-family:var(--serif);font-weight:300;font-size:clamp(29px,3.5vw,50px);line-height:1.42;letter-spacing:-.03em;margin-top:26px}
+.title span{color:var(--teal)}
+.on-dark .title span{color:var(--mint)}
+:lang(en) .title{font-family:var(--display);font-weight:300;line-height:1.2;letter-spacing:-.015em}
+.section{padding:clamp(84px,10vw,156px) 0}
+.split-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,110px);align-items:end}
+.intro{color:var(--muted);font-size:15.5px;line-height:1.95}
+.on-dark{color:var(--on-dark)}.on-dark .intro{color:var(--on-dark-muted)}
+.btn{display:inline-flex;align-items:center;gap:22px;min-height:54px;padding:14px 26px 14px 28px;border:1px solid currentColor;background:transparent;font-size:14px;font-weight:500;letter-spacing:.01em;line-height:1.3;transition:background .35s,color .35s,border-color .35s}
+.arr{position:relative;flex:none;width:26px;height:1px;background:currentColor;transition:width .35s var(--ease)}
+.arr::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr,.more:hover .arr,a:hover>.more .arr{width:40px}
+.btn-light{color:#fff;border-color:rgba(255,255,255,.6)}.btn-light:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn-mint{background:var(--mint);border-color:var(--mint);color:#04212a}.btn-mint:hover{background:#fff;border-color:#fff}
+.btn-ink{color:var(--ink)}.btn-ink:hover{background:var(--ink);color:var(--paper)}
+.btn-solid{background:var(--mint);border-color:var(--mint);color:#04212a}.btn-solid:hover{background:#fff;border-color:#fff}
+.more{display:inline-flex;align-items:center;gap:16px;font:500 12px/1 var(--display);letter-spacing:.32em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 10.5px/1 var(--display);letter-spacing:.14em;padding:7px 10px;border:1px solid var(--line);color:var(--muted)}
+html.js [data-reveal].is-in{animation:rise 1s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(700px,100vh,1000px);padding-bottom:150px;background:var(--navy);color:#fff;overflow:hidden}
+.scenes{position:absolute;inset:0;z-index:-2}
+.scene{position:absolute;inset:0;background-size:cover;background-position:66% 38%;opacity:0;transition:opacity 1.8s ease}
+.scene.is-active{opacity:1;animation:kenburns 14s ease-out both}
+.s1{background-image:var(--img-hero)}.s2{background-image:var(--img-organoid);background-position:70% 50%}.s3{background-image:var(--img-msc);background-position:62% 50%}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,11,20,.95) 0%,rgba(4,11,20,.8) 28%,rgba(4,11,20,.28) 60%,rgba(4,11,20,.08) 100%),linear-gradient(0deg,rgba(4,11,20,.92) 0%,rgba(4,11,20,0) 36%)}
+.hero-body{padding:calc(var(--header-h) + 76px) 0 64px}
+.hero-copy{max-width:680px}
+.eyebrow{display:flex;align-items:center;gap:16px;font:500 12px/1.5 var(--display);letter-spacing:.3em;color:var(--teal-soft)}
+.eyebrow::before{content:'';flex:none;width:44px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.1vw,76px);line-height:1.27;letter-spacing:-.03em;margin:30px 0 30px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+:lang(en) .hero h1{font-family:var(--display);font-weight:200;font-size:clamp(38px,5.2vw,78px);line-height:1.1;letter-spacing:-.015em}
+.hero-desc{max-width:520px;font-size:clamp(15px,1.25vw,17.5px);line-height:1.95;font-weight:300;color:rgba(233,241,241,.8)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:42px}
+.tlink{display:inline-flex;align-items:center;gap:14px;padding:8px 0;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .3s,color .3s}
+.tlink:hover{border-color:var(--mint);color:var(--mint)}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.motto{font:400 11px/1.6 var(--display);letter-spacing:.3em;color:rgba(255,255,255,.6)}
+.motto small{display:block;font-size:11px;letter-spacing:.06em;font-style:italic;font-weight:300;color:rgba(255,255,255,.46);margin-top:6px}
+.scene-nav{display:flex;gap:clamp(14px,2vw,30px)}
+.scene-nav button{position:relative;min-width:clamp(96px,12vw,172px);padding:16px 0 0;background:none;border:0;text-align:left;font:500 11px/1.5 var(--display);letter-spacing:.22em;color:rgba(255,255,255,.46);transition:color .4s}
+.scene-nav button::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.24)}
+.scene-nav button i{position:absolute;left:0;top:0;width:0;height:1px;background:var(--mint)}
+.scene-nav button.is-active{color:#fff}
+.scene-nav button.is-active i{width:100%;transition:width 7s linear}
+.scene-nav button span{color:var(--mint);margin-right:10px}
+
+/* about */
+.about{padding-top:clamp(56px,7vw,104px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,124px);align-items:start}
+.lead{font-size:clamp(18px,1.65vw,22.5px);line-height:1.8;font-weight:500;letter-spacing:-.025em}
+.about-copy{padding-top:clamp(0px,4vw,62px)}
+.about-copy .intro{margin-top:22px}
+.quote{position:relative;margin-top:46px;padding:32px 0 0 54px;border-top:1px solid var(--line);font:italic 300 clamp(20px,2vw,27px)/1.5 var(--display);color:var(--mint)}
+.quote::before{content:'\201C';position:absolute;left:0;top:22px;font:300 64px/1 var(--display);color:var(--teal)}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(60px,8vw,116px);border-top:1px solid var(--rule)}
+.value{padding:36px clamp(18px,2.6vw,40px) 4px}
+.value:first-child{padding-left:0}
+.value+.value{border-left:1px solid var(--line)}
+.value .n{font:200 46px/1 var(--display);color:var(--teal)}
+.value h3{font:400 23px/1.3 var(--display);letter-spacing:.005em;margin:24px 0 10px}
+.value p{color:var(--muted);font-size:15px;line-height:1.85}
+
+/* business pillars */
+.business{background:var(--mist)}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(48px,6vw,84px)}
+.pillar{background:var(--paper);display:flex;flex-direction:column}
+.pillar-art{position:relative;aspect-ratio:21 / 10;background-size:cover}
+.pillar-art.a-onc{background-image:var(--img-organoid);background-position:60% 50%}
+.pillar-art.a-msc{background-image:var(--img-msc);background-position:60% 50%}
+.pillar-art::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,11,20,.72),rgba(4,11,20,0) 60%)}
+.pillar-art span{position:absolute;left:clamp(22px,3vw,40px);bottom:22px;z-index:1;font:500 11.5px/1 var(--display);letter-spacing:.28em;color:#fff}
+.pillar-head{padding:34px clamp(22px,3vw,40px) 30px}
+.pillar-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.3vw,33px);line-height:1.38;letter-spacing:-.03em}
+:lang(en) .pillar-head h3{font-family:var(--display);letter-spacing:-.01em;line-height:1.22}
+.pillar-head p{margin-top:10px;color:var(--muted);font-size:15px}
+.platforms{padding:0 clamp(22px,3vw,40px) 12px}
+.platforms>li{padding:28px 0 30px;border-top:1px solid var(--line)}
+.over{font:500 10.5px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.platforms h4{display:flex;align-items:center;gap:12px;font:400 27px/1.2 var(--display);letter-spacing:-.005em;margin:10px 0 10px}
+.concept{font:500 10px/1 var(--display);letter-spacing:.2em;padding:6px 9px;border:1px solid var(--teal);color:var(--teal)}
+.platforms p{color:var(--muted);font-size:14.5px;line-height:1.85}
+.platforms .tags{margin-top:16px}
+.pillar-flow{margin:auto clamp(22px,3vw,40px) clamp(22px,3vw,40px);padding:26px 28px 28px;background:var(--mist)}
+.pillar-flow ol{display:grid;gap:0;counter-reset:none}
+.pillar-flow li{position:relative;display:flex;align-items:baseline;gap:16px;padding:9px 0;font-size:14.5px;font-weight:500}
+.pillar-flow .step-n{font:400 12px/1 var(--display);letter-spacing:.14em;color:var(--teal)}
+.pillar-flow .more{margin-top:20px;color:var(--ink);letter-spacing:.04em;font:500 13.5px/1.3 var(--body)}
+
+/* precision-msc */
+.status{margin-top:22px;padding:14px 18px;border-left:2px solid var(--teal);background:var(--teal-tint);font-size:13.5px;font-weight:500;line-height:1.7;color:var(--on-dark)}
+.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+.workflow li{padding:30px clamp(16px,2vw,30px) 34px}
+.workflow li:first-child{padding-left:0}
+.workflow li+li{border-left:1px solid var(--line)}
+.workflow .n{font:200 40px/1 var(--display);color:var(--teal)}
+.workflow h3{font:400 21px/1.3 var(--display);margin:22px 0 10px}
+.workflow p{font-size:14.5px;color:var(--muted);line-height:1.85}
+.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(20px,3vw,36px)}
+.focus-grid article{display:flex;flex-direction:column;padding:32px clamp(22px,2.4vw,34px) 30px;background:var(--mist);border:1px solid var(--line);color:var(--on-dark)}
+.focus-grid small{font:500 10.5px/1 var(--display);letter-spacing:.28em;color:var(--teal-soft)}
+.focus-grid h3{font:400 23px/1.3 var(--display);margin:20px 0 12px;color:#fff}
+.focus-grid p{font-size:14.5px;line-height:1.85;color:var(--on-dark-muted)}
+.focus-grid .readout{margin-top:auto;padding-top:26px;font:500 10.5px/1.7 var(--display);letter-spacing:.18em;color:var(--mint)}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px);padding:clamp(26px,3vw,40px) clamp(22px,3.2vw,46px);background:var(--mist);border-top:1px solid var(--teal)}
+.summary strong{display:block;font-size:18px;font-weight:500;letter-spacing:-.02em}
+.summary p{margin-top:10px;font-size:14.5px;color:var(--muted);max-width:60em}
+.disclaimer{margin-top:20px;font-size:12.5px;line-height:1.9;color:#7f99a4}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,7vw,120px);align-items:start}
+.contact .intro{margin-top:24px;font-size:16px}
+.contact .note{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#7f99a4;max-width:30em}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,2.4vw,34px)}
+.field{display:block}.field.full{grid-column:1 / -1}
+.field>span{display:block;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;margin-top:6px;padding:11px 0 12px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;font-size:15.5px;color:var(--ink);transition:border-color .25s}
+.field textarea{resize:vertical;min-height:120px;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:#6f8b97}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--teal);box-shadow:0 1px 0 var(--teal)}
+.form .btn{justify-content:space-between;width:100%}
+.form-status{min-height:22px;font-size:13.5px;color:var(--teal)}
+
+/* footer */
+.site-footer{background:var(--night);color:var(--on-dark-muted);font-size:13.5px}
+.f-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:clamp(36px,6vw,110px);padding:clamp(56px,6vw,88px) 0 clamp(40px,5vw,64px)}
+.f-brand img{width:178px;height:auto}
+.f-brand p{margin-top:22px;font:300 15px/1.7 var(--display);letter-spacing:.02em;color:var(--on-dark)}
+.f-brand .loc{margin-top:14px;font:400 13px/1.8 var(--body);color:var(--on-dark-muted)}
+.sitemap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.sitemap h3{font:500 12px/1 var(--display);letter-spacing:.24em;color:#fff;margin-bottom:18px}
+.sitemap li{margin-top:10px}
+.sitemap a{transition:color .25s}.sitemap a:hover{color:var(--mint)}
+.f-legal{padding:26px 0;border-top:1px solid var(--line-dark);font-size:12.5px;line-height:1.9}
+.f-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:22px 0 30px;border-top:1px solid var(--line-dark);font-size:12px}
+.f-bottom a{font:500 11px/1 var(--display);letter-spacing:.26em;color:var(--on-dark)}
+.to-top{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(4,11,20,.82);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility .35s,background .3s}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--teal)}
+
+/* responsive */
+@media (max-width:1180px){
+  :root{--header-h:76px}
+  .nav-toggle{display:flex}
+  .lang{margin-left:auto}
+  .gnb{position:fixed;inset:0;z-index:-1;height:auto;margin:0;padding:calc(var(--header-h) + 60px) var(--gutter) 48px;background:var(--night);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease),visibility .35s}
+  html.nav-open{overflow:hidden}
+  html.nav-open .gnb{opacity:1;visibility:visible;transform:none}
+  .gnb-top{flex-direction:column;height:auto}
+  .gnb-top>li{display:block;height:auto;padding:22px 0;border-bottom:1px solid var(--line-dark)}
+  .gnb-top>li>a{height:auto;padding:0;font-size:19px;letter-spacing:.18em}
+  .gnb-top>li>a::after{display:none}
+  .gnb-sub{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px;opacity:1;visibility:visible;transform:none;white-space:normal}
+  .gnb-sub .cap{width:100%;margin-bottom:0}
+  .gnb-panel{display:none}
+}
+@media (max-width:860px){
+  .split-head,.about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .about-copy{padding-top:0}
+  .hero{min-height:0;padding-bottom:0}
+  .hero-body{padding-bottom:48px}
+  .hero-foot{padding-bottom:30px}
+  .motto{display:none}
+  .scene-nav{width:100%}.scene-nav li{flex:1}.scene-nav button{min-width:0;width:100%;font-size:10px;letter-spacing:.14em}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .values,.focus-grid{grid-template-columns:minmax(0,1fr)}
+  .value{padding:28px 0 26px}.value+.value{border-left:0;border-top:1px solid var(--line)}
+  .workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow li{padding:26px 18px 28px 0}.workflow li+li{border-left:0}
+  .workflow li:nth-child(n+3){border-top:1px solid var(--line)}
+  .summary{grid-template-columns:minmax(0,1fr)}
+  .f-top{grid-template-columns:minmax(0,1fr)}
+  .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .preview{font-size:9px;letter-spacing:.18em}
+  .brand img{width:148px}
+  .hero-body{padding-top:calc(var(--header-h) + 48px)}
+  .hero-cta .btn{width:100%;justify-content:space-between}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .workflow{grid-template-columns:minmax(0,1fr)}
+  .workflow li+li{border-top:1px solid var(--line)}
+  .scene-nav button{font-size:0;padding-top:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+}
+.sitemap{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* page view: one menu page at a time (hash routing in site.js; without JS every section shows) */
+html.js [data-page]:not(.is-page){display:none}
+html.js:not(.ready){scroll-behavior:auto}
+.section.alt{background:var(--mist)}
+.title.sm{font-size:clamp(26px,2.8vw,40px)}
+.tbd{display:inline-block;padding:1px 8px;border:1px dashed var(--teal);background:rgba(60,192,180,.08);color:var(--teal);font-size:12.5px;font-weight:500;line-height:1.7;letter-spacing:0}
+.on-dark .tbd{border-color:var(--teal-soft);color:var(--teal-soft);background:transparent}
+
+/* header: Korean top labels, header CTA, mega menu columns that wrap inside their own track */
+.gnb-top>li>a{padding:0 clamp(10px,1.4vw,22px)}
+.gnb-top>li>a::after{left:clamp(10px,1.4vw,22px);right:clamp(10px,1.4vw,22px)}
+:lang(ko) .gnb-top>li>a{font:500 15px/1 var(--body);letter-spacing:.02em}
+:lang(en) .gnb-top>li>a{font-size:12px;letter-spacing:.12em}
+.gnb-top>li{min-width:clamp(96px,8.4vw,122px)}
+.gnb-sub{left:clamp(10px,1.4vw,22px);width:calc(100% - clamp(10px,1.4vw,22px) - 6px);gap:10px;white-space:normal}
+.gnb-sub a{display:block;font-size:14px;line-height:1.45}
+.gnb:hover .gnb-panel,.gnb:focus-within .gnb-panel{height:var(--panel-h,300px)}
+.gnb-top>li.is-current>a{color:#fff}
+.gnb-top>li.is-current>a::after{transform:scaleX(1)}
+:lang(ko) .more{font:500 14px/1.3 var(--body);letter-spacing:.01em}
+:lang(ko) .sub-h{font:500 14px/1.4 var(--body);letter-spacing:.02em}
+:lang(ko) .target dt,:lang(ko) .meta dt{font:500 12.5px/1.4 var(--body);letter-spacing:.02em}
+.hdr-cta{position:relative;z-index:3;flex:none;display:inline-flex;align-items:center;min-height:38px;margin-left:6px;padding:0 16px;border:1px solid rgba(255,255,255,.5);font-size:13px;font-weight:500;color:#fff;transition:background .3s,color .3s,border-color .3s}
+.hdr-cta:hover{background:var(--mint);border-color:var(--mint);color:#04212a}
+
+/* page banners + in-page tabs */
+.page-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(380px,50vh,500px);padding-top:calc(var(--header-h) + 56px);background:var(--navy) var(--ph-img,none) center/cover no-repeat;color:#fff;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,11,20,.94) 0%,rgba(4,11,20,.78) 38%,rgba(4,11,20,.35) 100%),linear-gradient(0deg,rgba(4,11,20,.85) 0%,rgba(4,11,20,0) 55%)}
+.page-hero>.wrap{padding-bottom:44px}
+.page-title{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,60px);line-height:1.25;letter-spacing:-.03em;margin-top:22px}
+:lang(en) .page-title{font-family:var(--display);font-weight:200;letter-spacing:-.015em}
+.page-sub{margin-top:14px;max-width:40em;font-size:clamp(15px,1.3vw,17.5px);font-weight:300;color:rgba(233,241,241,.84)}
+.crumb{display:flex;gap:12px;margin-top:24px;font:500 11.5px/1.4 var(--display);letter-spacing:.24em;color:var(--on-dark-muted)}
+.crumb a{color:var(--on-dark-muted);transition:color .3s}.crumb a:hover{color:#fff}
+.crumb span{opacity:.5}
+.subnav{border-top:1px solid var(--line-dark);background:rgba(4,11,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;padding:17px 16px 15px;border-bottom:2px solid transparent;font-size:14px;color:var(--on-dark-muted);transition:color .25s,border-color .25s}
+.subnav a:first-child{padding-left:0}
+.subnav a:hover{color:#fff;border-color:var(--mint)}
+.ph-company{--ph-img:var(--img-hero)}.ph-oncology{--ph-img:var(--img-organoid)}.ph-regeneration{--ph-img:var(--img-msc)}.ph-rnd{--ph-img:var(--img-twin)}
+.ph-cellbank{--ph-img:var(--img-cellbank);background-position:62% 38%}
+.ph-news{background-image:linear-gradient(120deg,var(--night),var(--navy-2))}
+
+/* home: three businesses */
+.biz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(44px,5vw,72px)}
+.biz{display:flex;flex-direction:column;background:var(--mist)}
+.biz .pillar-art{aspect-ratio:16 / 10}
+.pillar-art.a-cb{background:var(--img-cellbank) 74% 66% / 150% var(--navy)}
+.biz-body{display:flex;flex-direction:column;flex:1;padding:30px clamp(22px,2.4vw,34px) 34px}
+.biz-body h3{font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.2vw,31px);letter-spacing:-.03em;line-height:1.35}
+.biz-body p{margin:12px 0 0;color:var(--muted);font-size:15px}
+.biz-body .more{margin-top:auto;padding-top:28px;color:var(--ink)}
+
+/* home: shared foundation */
+.foundation{background:var(--navy)}
+.found-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--line-dark)}
+.found-grid li{padding:34px clamp(16px,2vw,30px) 6px 0}
+.found-grid li+li{padding-left:clamp(16px,2vw,30px);border-left:1px solid var(--line-dark)}
+.found-grid svg{display:block;width:40px;height:40px;color:var(--mint)}
+.found-grid h3{margin:22px 0 8px;font-size:19px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.found-grid p{font-size:14.5px;color:var(--on-dark-muted)}
+
+/* home: central message band */
+.statement{background:linear-gradient(120deg,var(--navy) 0%,var(--teal-deep) 100%);color:#eaf6f7;padding:clamp(64px,8vw,116px) 0}
+.statement p.say{margin-top:26px;max-width:22em;font-family:var(--serif);font-weight:300;font-size:clamp(25px,3vw,42px);line-height:1.5;letter-spacing:-.03em}
+.statement p.say span{color:var(--mint)}
+
+/* two-column lists */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,64px)}
+.sub-h{padding-bottom:16px;border-bottom:1px solid var(--rule);font:500 12px/1.4 var(--display);letter-spacing:.26em;color:var(--teal)}
+.rows li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows .n{font:300 22px/1.3 var(--display);color:var(--teal)}
+.rows strong{display:block;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.rows p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.duo-foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 30px}
+.duo-foot .more{color:var(--ink)}
+
+/* audience cards */
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(40px,5vw,64px)}
+.aud a{display:flex;flex-direction:column;gap:10px;min-height:230px;padding:30px clamp(22px,2.4vw,32px);border:1px solid var(--line);background:var(--mist);transition:border-color .3s}
+.aud a:hover{border-color:var(--teal)}
+.aud h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.aud p{font-size:14.5px;color:var(--muted)}
+.aud .more{margin-top:auto;padding-top:16px;color:var(--ink)}
+
+/* body copy blocks */
+.copy{display:grid;gap:16px;max-width:44em}
+.copy p{font-size:16px;line-height:1.95;color:var(--muted)}
+.points{display:grid;gap:10px;margin-top:20px}
+.points li{position:relative;padding-left:22px;font-size:15px;line-height:1.8}
+.points li::before{content:'';position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--teal)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:18px 20px 18px 0}
+.meta div+div{padding-left:20px;border-left:1px solid var(--line)}
+.meta dt{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.meta dd{margin:8px 0 0;font-size:14.5px;font-weight:500;line-height:1.7}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(14px,1.6vw,22px);margin-top:clamp(40px,5vw,64px)}
+.chain li{padding-top:20px;border-top:1px solid var(--rule)}
+.chain .step-n{font:400 12px/1 var(--display);letter-spacing:.16em;color:var(--teal)}
+.chain strong{display:block;margin-top:10px;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.chain p{margin-top:6px;font-size:14px;color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.trio article{padding:28px clamp(20px,2.2vw,30px) 30px;background:var(--mist);border-top:2px solid var(--teal)}
+.trio small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.trio h3{margin:12px 0 8px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.trio p{font-size:14.5px;color:var(--muted)}
+.trio .points{margin-top:12px}.trio .points li{font-size:14.5px}
+.notice{margin-top:clamp(28px,3vw,40px);padding:24px clamp(20px,2.6vw,34px);background:var(--teal-tint);border-left:2px solid var(--teal);color:var(--on-dark-muted)}
+.notice strong{display:block;font-size:15.5px;font-weight:500;color:var(--ink)}
+.notice p{margin-top:8px;font-size:14.5px}
+.notice .points li{font-size:14.5px}.notice .points li::before{background:var(--teal)}
+.split2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.split2 article{padding:30px clamp(22px,2.6vw,36px);background:var(--mist);border:1px solid var(--line)}
+.split2 small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.split2 h3{margin:12px 0 4px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.split2 p{font-size:14.5px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,3vw,40px)}
+
+/* company */
+.values.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.person{background:var(--mist);border:1px solid var(--line)}
+.person .ph{display:grid;place-items:center;aspect-ratio:4 / 3;background:repeating-linear-gradient(135deg,#0c2131 0 10px,#0a1c2a 10px 20px);font:500 11px/1 var(--display);letter-spacing:.24em;color:#6f8b97}
+.person .pb{padding:24px clamp(20px,2.2vw,28px) 28px}
+.person small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.person dl{display:grid;gap:10px;margin:14px 0 0}
+.person dt{font-size:12.5px;font-weight:500;color:var(--muted)}
+.person dd{margin:2px 0 0}
+.facts{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;font-weight:500;color:var(--muted)}
+.facts dd{margin:0;font-size:15.5px}
+
+/* cell banking */
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.target{display:flex;flex-direction:column;padding:28px clamp(20px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
+.target header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.target h3{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.chip{flex:none;padding:5px 9px;border:1px solid var(--teal);font-size:11.5px;font-weight:500;line-height:1;color:var(--teal)}
+.target>p{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.target dl{margin:auto 0 0;padding-top:18px}
+.target dt{font:500 11px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.target dd{margin:6px 0 0;font-size:14px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.qgrid li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.qgrid li:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.qgrid .n{font:300 22px/1.3 var(--display);color:var(--teal)}
+.qgrid strong{display:block;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.qgrid p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.faq{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:none;font:300 26px/1 var(--display);color:var(--teal);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:52em;padding:0 0 24px;font-size:15px;color:var(--muted)}
+
+/* R&D */
+.table-wrap{margin-top:clamp(36px,4vw,56px);overflow-x:auto}
+.pipe{width:100%;min-width:720px;border-collapse:collapse;font-size:14.5px}
+.pipe th{padding:0 16px 14px 0;border-bottom:1px solid var(--rule);text-align:left;font:500 11px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.pipe td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pipe td:first-child{font-size:16px;font-weight:500;white-space:nowrap}
+.pipe tr.group td{padding:30px 0 10px;border-bottom:1px solid var(--line);font:500 11px/1.4 var(--display);letter-spacing:.24em;color:var(--teal)}
+.empty{margin-top:clamp(36px,4vw,56px);padding:clamp(40px,5vw,64px) 24px;border:1px dashed var(--rule);text-align:center;color:var(--muted);font-size:14.5px}
+.empty strong{display:block;margin-bottom:6px;font-size:17px;font-weight:500;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.cats article{padding:26px 22px 28px;border-top:2px solid var(--rule);background:var(--mist)}
+.cats h3{font-size:18px;font-weight:500}
+.cats p{margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* inquiry form */
+.pick-label{grid-column:1 / -1;font-size:12.5px;font-weight:500;color:var(--muted)}
+.type-pick{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-16px}
+.type-pick label{position:relative;display:flex;flex-direction:column;gap:2px;padding:15px 18px;border:1px solid var(--rule);background:var(--mist);cursor:pointer;transition:border-color .25s,background .25s}
+.type-pick input{position:absolute;opacity:0;pointer-events:none}
+.type-pick label:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+.type-pick label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.type-pick strong{font-size:15px;font-weight:500}
+.type-pick span{font-size:13px;color:var(--muted)}
+.fieldset{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,2.4vw,34px);min-width:0;margin:0;padding:0;border:0}
+.fieldset[hidden]{display:none}
+.form-note{grid-column:1 / -1;font-size:13px;color:#7f99a4}
+
+@media (max-width:1180px){
+  .hdr-cta{margin-left:auto}
+  .lang{margin-left:14px}
+  .gnb-sub{width:auto}
+  .gnb-top>li{min-width:0}
+  :lang(ko) .gnb-top>li>a{font-size:19px}
+}
+@media (max-width:860px){
+  .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .biz3,.aud,.duo,.trio,.targets,.people,.qgrid,.meta,.split2{grid-template-columns:minmax(0,1fr)}
+  .found-grid,.values.four,.cats,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .found-grid li,.found-grid li+li{padding:28px 18px 18px 0;border-left:0}
+  .chain{row-gap:24px}
+  .meta div,.meta div+div{padding:14px 0;border-left:0}
+  .meta div+div{border-top:1px solid var(--line)}
+  .qgrid li:nth-child(even){padding-left:0;border-left:0}
+  .values.four .value{padding:28px 0 26px}
+}
+@media (max-width:560px){
+  .hdr-cta{display:none}
+  .lang{margin-left:auto}
+  .found-grid,.values.four,.cats,.chain,.type-pick,.fieldset{grid-template-columns:minmax(0,1fr)}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+.kicker{font:500 11.5px/1.4 var(--display);letter-spacing:.26em;color:var(--teal)}
+.aud p.kicker{font-size:11.5px;color:var(--teal)}
+.process-fig{display:grid;grid-template-columns:minmax(0,498px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin:clamp(36px,4vw,56px) 0 0;padding:clamp(18px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
+.process-fig img{width:100%;height:auto;border-radius:2px}
+.process-fig h3{margin:10px 0 18px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.proc-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.proc-steps .step-n{font:400 12px/1.9 var(--display);letter-spacing:.16em;color:var(--teal)}
+.proc-steps strong{display:block;font-size:16px;font-weight:500}
+.proc-steps p{margin-top:2px;font-size:14px;color:var(--muted)}
+.fig-note{margin-top:16px;font-size:12.5px;color:#7f99a4}
+@media (max-width:860px){.process-fig{grid-template-columns:minmax(0,1fr)}}
+/* single deep-navy ground: sections separate with a hairline, not a color change */
+.section,.section.alt,.foundation{background:var(--paper)}
+.section+.section{background:linear-gradient(var(--line),var(--line)) top center / min(100% - var(--gutter)*2,var(--wrap)) 1px no-repeat var(--paper)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">본문 바로가기</a>
+<div class="preview" role="status" data-i18n="preview">WEBSITE PREVIEW · 공개 전 검토용 시안</div>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="RetroCellLab Bio Home"><img src="assets/logo-on-dark.png" alt="RETROCELL LAB BIO" width="221" height="68"></a>
+    <nav class="gnb" id="gnb" aria-label="Primary">
+      <ul class="gnb-top">
+        <li><a href="#about" data-i18n="navCompany">회사소개</a>
+          <ul class="gnb-sub">
+            <li><a href="#about" data-i18n="subAbout">기업소개</a></li>
+            <li><a href="#vision" data-i18n="subVision">비전</a></li>
+            <li><a href="#people" data-i18n="subPeople">경영진·연구진</a></li>
+            <li><a href="#network" data-i18n="subNetwork">협력 네트워크</a></li>
+          </ul>
+        </li>
+        <li><a href="#regeneration" data-i18n="navRegen">재생의료</a>
+          <ul class="gnb-sub">
+            <li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li>
+            <li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li>
+            <li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li>
+          </ul>
+        </li>
+        <li><a href="#oncology" data-i18n="navOncology">정밀항암</a>
+          <ul class="gnb-sub">
+            <li><a href="#oncology" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="#onco-pdo">Onco-PDO</a></li>
+            <li><a href="#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li>
+            <li><a href="#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li>
+          </ul>
+        </li>
+        <li><a href="#cellbank" data-i18n="navCellbank">셀뱅킹</a>
+          <ul class="gnb-sub">
+            <li><a href="#cellbank" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="#storage-targets" data-i18n="subTargets">보관 대상</a></li>
+            <li><a href="#storage-quality" data-i18n="subQuality">보관·품질관리</a></li>
+            <li><a href="#private-care" data-i18n="subPrivate">프라이빗 케어</a></li>
+            <li><a href="#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li>
+          </ul>
+        </li>
+        <li><a href="#rnd" data-i18n="navRnd">연구개발</a>
+          <ul class="gnb-sub">
+            <li><a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li>
+            <li><a href="#pipeline" data-i18n="subPipeline">파이프라인</a></li>
+            <li><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li>
+            <li><a href="#achievements" data-i18n="subAchievements">연구성과</a></li>
+          </ul>
+        </li>
+        <li><a href="#news" data-i18n="navNews">소식·문의</a>
+          <ul class="gnb-sub">
+            <li><a href="#news" data-i18n="subNews">회사 소식</a></li>
+            <li><a href="#resources" data-i18n="subResources">자료실</a></li>
+            <li><a href="#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a></li>
+            <li><a href="#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="gnb-panel" aria-hidden="true"></div>
+    </nav>
+    <a class="hdr-cta" href="#inquiry" data-i18n="ctaInquiry">문의하기</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="lang-btn is-active" type="button" data-lang="ko" aria-pressed="true">KR</button><i></i>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="nav-toggle" type="button" aria-controls="gnb" aria-expanded="false" aria-label="메뉴 열기"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="hero" data-page="home" aria-labelledby="hero-title" data-rotator data-interval="7000">
+    <div class="scenes" aria-hidden="true">
+      <div class="scene s3 is-active" data-slide></div>
+      <div class="scene s2" data-slide></div>
+      <div class="scene s1" data-slide></div>
+    </div>
+    <div class="wrap hero-body">
+      <div class="hero-copy">
+        <p class="eyebrow">REGENERATION · ONCOLOGY · CELL BANKING</p>
+        <h1 id="hero-title">세포를 이해하고,<br><em>개인의 미래를 준비합니다.</em></h1>
+        <p class="hero-desc">재생의료에서 정밀항암, 세포 보관까지. 레트로셀랩바이오는 세포와 오가노이드 기술을 바탕으로 개인에게 더 적합한 의료를 위한 과학적 기반을 만들어갑니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#home-business"><span>사업 분야 보기</span><span class="arr"></span></a>
+          <a class="tlink" href="#inquiry" data-inquiry="hospital"><span>협력 문의</span><span class="arr"></span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hero-foot">
+        <p class="motto">CELL · ORGANOID · QUALITY<small>A cell-based bio platform for regeneration, oncology and cell banking</small></p>
+        <ol class="scene-nav">
+          <li><button type="button" class="is-active" data-rotator-dot aria-label="Scene 1: Regenerative medicine"><i></i><span>01</span>REGENERATION</button></li>
+          <li><button type="button" data-rotator-dot aria-label="Scene 2: Precision oncology"><i></i><span>02</span>ONCOLOGY</button></li>
+          <li><button type="button" data-rotator-dot aria-label="Scene 3: Cell banking"><i></i><span>03</span>CELL BANKING</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="home-business" data-page="home" aria-labelledby="hb-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>CORE BUSINESS</span></p>
+          <h2 class="title" id="hb-title">세 가지 핵심 사업</h2>
+        </div>
+        <p class="intro">재생의료, 정밀항암, 셀뱅킹. 세포를 분석하고 평가하고 보관하는 기술로 각 사업을 연결합니다.</p>
+      </div>
+      <div class="biz3">
+        <article class="biz" data-reveal>
+          <div class="pillar-art a-msc" role="img" aria-label="줄기세포 연구 컨셉 이미지"><span>01 / REGENERATION</span></div>
+          <div class="biz-body">
+            <h3>재생의료</h3>
+            <p>줄기세포와 면역세포의 배양·특성 분석·품질관리 기술을 발전시키고, 의료기관과 함께 임상 적용 가능성을 연구합니다.</p>
+            <a class="more" href="#regeneration">재생의료 알아보기<span class="arr"></span></a>
+          </div>
+        </article>
+        <article class="biz" data-reveal style="--d:.08s">
+          <div class="pillar-art a-onc" role="img" aria-label="종양 오가노이드 연구 컨셉 이미지"><span>02 / ONCOLOGY</span></div>
+          <div class="biz-body">
+            <h3>정밀항암</h3>
+            <p>환자 유래 종양 모델을 활용해 항암제와 면역치료에 대한 반응을 연구하고, 개인별 치료 선택을 지원하는 평가 플랫폼을 개발합니다.</p>
+            <a class="more" href="#oncology">정밀항암 알아보기<span class="arr"></span></a>
+          </div>
+        </article>
+        <article class="biz" data-reveal style="--d:.16s">
+          <div class="pillar-art a-cb" role="img" aria-label="액체질소 증기 속 냉동보관 바이알 일러스트"><span>03 / CELL BANKING</span></div>
+          <div class="biz-body">
+            <h3>셀뱅킹</h3>
+            <p>개인의 세포 자원을 보관하고 장기적으로 관리하기 위한 체계를 준비합니다. 향후 활용 가능성과 한계를 함께 안내합니다.</p>
+            <a class="more" href="#cellbank">셀뱅킹 알아보기<span class="arr"></span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section foundation on-dark" id="home-foundation" data-page="home" aria-labelledby="hf-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>SHARED FOUNDATION</span></p>
+          <h2 class="title" id="hf-title">세포 제조와 평가, 보관을 연결하는<br><span>연구 기반</span></h2>
+        </div>
+        <p class="intro">세포의 특성을 분석하고, 기능을 평가하며, 품질을 관리하는 공통 기술을 바탕으로 각 사업의 전문성을 높여갑니다.</p>
+      </div>
+      <ul class="found-grid" data-reveal>
+        <li>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="20" cy="25" rx="15" ry="6"/><path d="M5 25v3c0 3.3 6.7 6 15 6s15-2.7 15-6v-3"/><circle cx="15" cy="24" r="1.6"/><circle cx="22" cy="26" r="1.6"/><circle cx="26" cy="23" r="1.2"/><path d="M20 6v9M16 10l4 5 4-5"/></svg>
+          <h3>세포 배양·제조</h3>
+          <p>줄기세포와 면역세포를 일정한 조건에서 배양하고 제조 과정을 기록합니다.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 33h30"/><path d="M8 33V21M16 33V13M24 33V17M32 33V8"/><path d="M8 18l8-8 8 4 8-9"/></svg>
+          <h3>기능 평가</h3>
+          <p>세포의 특성과 활성, 약물·면역 반응을 정량적으로 측정합니다.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="6"/><circle cx="12" cy="14" r="2.5"/><circle cx="28" cy="15" r="2.5"/><circle cx="13" cy="27" r="2.5"/><circle cx="27" cy="27" r="2.5"/></svg>
+          <h3>오가노이드 모델</h3>
+          <p>환자 유래 3차원 조직 모델로 실제에 가까운 반응을 연구합니다.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="14" y="5" width="12" height="30" rx="3"/><path d="M14 12h12M18 17h4M18 21h4M18 25h4"/><path d="M33 9v8M29 13h8M30.2 10.2l5.6 5.6M35.8 10.2l-5.6 5.6"/></svg>
+          <h3>보관·추적관리</h3>
+          <p>보관 조건과 이력을 관리해 세포 자원의 상태를 확인할 수 있게 합니다.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="home-rnd" data-page="home" aria-labelledby="hr-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><span>R&amp;D · NETWORK</span></p>
+        <h2 class="title" id="hr-title">연구개발과 협력 네트워크</h2>
+      </div>
+      <div class="duo">
+        <div data-reveal>
+          <h3 class="sub-h">핵심 연구 분야</h3>
+          <ol class="rows">
+            <li><span class="n">01</span><div><strong>NK 면역세포 기능 연구</strong><p>확장배양과 기능평가를 통해 차세대 NK 세포 연구로 확장합니다.</p></div></li>
+            <li><span class="n">02</span><div><strong>EV·엑소좀 분석</strong><p>세포가 분비하는 소포체의 특성과 기능을 분석합니다.</p></div></li>
+            <li><span class="n">03</span><div><strong>오가노이드 기반 약물반응 평가</strong><p>환자 유래 종양 모델에서 항암제와 면역치료의 반응을 비교합니다.</p></div></li>
+            <li><span class="n">04</span><div><strong>세포 품질평가</strong><p>배양·보관 세포의 정체성, 생존율, 안전성을 평가하는 기준을 세웁니다.</p></div></li>
+          </ol>
+          <div class="duo-foot"><a class="more" href="#platforms">연구개발 자세히 보기<span class="arr"></span></a></div>
+        </div>
+        <div data-reveal style="--d:.1s">
+          <h3 class="sub-h">협력 네트워크</h3>
+          <ul class="rows">
+            <li><span class="n">A</span><div><strong>기술개발 파트너</strong><p>오가노이드·면역세포·분석 기술의 공동 개발과 검증 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
+            <li><span class="n">B</span><div><strong>임상연구 의료기관</strong><p>연구 프로토콜, 검체, 임상 적용 가능성 연구 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
+            <li><span class="n">C</span><div><strong>제조·품질관리 협력</strong><p>세포 제조, 품질시험, 보관 체계 운영 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
+          </ul>
+          <div class="duo-foot"><a class="more" href="#network">협력 네트워크 보기<span class="arr"></span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" data-page="home" aria-label="핵심 메시지">
+    <div class="wrap" data-reveal>
+      <p class="eyebrow">OUR DIRECTION</p>
+      <p class="say">레트로셀랩바이오는 재생의료, 정밀항암, 셀뱅킹을 연결하는 <span>세포 기반 바이오 플랫폼</span>을 구축합니다.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="home-contact" data-page="home" aria-labelledby="hc-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>CONTACT</span></p>
+          <h2 class="title" id="hc-title">방문 목적별 문의</h2>
+        </div>
+        <p class="intro">문의 목적을 고르면 필요한 항목만 작성하실 수 있습니다.</p>
+      </div>
+      <div class="aud">
+        <a href="#inquiry" data-inquiry="cellbank" data-reveal><p class="kicker">PERSONAL</p><h3>개인 고객</h3><p>셀뱅킹과 프라이빗 케어 프로그램에 대해 문의하실 수 있습니다.</p><span class="more">셀뱅킹·프로그램 문의<span class="arr"></span></span></a>
+        <a href="#inquiry" data-inquiry="hospital" data-reveal style="--d:.08s"><p class="kicker">HOSPITALS</p><h3>의료기관</h3><p>검사 플랫폼 검증, 세포 관련 연구 협력을 논의합니다.</p><span class="more">의료기관 협력 문의<span class="arr"></span></span></a>
+        <a href="#inquiry" data-inquiry="research" data-reveal style="--d:.16s"><p class="kicker">COMPANIES · INSTITUTES</p><h3>기업·연구기관</h3><p>공동연구와 오가노이드 연구서비스를 논의합니다.</p><span class="more">공동연구·연구서비스 문의<span class="arr"></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPANY ================= -->
+  <section class="page-hero ph-company" data-page="company" data-page-hero aria-label="회사소개">
+    <div class="wrap">
+      <p class="eyebrow">COMPANY</p>
+      <h1 class="page-title" data-i18n="navCompany">회사소개</h1>
+      <p class="page-sub" data-i18n="phCompany">세포 과학을 개인 맞춤형 의료의 가능성으로 연결합니다.</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>COMPANY</p>
+    </div>
+    <nav class="subnav" aria-label="회사소개 하위 메뉴"><div class="wrap">
+      <a href="#about" data-i18n="subAbout">기업소개</a><a href="#vision" data-i18n="subVision">비전</a><a href="#people" data-i18n="subPeople">경영진·연구진</a><a href="#network" data-i18n="subNetwork">협력 네트워크</a><a href="#company-info" data-i18n="subFacts">회사 현황</a>
+    </div></nav>
+  </section>
+
+  <section class="section about" id="about" data-page="company" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-grid">
+        <div data-reveal>
+          <p class="label"><b>01</b><span>ABOUT US</span></p>
+          <h2 class="title" id="about-title">세포 과학을<br><span>개인 맞춤형 의료의<br>가능성으로 연결합니다.</span></h2>
+        </div>
+        <div class="about-copy" data-reveal style="--d:.1s">
+          <p class="lead">레트로셀랩바이오는 세포 및 오가노이드 기술을 기반으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업입니다.</p>
+          <p class="intro" style="margin-top:22px">세포 제조와 기능 평가 역량을 발전시키고, 의료기관 및 기술 파트너와의 협력을 통해 연구 성과가 실제 의료 현장에서 활용될 수 있는 기반을 구축하고자 합니다.</p>
+          <blockquote class="quote">From cell science to personalized care.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="vision" data-page="company" aria-labelledby="vision-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>02</b><span>VISION</span></p>
+        <h2 class="title sm" id="vision-title">세 가지 사업,<br><span>하나의 세포 기반 플랫폼</span></h2>
+      </div>
+      <div class="values">
+        <div class="value" data-reveal><p class="n">01</p><h3>재생의료</h3><p>줄기세포와 면역세포의 기능을 연구하고, 품질을 바탕으로 임상 적용 가능성을 넓힙니다.</p></div>
+        <div class="value" data-reveal style="--d:.08s"><p class="n">02</p><h3>정밀항암</h3><p>환자마다 다른 종양의 반응을 이해하고, 개인별 치료 선택을 돕는 평가 기반을 만듭니다.</p></div>
+        <div class="value" data-reveal style="--d:.16s"><p class="n">03</p><h3>셀뱅킹</h3><p>개인의 세포 자원을 체계적으로 보관해 미래의 활용 가능성을 준비합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="people" data-page="company" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>03</b><span>LEADERSHIP &amp; SCIENTISTS</span></p>
+          <h2 class="title sm" id="people-title">경영진·연구진</h2>
+        </div>
+        <p class="intro">담당 분야와 관련 경력, 주요 연구·사업 경험을 소개합니다.</p>
+      </div>
+      <div class="people">
+        <article class="person" data-reveal><div class="ph">PHOTO</div><div class="pb"><small>MANAGEMENT</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
+        <article class="person" data-reveal style="--d:.08s"><div class="ph">PHOTO</div><div class="pb"><small>RESEARCH</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
+        <article class="person" data-reveal style="--d:.16s"><div class="ph">PHOTO</div><div class="pb"><small>MANUFACTURING · QUALITY</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="network" data-page="company" aria-labelledby="network-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>04</b><span>PARTNER NETWORK</span></p>
+          <h2 class="title sm" id="network-title">협력 네트워크</h2>
+        </div>
+        <p class="intro">기관별 협력 역할을 소개합니다. 기관명과 로고는 공개 가능한 협력 범위가 확인된 경우에 게시합니다.</p>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>TECHNOLOGY</small><h3>기술개발</h3><p>오가노이드, 면역세포, 분석 플랫폼의 공동 개발과 검증</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
+        <article data-reveal style="--d:.08s"><small>CLINICAL</small><h3>임상연구</h3><p>의료기관과의 연구 프로토콜, 검체, 임상 적용 가능성 연구</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
+        <article data-reveal style="--d:.16s"><small>MANUFACTURING · QC</small><h3>제조·품질관리</h3><p>세포 제조, 품질시험, 보관 체계의 운영과 관리</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="company-info" data-page="company" aria-labelledby="facts-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>05</b><span>COMPANY FACTS</span></p>
+        <h2 class="title sm" id="facts-title">회사 현황</h2>
+      </div>
+      <dl class="facts" data-reveal>
+        <div><dt>회사명</dt><dd>레트로셀랩바이오 (RetroCellLab Bio)</dd></div>
+        <div><dt>설립</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>대표자</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>주요 사업</dt><dd>재생의료 · 정밀항암 · 셀뱅킹</dd></div>
+        <div><dt>주요 연혁</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>소재지</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>연락처</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= REGENERATION ================= -->
+  <section class="page-hero ph-regeneration" data-page="regeneration" data-page-hero aria-label="재생의료">
+    <div class="wrap">
+      <p class="eyebrow">REGENERATIVE MEDICINE</p>
+      <h1 class="page-title" data-i18n="navRegen">재생의료</h1>
+      <p class="page-sub" data-i18n="phRegen">세포의 가능성을 연구하고, 품질을 바탕으로 발전시킵니다.</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>REGENERATION</p>
+    </div>
+    <nav class="subnav" aria-label="재생의료 하위 메뉴"><div class="wrap">
+      <a href="#regeneration" data-i18n="subOverview">사업 소개</a><a href="#stem-cell" data-i18n="subStem">줄기세포</a><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a><a href="#regen-partner" data-i18n="subHospital">의료기관 협력</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="regeneration" data-page="regeneration" aria-labelledby="rg-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>OVERVIEW</span></p>
+          <h2 class="title" id="rg-title">세포의 가능성을 연구하고,<br><span>품질을 바탕으로 발전시킵니다.</span></h2>
+        </div>
+        <p class="intro">줄기세포와 면역세포의 배양 및 기능 평가 기술을 고도화하고, 협력 의료기관과 함께 재생의료 분야의 연구 기반을 넓혀갑니다.</p>
+      </div>
+      <ol class="chain" data-reveal>
+        <li><span class="step-n">01</span><strong>줄기세포</strong><p>배양·특성 분석과 기능 개선 연구</p></li>
+        <li><span class="step-n">02</span><strong>NK 면역세포</strong><p>확장배양·기능평가와 차세대 NK 연구</p></li>
+        <li><span class="step-n">03</span><strong>EV·엑소좀</strong><p>분리·정제, 특성 분석과 기능평가</p></li>
+        <li><span class="step-n">04</span><strong>품질관리</strong><p>세포 정체성·안전성 평가 기준 수립</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="stem-cell" data-page="regeneration" aria-labelledby="sc-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>01</b><span>STEM CELLS</span></p>
+        <h2 class="title sm" id="sc-title">줄기세포</h2>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>WHAT IT IS</small><h3>어떤 세포인가</h3><p>중간엽줄기세포(MSC)는 골수, 지방, 제대 등 여러 조직에서 얻을 수 있는 세포입니다. 면역 반응을 조절하고 조직 회복에 관여하는 물질을 분비하는 특성이 있어 재생의료 연구에 널리 쓰입니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>WHAT WE STUDY</small><h3>무엇을 연구하는가</h3><ul class="points"><li>조직별 세포의 배양 조건과 특성 분석</li><li>배양 환경과 프라이밍 조건에 따른 기능 개선 연구</li><li>면역조절·조직재생 관련 기능 비교</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>CAPABILITIES</small><h3>어떤 역량을 구축하는가</h3><p>품질평가 항목을 기준으로 세포를 관리합니다.</p><ul class="points"><li>세포 수와 생존율</li><li>표면 표지자 (CD73·CD90·CD105 양성, CD34·CD45 음성)</li><li>무균·마이코플라스마·내독소 시험</li><li>분화능</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nk-cell" data-page="regeneration" aria-labelledby="nk-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>02</b><span>NK CELLS</span></p>
+        <h2 class="title sm" id="nk-title">NK 면역세포</h2>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>WHAT IT IS</small><h3>어떤 세포인가</h3><p>NK(자연살해) 세포는 선천면역을 담당하는 림프구로, 미리 감작되지 않아도 암세포나 감염된 세포를 인식해 제거합니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>WHAT WE STUDY</small><h3>무엇을 연구하는가</h3><ul class="points"><li>혈액에서 분리한 NK 세포의 확장배양</li><li>세포독성, 사이토카인 분비, 활성 수용체 등 기능평가</li><li>종양 모델과의 공동배양 평가</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>NEXT GENERATION</small><h3>어떤 역량을 구축하는가</h3><p>CIML(사이토카인 유도 기억 유사) NK처럼 사이토카인 자극으로 기능을 강화한 차세대 NK 세포 연구로 확장합니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="ev-research" data-page="regeneration" aria-labelledby="ev-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>03</b><span>EXTRACELLULAR VESICLES</span></p>
+        <h2 class="title sm" id="ev-title">EV·엑소좀 연구</h2>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>WHAT IT IS</small><h3>어떤 물질인가</h3><p>세포외소포체(EV)는 세포가 분비하는 막으로 싸인 작은 입자입니다. 엑소좀을 포함하며, 단백질과 RNA 등을 다른 세포로 전달합니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>WHAT WE STUDY</small><h3>무엇을 연구하는가</h3><ul class="points"><li>배양액에서 EV를 분리·정제하는 방법</li><li>입자 크기·농도, 형태, 표지 단백질(CD9·CD63·CD81) 분석</li><li>세포 종류와 배양 조건에 따른 특성 비교</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>CAPABILITIES</small><h3>어떤 역량을 구축하는가</h3><p>EV의 기능평가 방법을 세우고, 재생·면역 분야의 응용 연구로 연결합니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="regen-partner" data-page="regeneration" aria-labelledby="rp-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>04</b><span>HOSPITAL COLLABORATION</span></p>
+        <h2 class="title sm" id="rp-title">의료기관 협력</h2>
+      </div>
+      <div class="split2">
+        <article data-reveal><small>RETROCELL LAB BIO</small><h3>회사의 역할</h3><p>세포 연구, 제조, 품질평가를 맡습니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>PARTNER HOSPITALS</small><h3>의료기관의 역할</h3><p>진료와 임상연구를 맡으며, 관련 법령과 심의 절차에 따라 진행합니다.</p></article>
+      </div>
+      <div class="cta-row" data-reveal><a class="btn btn-solid" href="#inquiry" data-inquiry="hospital"><span>의료기관 협력 문의</span><span class="arr"></span></a></div>
+    </div>
+  </section>
+
+  <!-- ================= ONCOLOGY ================= -->
+  <section class="page-hero ph-oncology" data-page="oncology" data-page-hero aria-label="정밀항암">
+    <div class="wrap">
+      <p class="eyebrow">PRECISION ONCOLOGY</p>
+      <h1 class="page-title" data-i18n="navOncology">정밀항암</h1>
+      <p class="page-sub" data-i18n="phOncology">환자별 종양 반응을 이해하는 기능적 평가 플랫폼</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>ONCOLOGY</p>
+    </div>
+    <nav class="subnav" aria-label="정밀항암 하위 메뉴"><div class="wrap">
+      <a href="#oncology" data-i18n="subOverview">사업 소개</a><a href="#onco-pdo">Onco-PDO</a><a href="#io-response" data-i18n="subIoResponse">면역항암 반응평가</a><a href="#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a><a href="#onco-partner" data-i18n="subHospital">의료기관 협력</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="oncology" data-page="oncology" aria-labelledby="onc-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>OVERVIEW</span></p>
+          <h2 class="title" id="onc-title">환자마다 다른 암,<br><span>반응의 차이에서 시작합니다.</span></h2>
+        </div>
+        <p class="intro">레트로셀랩바이오는 환자 유래 종양 모델을 활용해 항암제 반응을 평가하고, 면역세포 및 병용치료 연구로 확장하는 정밀항암 플랫폼을 개발합니다.</p>
+      </div>
+      <ol class="chain" data-reveal>
+        <li><span class="step-n">01</span><strong>종양 모델</strong><p>환자 유래 종양 조직으로 오가노이드를 만듭니다.</p></li>
+        <li><span class="step-n">02</span><strong>약물 반응 평가</strong><p>항암제별 반응을 같은 조건에서 비교합니다.</p></li>
+        <li><span class="step-n">03</span><strong>면역 반응 평가</strong><p>면역항암제와 면역세포의 작용을 함께 봅니다.</p></li>
+        <li><span class="step-n">04</span><strong>병용·내성 연구</strong><p>병용 전략과 내성 기전 연구로 확장합니다.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="onco-pdo" data-page="oncology" aria-labelledby="pdo-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>01</b><span>ONCO-PDO</span></p>
+          <h2 class="title sm" id="pdo-title">환자 유래 오가노이드로<br><span>항암제 반응을 평가합니다</span></h2>
+        </div>
+        <div class="copy">
+          <p>오가노이드는 환자의 종양 조직에서 얻은 세포를 3차원으로 배양해 만든 작은 조직 모델입니다. 원래 종양의 일부 특성을 유지하기 때문에, 같은 환자의 종양이 여러 항암제에 어떻게 반응하는지 실험실에서 비교할 수 있습니다.</p>
+        </div>
+      </div>
+      <dl class="meta" data-reveal>
+        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>적용 목적</dt><dd>항암제 반응의 기능적 평가 연구</dd></div>
+        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+      </dl>
+      <ol class="workflow" aria-label="Onco-PDO 진행 과정">
+        <li data-reveal><p class="n">01</p><h3>검체 확보</h3><p>협력 의료기관에서 동의와 심의 절차를 거친 종양 검체를 받습니다.</p></li>
+        <li data-reveal style="--d:.07s"><p class="n">02</p><h3>오가노이드 배양</h3><p>종양 세포를 3차원으로 배양하고 원래 종양과의 유사성을 확인합니다.</p></li>
+        <li data-reveal style="--d:.14s"><p class="n">03</p><h3>약물 처리</h3><p>여러 항암제를 농도별로 처리해 같은 조건에서 비교합니다.</p></li>
+        <li data-reveal style="--d:.21s"><p class="n">04</p><h3>반응 분석</h3><p>세포 생존율 등 반응 지표를 분석하고 연구 결과로 정리합니다.</p></li>
+      </ol>
+      <div class="notice" data-reveal>
+        <strong>평가의 한계</strong>
+        <ul class="points">
+          <li>모든 검체에서 오가노이드 배양이 성공하는 것은 아닙니다.</li>
+          <li>실험실 반응이 실제 환자의 치료 반응과 항상 일치하지는 않습니다.</li>
+          <li>종양 미세환경과 면역 반응은 일부만 반영됩니다.</li>
+          <li>결과는 연구 목적의 참고 정보이며, 치료 결정은 담당 의료진이 내립니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="io-response" data-page="oncology" aria-labelledby="io-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>02</b><span>IMMUNO-ONCOLOGY RESPONSE</span></p>
+          <h2 class="title sm" id="io-title">면역항암 반응평가</h2>
+        </div>
+        <p class="intro">면역항암제는 암세포를 직접 공격하기보다 면역세포의 작용을 돕습니다. 그래서 종양과 면역세포가 함께 있는 환경에서 반응을 평가하는 방법이 필요합니다.</p>
+      </div>
+      <dl class="meta" data-reveal>
+        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>적용 목적</dt><dd>면역항암제 반응평가 연구</dd></div>
+        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+      </dl>
+      <div class="trio">
+        <article data-reveal><small>PLATFORM</small><h3>eLive 도입·검증</h3><p>eLive 플랫폼의 도입과 자체 검증 방향을 수립합니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>RESPONSE</small><h3>면역항암제 반응평가 연구</h3><p>면역항암제 처리 후 종양과 면역세포의 반응을 함께 측정하는 연구를 진행합니다.</p></article>
+        <article data-reveal style="--d:.16s"><small>MICROENVIRONMENT</small><h3>종양 미세환경 고려</h3><p>종양을 둘러싼 면역·기질 환경이 반응에 미치는 영향을 고려합니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="io-research" data-page="oncology" aria-labelledby="ior-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>03</b><span>PERSONALIZED IMMUNOTHERAPY</span></p>
+          <h2 class="title sm" id="ior-title">맞춤형 면역치료 연구</h2>
+        </div>
+        <p class="intro">NK 세포와 항체를 활용한 병용 전략을 환자 유래 모델에서 평가하고, 내성 분석을 통해 후속 연구 방향을 찾습니다.</p>
+      </div>
+      <dl class="meta" data-reveal>
+        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+        <div><dt>적용 목적</dt><dd>면역세포 기반 병용 전략 연구</dd></div>
+        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
+      </dl>
+      <div class="focus-grid">
+        <article data-reveal><small>RESEARCH 01</small><h3>NK 세포 단독·병용 평가</h3><p>NK 세포를 단독으로, 또는 항암제와 함께 처리했을 때의 종양 반응을 비교합니다.</p><p class="readout">NK · CO-CULTURE · CYTOTOXICITY</p></article>
+        <article data-reveal style="--d:.08s"><small>RESEARCH 02</small><h3>항체 병용 연구</h3><p>면역세포와 항체를 함께 사용할 때의 효과를 평가하는 연구를 진행합니다.</p><p class="readout">ANTIBODY · COMBINATION</p></article>
+        <article data-reveal style="--d:.16s"><small>RESEARCH 03</small><h3>내성 분석</h3><p>반응하지 않는 경우의 원인을 분석해 다음 연구 과제로 연결합니다.</p><p class="readout">RESISTANCE · FOLLOW-UP RESEARCH</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="onco-partner" data-page="oncology" aria-labelledby="op-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>04</b><span>HOSPITAL COLLABORATION</span></p>
+        <h2 class="title sm" id="op-title">의료기관 협력</h2>
+      </div>
+      <div class="summary" data-reveal>
+        <div>
+          <strong>공동연구 · 검체·데이터 협력 · 플랫폼 검증</strong>
+          <p>정밀항암 플랫폼의 공동연구, 검체와 데이터 협력, 평가 결과의 검증에 관한 의료기관의 문의를 받습니다. 모든 협력은 연구 동의와 기관 심의 절차를 따릅니다.</p>
+        </div>
+        <a class="btn btn-solid" href="#inquiry" data-inquiry="hospital"><span>의료기관 협력 문의</span><span class="arr"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CELL BANKING ================= -->
+  <section class="page-hero ph-cellbank" data-page="cellbank" data-page-hero aria-label="셀뱅킹">
+    <div class="wrap">
+      <p class="eyebrow">CELL BANKING</p>
+      <h1 class="page-title" data-i18n="navCellbank">셀뱅킹</h1>
+      <p class="page-sub" data-i18n="phCellbank">오늘의 세포 자원, 미래를 위한 준비.</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>CELL BANKING</p>
+    </div>
+    <nav class="subnav" aria-label="셀뱅킹 하위 메뉴"><div class="wrap">
+      <a href="#cellbank" data-i18n="subOverview">사업 소개</a><a href="#storage-targets" data-i18n="subTargets">보관 대상</a><a href="#storage-quality" data-i18n="subQuality">보관·품질관리</a><a href="#private-care" data-i18n="subPrivate">프라이빗 케어</a><a href="#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="cellbank" data-page="cellbank" aria-labelledby="cb-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>OVERVIEW</span></p>
+          <h2 class="title" id="cb-title">오늘의 세포 자원,<br><span>미래를 위한 준비.</span></h2>
+        </div>
+        <div>
+          <p class="intro">개인의 세포 자원을 체계적으로 보관하고 관리하는 셀뱅킹 서비스를 준비하고 있습니다. 보관 대상별 특성과 품질관리 기준, 향후 활용 가능성을 투명하게 안내하겠습니다.</p>
+          <p class="status">현재 단계: 서비스 준비 중 · 접수 가능 시점과 대상은 확정 후 안내합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="storage-targets" data-page="cellbank" aria-labelledby="st-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>01</b><span>WHAT WE STORE</span></p>
+          <h2 class="title sm" id="st-title">보관 대상</h2>
+        </div>
+        <p class="intro">검토 중인 보관 대상을 소개합니다. 실제 접수가 가능한 항목은 확정되는 대로 ‘접수 가능’으로 표시합니다.</p>
+      </div>
+      <div class="targets">
+        <article class="target" data-reveal><header><h3>골수 유래 세포</h3><span class="chip">검토 중</span></header><p>골수에서 분리한 단핵세포와 중간엽줄기세포 등이 대상입니다.</p><dl><dt>안내 예정</dt><dd>보관하려는 세포 종류, 채취 과정, 분리·보관 형태</dd></dl></article>
+        <article class="target" data-reveal style="--d:.06s"><header><h3>지방 유래 세포</h3><span class="chip">검토 중</span></header><p>지방조직 자체를 보관하는 방식과, 조직에서 세포를 분리해 보관하는 방식이 있습니다.</p><dl><dt>안내 예정</dt><dd>조직 보관과 분리 세포 보관의 차이, 처리·품질관리 방식</dd></dl></article>
+        <article class="target" data-reveal style="--d:.12s"><header><h3>제대혈</h3><span class="chip">검토 중</span></header><p>출산 때 탯줄과 태반에 남은 혈액으로, 조혈모세포를 포함합니다. 국내에서는 「제대혈 관리 및 연구에 관한 법률」에 따라 허가받은 제대혈은행이 보관합니다.</p><dl><dt>안내 예정</dt><dd>보관 대상의 특성, 서비스 제공 주체와 운영 방식</dd></dl></article>
+        <article class="target" data-reveal><header><h3>제대 조직·유래 세포</h3><span class="chip">검토 중</span></header><p>탯줄 조직과 그 조직에서 얻은 중간엽줄기세포로, 혈액인 제대혈과는 다른 대상입니다.</p><dl><dt>안내 예정</dt><dd>제대혈과의 차이, 조직 또는 분리 세포의 보관 형태</dd></dl></article>
+        <article class="target" data-reveal style="--d:.06s"><header><h3>치수 유래 세포</h3><span class="chip">검토 중</span></header><p>빠진 유치나 발치한 사랑니 등의 치수에서 얻는 줄기세포입니다.</p><dl><dt>안내 예정</dt><dd>채취 가능한 상황, 세포 확보 조건, 보관 대상 기준</dd></dl></article>
+        <article class="target" data-reveal style="--d:.12s"><header><h3>모낭 유래 세포</h3><span class="chip">연구 단계</span></header><p>모낭에서 얻는 세포로, 현재 연구 단계에서 확보·검증 방법을 검토합니다.</p><dl><dt>안내 예정</dt><dd>세포 확보·검증 계획, 연구 단계와 향후 서비스 검토 방향</dd></dl></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="storage-quality" data-page="cellbank" aria-labelledby="sq-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>02</b><span>STORAGE &amp; QUALITY</span></p>
+          <h2 class="title sm" id="sq-title">보관·품질관리</h2>
+        </div>
+        <p class="intro">보관을 결정하기 전에 확인해야 할 내용을 질문별로 정리했습니다. 세부 기준은 서비스 확정 후 각 항목에 게시합니다.</p>
+      </div>
+      <figure class="process-fig" data-reveal>
+        <img src="assets/cellbank-process.jpg" width="498" height="409" alt="지방 조직을 채취하고, 세포를 분리해 튜브에 담은 뒤, 액체질소 탱크에 냉동 보관하는 과정을 표현한 그림">
+        <figcaption>
+          <p class="kicker">STORAGE PROCESS</p>
+          <h3>보관 과정 예시</h3>
+          <ol class="proc-steps">
+            <li><span class="step-n">01</span><div><strong>채취</strong><p>의료기관에서 조직이나 세포를 채취합니다. 그림은 지방 조직의 예입니다.</p></div></li>
+            <li><span class="step-n">02</span><div><strong>분리·검사</strong><p>세포를 분리하고, 보관 전 품질검사를 진행합니다.</p></div></li>
+            <li><span class="step-n">03</span><div><strong>냉동 보관</strong><p>액체질소 탱크에 냉동 보관하고 보관 이력을 관리합니다.</p></div></li>
+          </ol>
+          <p class="fig-note">이해를 돕기 위한 예시 그림입니다. 대상별 실제 절차는 서비스 확정 후 안내합니다.</p>
+        </figcaption>
+      </figure>
+      <ol class="qgrid" data-reveal>
+        <li><span class="n">01</span><div><strong>채취와 운송은 어떻게 진행되나요?</strong><p>채취 기관, 운송 조건(온도·시간), 인수 확인 절차를 안내합니다.</p></div></li>
+        <li><span class="n">02</span><div><strong>실제로 무엇을 보관하나요?</strong><p>조직인지 분리한 세포인지, 보관 단위와 수량을 안내합니다.</p></div></li>
+        <li><span class="n">03</span><div><strong>보관 전 어떤 품질검사를 하나요?</strong><p>세포 수·생존율, 무균 등 보관 전 검사 항목과 기준을 안내합니다.</p></div></li>
+        <li><span class="n">04</span><div><strong>보관 상태와 이력은 어떻게 확인하나요?</strong><p>보관 위치, 온도 기록, 이력 조회 방법을 안내합니다.</p></div></li>
+        <li><span class="n">05</span><div><strong>보관 기간·갱신·반출·폐기는 어떻게 관리하나요?</strong><p>계약 기간, 갱신 절차, 반출 조건, 폐기 기준을 안내합니다.</p></div></li>
+        <li><span class="n">06</span><div><strong>보관 세포를 활용하려면 어떤 조건이 필요한가요?</strong><p>활용 가능한 경우와 한계, 필요한 의학적·제도적 조건을 안내합니다.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="private-care" data-page="cellbank" aria-labelledby="pc-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>03</b><span>PRIVATE CARE</span></p>
+          <h2 class="title sm" id="pc-title">개인의 건강 계획에 맞춘<br><span>지속적인 관리</span></h2>
+          <p class="intro" style="margin-top:14px">셀뱅킹과 연계한 개인 맞춤형 건강관리 프로그램</p>
+        </div>
+        <p class="intro">세포 보관 상담과 보관 이력 관리, 협력 의료기관의 건강상담을 연결하는 프라이빗 케어 프로그램을 기획하고 있습니다. 개인의 필요에 따라 이용 가능한 서비스를 안내하고 장기적인 관리 계획을 지원합니다.</p>
+      </div>
+      <div class="values four">
+        <div class="value" data-reveal><p class="n">01</p><h3>전담 상담</h3><p>보관 대상과 절차를 한 명의 담당자가 안내합니다.</p></div>
+        <div class="value" data-reveal style="--d:.06s"><p class="n">02</p><h3>보관 현황 안내</h3><p>보관 상태와 이력을 정기적으로 알려드립니다.</p></div>
+        <div class="value" data-reveal style="--d:.12s"><p class="n">03</p><h3>의료기관 상담 연계</h3><p>협력 의료기관의 건강상담으로 연결합니다. <span class="tbd">연계 기관 확정 후 안내</span></p></div>
+        <div class="value" data-reveal style="--d:.18s"><p class="n">04</p><h3>정기 안내</h3><p>보관 갱신 시점과 필요한 절차를 미리 알려드립니다.</p></div>
+      </div>
+      <div class="notice" data-reveal>
+        <strong>꼭 확인해 주세요</strong>
+        <p>세포 보관은 향후 특정 치료의 이용 가능성이나 효과를 보장하지 않습니다. 실제 활용 여부는 해당 시점의 제도, 의학적 적합성 및 의료기관의 판단에 따라 달라집니다.</p>
+        <p>국내외 의료기관 연계는 실제 제공 체계가 확정된 범위만 소개합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cellbank-faq" data-page="cellbank" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>04</b><span>FAQ</span></p>
+        <h2 class="title sm" id="faq-title">자주 묻는 질문</h2>
+      </div>
+      <div class="faq" data-reveal>
+        <details><summary>셀뱅킹은 지금 신청할 수 있나요?</summary><p>현재 서비스를 준비하고 있습니다. 문의를 남겨 주시면 접수가 시작될 때 대상과 절차를 안내해 드립니다.</p></details>
+        <details><summary>보관한 세포로 나중에 치료를 받을 수 있나요?</summary><p>세포 보관은 향후 특정 치료의 이용 가능성이나 효과를 보장하지 않습니다. 실제 활용 여부는 해당 시점의 제도, 의학적 적합성 및 의료기관의 판단에 따라 달라집니다.</p></details>
+        <details><summary>어떤 세포를 보관할 수 있나요?</summary><p>골수, 지방, 제대혈, 제대 조직, 치수, 모낭 유래 세포를 검토하고 있습니다. 접수 가능한 항목은 보관 대상 페이지에 따로 표시합니다.</p></details>
+        <details><summary>보관 비용과 기간은 어떻게 되나요?</summary><p>보관 대상과 기간별 비용은 서비스가 확정된 후 안내합니다.</p></details>
+        <details><summary>문의할 때 진료기록이나 검사 결과를 보내야 하나요?</summary><p>아니요. 첫 문의에서는 진료기록이나 검사 결과를 받지 않습니다. 필요한 경우 후속 상담에서 별도로 안내합니다.</p></details>
+        <details><summary>프라이빗 케어는 셀뱅킹과 어떻게 다른가요?</summary><p>셀뱅킹은 세포의 보관과 관리입니다. 프라이빗 케어는 보관 이력 관리와 협력 의료기관의 건강상담 연계를 더한 프로그램으로, 현재 기획 단계입니다.</p></details>
+      </div>
+      <div class="cta-row" data-reveal><a class="btn btn-solid" href="#inquiry" data-inquiry="cellbank"><span>셀뱅킹·프라이빗 케어 문의</span><span class="arr"></span></a></div>
+    </div>
+  </section>
+
+  <!-- ================= R&D ================= -->
+  <section class="page-hero ph-rnd" data-page="rnd" data-page-hero aria-label="연구개발">
+    <div class="wrap">
+      <p class="eyebrow">RESEARCH &amp; DEVELOPMENT</p>
+      <h1 class="page-title" data-i18n="navRnd">연구개발</h1>
+      <p class="page-sub" data-i18n="phRnd">평가에서 발견으로, 세포 연구의 범위를 넓혀갑니다.</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>R&amp;D</p>
+    </div>
+    <nav class="subnav" aria-label="연구개발 하위 메뉴"><div class="wrap">
+      <a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a><a href="#pipeline" data-i18n="subPipeline">파이프라인</a><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a><a href="#achievements" data-i18n="subAchievements">연구성과</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="rnd" data-page="rnd" aria-labelledby="rnd-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>OVERVIEW</span></p>
+          <h2 class="title" id="rnd-title">평가에서 발견으로,<br><span>세포 연구의 범위를 넓혀갑니다.</span></h2>
+        </div>
+        <p class="intro">오가노이드와 세포 기능평가 기술을 바탕으로 항암 반응, 치료 내성, 재생 및 면역 기능을 연구합니다. 축적된 연구 결과를 새로운 평가 서비스와 치료 전략 개발로 연결하고자 합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="platforms" data-page="rnd" aria-labelledby="pf-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>01</b><span>CORE PLATFORMS</span></p>
+        <h2 class="title sm" id="pf-title">핵심 플랫폼</h2>
+      </div>
+      <div class="cats">
+        <article data-reveal><h3>세포 배양</h3><p>줄기세포·면역세포의 배양과 확장, 제조 공정 연구</p><div class="tags" style="margin-top:16px"><span>MSC</span><span>NK</span></div></article>
+        <article data-reveal style="--d:.06s"><h3>기능평가</h3><p>세포 활성, 세포독성, 면역조절능 등의 정량 평가</p><div class="tags" style="margin-top:16px"><span>POTENCY</span><span>CYTOTOXICITY</span></div></article>
+        <article data-reveal style="--d:.12s"><h3>EV 분석</h3><p>세포외소포체의 분리·정제와 특성 분석</p><div class="tags" style="margin-top:16px"><span>EV</span><span>EXOSOME</span></div></article>
+        <article data-reveal style="--d:.18s"><h3>오가노이드</h3><p>환자 유래 종양 모델과 간 오가노이드 기반 평가</p><div class="tags" style="margin-top:16px"><span>PDO</span><span>DRUG RESPONSE</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pipeline" data-page="rnd" aria-labelledby="pl-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>02</b><span>PIPELINE</span></p>
+          <h2 class="title sm" id="pl-title">파이프라인</h2>
+        </div>
+        <p class="intro">진행 중인 연구 프로그램과 장기 비전입니다. 각 단계는 전략적 개발 계획이며, 완료나 인허가 획득을 뜻하지 않습니다.</p>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="pipe">
+          <thead><tr><th scope="col">프로그램</th><th scope="col">분야</th><th scope="col">목표</th><th scope="col">단계</th></tr></thead>
+          <tbody>
+            <tr class="group"><td colspan="4">CURRENT PROGRAMS</td></tr>
+            <tr><td>차세대 NK</td><td>재생의료 · 면역세포</td><td>CIML NK 등 기능을 강화한 NK 세포 연구</td><td><span class="tbd">확인 후 기재</span></td></tr>
+            <tr><td>EV 기반 연구</td><td>재생의료</td><td>EV의 특성 분석과 기능평가, 응용 연구</td><td><span class="tbd">확인 후 기재</span></td></tr>
+            <tr><td>Onco-PDO</td><td>정밀항암</td><td>환자 유래 오가노이드 기반 항암제 반응평가 플랫폼</td><td><span class="tbd">확인 후 기재</span></td></tr>
+            <tr><td>면역항암 평가</td><td>정밀항암</td><td>eLive 등을 활용한 면역항암제 반응평가</td><td><span class="tbd">확인 후 기재</span></td></tr>
+            <tr class="group"><td colspan="4">LONG-TERM VISION</td></tr>
+            <tr><td>DC·NK 연계 면역치료</td><td>면역세포</td><td>수지상세포(DC)와 NK 세포를 연계한 면역치료 연구</td><td>장기 비전</td></tr>
+            <tr><td>EV 기반 내성 분석</td><td>정밀항암</td><td>EV를 활용해 치료 내성의 원인을 분석</td><td>장기 비전</td></tr>
+            <tr><td>데이터 기반 치료 전략</td><td>공통</td><td>평가·연구 데이터를 통합해 치료 전략 수립을 지원</td><td>장기 비전</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="organoid-service" data-page="rnd" aria-labelledby="os-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>03</b><span>ORGANOID RESEARCH SERVICES</span></p>
+          <h2 class="title sm" id="os-title">오가노이드 연구서비스</h2>
+        </div>
+        <div>
+          <p class="intro">종양·간 오가노이드를 활용한 약물반응 및 독성평가 연구서비스를 개발하고 있습니다.</p>
+          <p class="status">현재 단계: 서비스 개발 방향 · 제공 범위와 일정은 확정 후 안내합니다.</p>
+        </div>
+      </div>
+      <div class="split2">
+        <article data-reveal><small>TUMOR ORGANOID</small><h3>약물반응 평가</h3><p>종양 오가노이드에서 후보 물질과 항암제의 반응을 비교하는 연구서비스</p></article>
+        <article data-reveal style="--d:.08s"><small>LIVER ORGANOID</small><h3>독성평가</h3><p>간 오가노이드에서 후보 물질의 간독성을 평가하는 연구서비스</p></article>
+      </div>
+      <div class="cta-row" data-reveal><a class="btn btn-solid" href="#inquiry" data-inquiry="research"><span>연구서비스 문의</span><span class="arr"></span></a></div>
+    </div>
+  </section>
+
+  <section class="section" id="achievements" data-page="rnd" aria-labelledby="ac-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><b>04</b><span>PUBLICATIONS &amp; IP</span></p>
+          <h2 class="title sm" id="ac-title">연구성과</h2>
+        </div>
+        <p class="intro">공개 가능한 논문, 특허, 학회 발표, 연구 과제를 소개합니다.</p>
+      </div>
+      <div class="cats">
+        <article data-reveal><h3>논문</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
+        <article data-reveal style="--d:.06s"><h3>특허</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
+        <article data-reveal style="--d:.12s"><h3>학회 발표</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
+        <article data-reveal style="--d:.18s"><h3>연구 과제</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NEWS & CONTACT ================= -->
+  <section class="page-hero ph-news" data-page="news" data-page-hero aria-label="소식·문의">
+    <div class="wrap">
+      <p class="eyebrow">NEWS &amp; CONTACT</p>
+      <h1 class="page-title" data-i18n="navNews">소식·문의</h1>
+      <p class="page-sub" data-i18n="phNews">레트로셀랩바이오의 소식을 전하고, 목적별 문의를 받습니다.</p>
+      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>NEWS &amp; CONTACT</p>
+    </div>
+    <nav class="subnav" aria-label="소식·문의 하위 메뉴"><div class="wrap">
+      <a href="#news" data-i18n="subNews">회사 소식</a><a href="#resources" data-i18n="subResources">자료실</a><a href="#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a><a href="#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="news" data-page="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>01</b><span>NEWS</span></p>
+        <h2 class="title sm" id="news-title">회사 소식</h2>
+      </div>
+      <div class="empty" data-reveal><strong>등록된 소식이 없습니다</strong>회사 소식과 보도자료는 이곳에 게시됩니다.</div>
+    </div>
+  </section>
+
+  <section class="section alt" id="resources" data-page="news" aria-labelledby="res-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>02</b><span>RESOURCES</span></p>
+        <h2 class="title sm" id="res-title">자료실</h2>
+      </div>
+      <div class="empty" data-reveal><strong>자료를 준비하고 있습니다</strong>회사소개서와 사업 안내 자료는 확정 후 게시됩니다.</div>
+    </div>
+  </section>
+
+  <section class="section contact" id="inquiry" data-page="news" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div data-reveal>
+        <p class="label"><b>03</b><span>INQUIRY</span></p>
+        <h2 class="title" id="contact-title">무엇을<br><span>도와드릴까요?</span></h2>
+        <p class="intro">문의 목적을 고르면 필요한 항목만 보입니다.</p>
+        <p class="note" data-i18n="contactNote">현재 시안에서는 서버로 개인정보를 전송하지 않습니다. 문의 문구 복사 기능만 제공합니다.</p>
+      </div>
+      <form class="form" id="inquiry-form" novalidate data-reveal style="--d:.1s">
+        <p class="pick-label" id="pick-label">문의 유형</p>
+        <div class="type-pick" role="radiogroup" aria-labelledby="pick-label">
+          <label><input type="radio" name="kind" value="cellbank" checked><strong>셀뱅킹·프라이빗 케어</strong><span>개인 고객</span></label>
+          <label><input type="radio" name="kind" value="hospital"><strong>의료기관 협력</strong><span>병원·의료진</span></label>
+          <label><input type="radio" name="kind" value="research"><strong>기업·공동연구</strong><span>기업·연구기관</span></label>
+          <label><input type="radio" name="kind" value="other"><strong>투자·기타</strong><span>그 밖의 문의</span></label>
+        </div>
+
+        <fieldset class="fieldset" data-kind="cellbank">
+          <label class="field" for="cb-name"><span>이름</span><input id="cb-name" name="이름" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="field" for="cb-contact"><span>연락처 (전화 또는 이메일)</span><input id="cb-contact" name="연락처" type="text" autocomplete="tel" maxlength="120" required></label>
+          <label class="field full" for="cb-interest"><span>관심 서비스</span>
+            <select id="cb-interest" name="관심 서비스"><option>셀뱅킹</option><option>프라이빗 케어</option><option>둘 다 / 아직 모르겠음</option></select>
+          </label>
+          <label class="field full" for="cb-msg"><span>문의 내용</span><textarea id="cb-msg" name="문의 내용" rows="4" maxlength="2000" required></textarea></label>
+        </fieldset>
+
+        <fieldset class="fieldset" data-kind="hospital" hidden>
+          <label class="field" for="h-org"><span>기관명</span><input id="h-org" name="기관명" type="text" autocomplete="organization" maxlength="100" required></label>
+          <label class="field" for="h-person"><span>담당자</span><input id="h-person" name="담당자" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="field" for="h-area"><span>협력 관심 분야</span>
+            <select id="h-area" name="협력 관심 분야"><option>재생의료·세포 연구</option><option>정밀항암 플랫폼 (Onco-PDO·면역항암 평가)</option><option>셀뱅킹·프라이빗 케어 연계</option><option>기타</option></select>
+          </label>
+          <label class="field" for="h-contact"><span>연락처 (전화 또는 이메일)</span><input id="h-contact" name="연락처" type="text" maxlength="120" required></label>
+        </fieldset>
+
+        <fieldset class="fieldset" data-kind="research" hidden>
+          <label class="field" for="r-org"><span>기업·기관명</span><input id="r-org" name="기업·기관명" type="text" autocomplete="organization" maxlength="100" required></label>
+          <label class="field" for="r-field"><span>연구 분야</span><input id="r-field" name="연구 분야" type="text" maxlength="120" required></label>
+          <label class="field full" for="r-msg"><span>요청 내용</span><textarea id="r-msg" name="요청 내용" rows="4" maxlength="2000" required></textarea></label>
+          <label class="field full" for="r-contact"><span>연락처 (전화 또는 이메일)</span><input id="r-contact" name="연락처" type="text" maxlength="120" required></label>
+        </fieldset>
+
+        <fieldset class="fieldset" data-kind="other" hidden>
+          <label class="field" for="o-org"><span>소속</span><input id="o-org" name="소속" type="text" autocomplete="organization" maxlength="100"></label>
+          <label class="field" for="o-name"><span>이름</span><input id="o-name" name="이름" type="text" autocomplete="name" maxlength="80" required></label>
+          <label class="field full" for="o-msg"><span>문의 내용</span><textarea id="o-msg" name="문의 내용" rows="4" maxlength="2000" required></textarea></label>
+          <label class="field full" for="o-contact"><span>연락처 (전화 또는 이메일)</span><input id="o-contact" name="연락처" type="text" maxlength="120" required></label>
+        </fieldset>
+
+        <p class="form-note">첫 문의에서는 진료기록이나 검사 결과를 받지 않습니다. 필요한 경우 후속 상담에서 별도로 안내합니다.</p>
+        <div class="field full">
+          <button class="btn btn-solid" type="submit"><span data-i18n="copyInquiry">문의 내용 복사하기</span><span class="arr"></span></button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a href="#top" aria-label="RetroCellLab Bio Home"><img src="assets/logo-on-dark.png" alt="RETROCELL LAB BIO" width="221" height="68"></a>
+        <p data-i18n="footerTagline">재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼</p>
+        <p class="loc" data-i18n="footerLocation">대한민국 · 상세 기업정보 확인 후 반영 예정</p>
+      </div>
+      <nav class="sitemap" aria-label="Sitemap">
+        <div><h3 data-i18n="navCompany">회사소개</h3><ul><li><a href="#about" data-i18n="subAbout">기업소개</a></li><li><a href="#vision" data-i18n="subVision">비전</a></li><li><a href="#people" data-i18n="subPeople">경영진·연구진</a></li><li><a href="#network" data-i18n="subNetwork">협력 네트워크</a></li></ul></div>
+        <div><h3 data-i18n="navRegen">재생의료</h3><ul><li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li><li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li><li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li><li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li></ul></div>
+        <div><h3 data-i18n="navOncology">정밀항암</h3><ul><li><a href="#oncology" data-i18n="subOverview">사업 소개</a></li><li><a href="#onco-pdo">Onco-PDO</a></li><li><a href="#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li><li><a href="#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li></ul></div>
+        <div><h3 data-i18n="navCellbank">셀뱅킹</h3><ul><li><a href="#cellbank" data-i18n="subOverview">사업 소개</a></li><li><a href="#storage-targets" data-i18n="subTargets">보관 대상</a></li><li><a href="#storage-quality" data-i18n="subQuality">보관·품질관리</a></li><li><a href="#private-care" data-i18n="subPrivate">프라이빗 케어</a></li><li><a href="#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li></ul></div>
+        <div><h3 data-i18n="navRnd">연구개발</h3><ul><li><a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li><li><a href="#pipeline" data-i18n="subPipeline">파이프라인</a></li><li><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li><li><a href="#achievements" data-i18n="subAchievements">연구성과</a></li></ul></div>
+        <div><h3 data-i18n="navNews">소식·문의</h3><ul><li><a href="#news" data-i18n="subNews">회사 소식</a></li><li><a href="#resources" data-i18n="subResources">자료실</a></li><li><a href="#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a></li><li><a href="#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="f-legal"><span data-i18n="footerDisclaimer">이 사이트는 공개 전 검토용 시안입니다. 소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.</span> <span data-i18n="footerTrademarks">제품·플랫폼 명칭의 상표권은 각 권리자에게 있습니다.</span></p>
+    <div class="f-bottom">
+      <small>© <span id="year">2026</span> RetroCellLab Bio. All rights reserved.</small>
+      <a href="#top" data-to-top>BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="맨 위로" data-i18n-aria="toTop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script src="shared/site.js"></script>
+</body>
+</html>
