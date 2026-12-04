@@ -331,9 +331,15 @@ html.js:not(.ready){scroll-behavior:auto}
 /* home: shared foundation */
 .foundation{background:var(--navy)}
 .found-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--line-dark)}
-.found-grid li{padding:34px clamp(16px,2vw,30px) 6px 0}
-.found-grid li+li{padding-left:clamp(16px,2vw,30px);border-left:1px solid var(--line-dark)}
-.found-grid svg{display:block;width:40px;height:40px;color:var(--mint)}
+.found-grid{column-gap:clamp(20px,2.4vw,36px)}
+.found-grid li{padding:34px 0 6px}
+
+.found-art{aspect-ratio:4/3;border-radius:6px;background:#e6eef6 center / cover no-repeat;box-shadow:0 14px 32px -18px rgba(12,38,70,.55);transition:transform .5s ease,box-shadow .5s ease}
+.found-grid li:hover .found-art{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(12,38,70,.6)}
+.fa-culture{background-image:url(assets/found-culture.jpg)}
+.fa-assay{background-image:url(assets/found-assay.jpg)}
+.fa-organoid{background-image:url(assets/found-organoid.jpg)}
+.fa-storage{background-image:url(assets/found-storage.jpg)}
 .found-grid h3{margin:22px 0 8px;font-size:19px;font-weight:500;color:#fff;letter-spacing:-.02em}
 .found-grid p{font-size:14.5px;color:var(--on-dark-muted)}
 
@@ -472,7 +478,7 @@ html.js:not(.ready){scroll-behavior:auto}
   .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .biz3,.aud,.duo,.trio,.targets,.people,.qgrid,.meta,.split2{grid-template-columns:minmax(0,1fr)}
   .found-grid,.values.four,.cats,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .found-grid li,.found-grid li+li{padding:28px 18px 18px 0;border-left:0}
+  .found-grid li,.found-grid li+li{padding:28px 0 18px;border-left:0}
   .chain{row-gap:24px}
   .meta div,.meta div+div{padding:14px 0;border-left:0}
   .meta div+div{border-top:1px solid var(--line)}
@@ -532,6 +538,7 @@ html.js:not(.ready){scroll-behavior:auto}
 .page-hero::before{background:linear-gradient(90deg,rgba(246,249,252,.93) 0%,rgba(246,249,252,.78) 30%,rgba(246,249,252,.15) 58%,rgba(246,249,252,0) 80%),linear-gradient(0deg,rgba(246,249,252,.7) 0%,rgba(246,249,252,0) 28%)}
 /* the photo itself stays at full strength on the right; only the text side is washed */
 .hero-desc,.page-sub{color:#3d536a}
+.hero-desc{color:var(--ink);font-weight:500;text-shadow:0 0 18px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.7)}
 .tlink{border-bottom-color:var(--rule)}
 .hero-foot{border-top-color:var(--line)}
 .motto{color:var(--muted)}.motto small{color:var(--soft-note)}
@@ -559,14 +566,6 @@ html.js:not(.ready){scroll-behavior:auto}
     <a class="brand brand-badge" href="#top" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
     <nav class="gnb" id="gnb" aria-label="Primary">
       <ul class="gnb-top">
-        <li><a href="#about" data-i18n="navCompany">회사소개</a>
-          <ul class="gnb-sub">
-            <li><a href="#about" data-i18n="subAbout">기업소개</a></li>
-            <li><a href="#vision" data-i18n="subVision">비전</a></li>
-            <li><a href="#people" data-i18n="subPeople">경영진·연구진</a></li>
-            <li><a href="#network" data-i18n="subNetwork">협력 네트워크</a></li>
-          </ul>
-        </li>
         <li><a href="#regeneration" data-i18n="navRegen">재생의료</a>
           <ul class="gnb-sub">
             <li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li>
@@ -701,22 +700,22 @@ html.js:not(.ready){scroll-behavior:auto}
       </div>
       <ul class="found-grid" data-reveal>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><ellipse cx="20" cy="25" rx="15" ry="6"/><path d="M5 25v3c0 3.3 6.7 6 15 6s15-2.7 15-6v-3"/><circle cx="15" cy="24" r="1.6"/><circle cx="22" cy="26" r="1.6"/><circle cx="26" cy="23" r="1.2"/><path d="M20 6v9M16 10l4 5 4-5"/></svg>
+          <div class="found-art fa-culture" role="img" aria-label="클린벤치에서 연구원이 배양 플라스크를 확인하는 모습"></div>
           <h3>세포 배양·제조</h3>
           <p>줄기세포와 면역세포를 일정한 조건에서 배양하고 제조 과정을 기록합니다.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 33h30"/><path d="M8 33V21M16 33V13M24 33V17M32 33V8"/><path d="M8 18l8-8 8 4 8-9"/></svg>
+          <div class="found-art fa-assay" role="img" aria-label="96웰 플레이트를 측정하는 분석 장비와 유세포 분석·용량 반응 그래프"></div>
           <h3>기능 평가</h3>
           <p>세포의 특성과 활성, 약물·면역 반응을 정량적으로 측정합니다.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="20" cy="20" r="14"/><circle cx="20" cy="20" r="6"/><circle cx="12" cy="14" r="2.5"/><circle cx="28" cy="15" r="2.5"/><circle cx="13" cy="27" r="2.5"/><circle cx="27" cy="27" r="2.5"/></svg>
+          <div class="found-art fa-organoid" role="img" aria-label="3차원 구조의 오가노이드 일러스트"></div>
           <h3>오가노이드 모델</h3>
           <p>환자 유래 3차원 조직 모델로 실제에 가까운 반응을 연구합니다.</p>
         </li>
         <li>
-          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="14" y="5" width="12" height="30" rx="3"/><path d="M14 12h12M18 17h4M18 21h4M18 25h4"/><path d="M33 9v8M29 13h8M30.2 10.2l5.6 5.6M35.8 10.2l-5.6 5.6"/></svg>
+          <div class="found-art fa-storage" role="img" aria-label="액체질소 탱크에서 꺼낸 바코드 보관 튜브를 스캔하는 모습"></div>
           <h3>보관·추적관리</h3>
           <p>보관 조건과 이력을 관리해 세포 자원의 상태를 확인할 수 있게 합니다.</p>
         </li>
@@ -748,7 +747,6 @@ html.js:not(.ready){scroll-behavior:auto}
             <li><span class="n">B</span><div><strong>임상연구 의료기관</strong><p>연구 프로토콜, 검체, 임상 적용 가능성 연구 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
             <li><span class="n">C</span><div><strong>제조·품질관리 협력</strong><p>세포 제조, 품질시험, 보관 체계 운영 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
           </ul>
-          <div class="duo-foot"><a class="more" href="#network">협력 네트워크 보기<span class="arr"></span></a></div>
         </div>
       </div>
     </div>
@@ -775,101 +773,6 @@ html.js:not(.ready){scroll-behavior:auto}
         <a href="#inquiry" data-inquiry="hospital" data-reveal style="--d:.08s"><p class="kicker">HOSPITALS</p><h3>의료기관</h3><p>검사 플랫폼 검증, 세포 관련 연구 협력을 논의합니다.</p><span class="more">의료기관 협력 문의<span class="arr"></span></span></a>
         <a href="#inquiry" data-inquiry="research" data-reveal style="--d:.16s"><p class="kicker">COMPANIES · INSTITUTES</p><h3>기업·연구기관</h3><p>공동연구와 오가노이드 연구서비스를 논의합니다.</p><span class="more">공동연구·연구서비스 문의<span class="arr"></span></span></a>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= COMPANY ================= -->
-  <section class="page-hero ph-company" data-page="company" data-page-hero aria-label="회사소개">
-    <div class="wrap">
-      <p class="eyebrow">COMPANY</p>
-      <h1 class="page-title" data-i18n="navCompany">회사소개</h1>
-      <p class="page-sub" data-i18n="phCompany">세포 과학을 개인 맞춤형 의료의 가능성으로 연결합니다.</p>
-      <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>COMPANY</p>
-    </div>
-    <nav class="subnav" aria-label="회사소개 하위 메뉴"><div class="wrap">
-      <a href="#about" data-i18n="subAbout">기업소개</a><a href="#vision" data-i18n="subVision">비전</a><a href="#people" data-i18n="subPeople">경영진·연구진</a><a href="#network" data-i18n="subNetwork">협력 네트워크</a><a href="#company-info" data-i18n="subFacts">회사 현황</a>
-    </div></nav>
-  </section>
-
-  <section class="section about" id="about" data-page="company" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="about-grid">
-        <div data-reveal>
-          <p class="label"><b>01</b><span>ABOUT US</span></p>
-          <h2 class="title" id="about-title">세포 과학을<br><span>개인 맞춤형 의료의<br>가능성으로 연결합니다.</span></h2>
-        </div>
-        <div class="about-copy" data-reveal style="--d:.1s">
-          <p class="lead">셀라이언스는 세포 및 오가노이드 기술을 기반으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업입니다.</p>
-          <p class="intro" style="margin-top:22px">세포 제조와 기능 평가 역량을 발전시키고, 의료기관 및 기술 파트너와의 협력을 통해 연구 성과가 실제 의료 현장에서 활용될 수 있는 기반을 구축하고자 합니다.</p>
-          <blockquote class="quote">From cell science to personalized care.</blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="vision" data-page="company" aria-labelledby="vision-title">
-    <div class="wrap">
-      <div data-reveal>
-        <p class="label"><b>02</b><span>VISION</span></p>
-        <h2 class="title sm" id="vision-title">세 가지 사업,<br><span>하나의 세포 기반 플랫폼</span></h2>
-      </div>
-      <div class="values">
-        <div class="value" data-reveal><p class="n">01</p><h3>재생의료</h3><p>줄기세포와 면역세포의 기능을 연구하고, 품질을 바탕으로 임상 적용 가능성을 넓힙니다.</p></div>
-        <div class="value" data-reveal style="--d:.08s"><p class="n">02</p><h3>정밀항암</h3><p>환자마다 다른 종양의 반응을 이해하고, 개인별 치료 선택을 돕는 평가 기반을 만듭니다.</p></div>
-        <div class="value" data-reveal style="--d:.16s"><p class="n">03</p><h3>셀뱅킹</h3><p>개인의 세포 자원을 체계적으로 보관해 미래의 활용 가능성을 준비합니다.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="people" data-page="company" aria-labelledby="people-title">
-    <div class="wrap">
-      <div class="split-head" data-reveal>
-        <div>
-          <p class="label"><b>03</b><span>LEADERSHIP &amp; SCIENTISTS</span></p>
-          <h2 class="title sm" id="people-title">경영진·연구진</h2>
-        </div>
-        <p class="intro">담당 분야와 관련 경력, 주요 연구·사업 경험을 소개합니다.</p>
-      </div>
-      <div class="people">
-        <article class="person" data-reveal><div class="ph">PHOTO</div><div class="pb"><small>MANAGEMENT</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
-        <article class="person" data-reveal style="--d:.08s"><div class="ph">PHOTO</div><div class="pb"><small>RESEARCH</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
-        <article class="person" data-reveal style="--d:.16s"><div class="ph">PHOTO</div><div class="pb"><small>MANUFACTURING · QUALITY</small><dl><div><dt>이름·직함</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>담당 분야</dt><dd><span class="tbd">확인 후 기재</span></dd></div><div><dt>주요 경력·경험</dt><dd><span class="tbd">확인 후 기재</span></dd></div></dl></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="network" data-page="company" aria-labelledby="network-title">
-    <div class="wrap">
-      <div class="split-head" data-reveal>
-        <div>
-          <p class="label"><b>04</b><span>PARTNER NETWORK</span></p>
-          <h2 class="title sm" id="network-title">협력 네트워크</h2>
-        </div>
-        <p class="intro">기관별 협력 역할을 소개합니다. 기관명과 로고는 공개 가능한 협력 범위가 확인된 경우에 게시합니다.</p>
-      </div>
-      <div class="trio">
-        <article data-reveal><small>TECHNOLOGY</small><h3>기술개발</h3><p>오가노이드, 면역세포, 분석 플랫폼의 공동 개발과 검증</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
-        <article data-reveal style="--d:.08s"><small>CLINICAL</small><h3>임상연구</h3><p>의료기관과의 연구 프로토콜, 검체, 임상 적용 가능성 연구</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
-        <article data-reveal style="--d:.16s"><small>MANUFACTURING · QC</small><h3>제조·품질관리</h3><p>세포 제조, 품질시험, 보관 체계의 운영과 관리</p><p style="margin-top:14px"><span class="tbd">협력기관 확인 후 게시</span></p></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="company-info" data-page="company" aria-labelledby="facts-title">
-    <div class="wrap">
-      <div data-reveal>
-        <p class="label"><b>05</b><span>COMPANY FACTS</span></p>
-        <h2 class="title sm" id="facts-title">회사 현황</h2>
-      </div>
-      <dl class="facts" data-reveal>
-        <div><dt>회사명</dt><dd>셀라이언스 (Celliance)</dd></div>
-        <div><dt>설립</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
-        <div><dt>대표자</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
-        <div><dt>주요 사업</dt><dd>재생의료 · 정밀항암 · 셀뱅킹</dd></div>
-        <div><dt>주요 연혁</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
-        <div><dt>소재지</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
-        <div><dt>연락처</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
-      </dl>
     </div>
   </section>
 
@@ -1450,7 +1353,6 @@ html.js:not(.ready){scroll-behavior:auto}
         <p class="loc" data-i18n="footerLocation">대한민국 · 상세 기업정보 확인 후 반영 예정</p>
       </div>
       <nav class="sitemap" aria-label="Sitemap">
-        <div><h3 data-i18n="navCompany">회사소개</h3><ul><li><a href="#about" data-i18n="subAbout">기업소개</a></li><li><a href="#vision" data-i18n="subVision">비전</a></li><li><a href="#people" data-i18n="subPeople">경영진·연구진</a></li><li><a href="#network" data-i18n="subNetwork">협력 네트워크</a></li></ul></div>
         <div><h3 data-i18n="navRegen">재생의료</h3><ul><li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li><li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li><li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li><li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li></ul></div>
         <div><h3 data-i18n="navOncology">정밀항암</h3><ul><li><a href="#oncology" data-i18n="subOverview">사업 소개</a></li><li><a href="#onco-pdo">Onco-PDO</a></li><li><a href="#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li><li><a href="#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li></ul></div>
         <div><h3 data-i18n="navCellbank">셀뱅킹</h3><ul><li><a href="#cellbank" data-i18n="subOverview">사업 소개</a></li><li><a href="#storage-targets" data-i18n="subTargets">보관 대상</a></li><li><a href="#storage-quality" data-i18n="subQuality">보관·품질관리</a></li><li><a href="#private-care" data-i18n="subPrivate">프라이빗 케어</a></li><li><a href="#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li></ul></div>
