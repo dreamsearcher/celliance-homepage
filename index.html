@@ -237,7 +237,8 @@ html.js [data-reveal].is-in{animation:rise 1s var(--ease) both;animation-delay:v
   .gnb-top>li{display:block;height:auto;padding:22px 0;border-bottom:1px solid var(--line-dark)}
   .gnb-top>li>a{height:auto;padding:0;font-size:19px;letter-spacing:.18em}
   .gnb-top>li>a::after{display:none}
-  .gnb-sub{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px;opacity:1;visibility:visible;transform:none;white-space:normal}
+  .gnb-sub{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px;opacity:1;visibility:inherit;transform:none;white-space:normal}
+  .gnb:hover .gnb-sub,.gnb:focus-within .gnb-sub{visibility:inherit}
   .gnb-sub .cap{width:100%;margin-bottom:0}
   .gnb-panel{display:none}
 }
