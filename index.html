@@ -315,7 +315,8 @@ html.js:not(.ready){scroll-behavior:auto}
 .subnav a:first-child{padding-left:0}
 .subnav a:hover{color:#fff;border-color:var(--mint)}
 .ph-company{--ph-img:var(--img-hero)}.ph-oncology{--ph-img:var(--img-organoid)}.ph-regeneration{--ph-img:var(--img-msc)}.ph-rnd{--ph-img:var(--img-twin)}
-.ph-cellbank{--ph-img:var(--img-cellbank);background-position:62% 38%}
+.ph-cellbank{--ph-img:linear-gradient(90deg,#0b1c2c 0%,#2a4558 28%,#9fb3be 44%,#cddbe1 58%,#e3ecef 100%)}
+.ph-cellbank::after{content:"";position:absolute;top:0;right:0;bottom:0;z-index:-2;aspect-ratio:4/3;max-width:100%;background:url(assets/cellbank-banner.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .ph-news{background-image:linear-gradient(120deg,var(--night),var(--navy-2))}
 
 /* home: three businesses */
