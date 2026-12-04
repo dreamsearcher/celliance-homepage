@@ -376,11 +376,13 @@ html.js:not(.ready){scroll-behavior:auto}
 .chain .step-n{font:400 12px/1 var(--display);letter-spacing:.16em;color:var(--teal)}
 .chain strong{display:block;margin-top:10px;font-size:17px;font-weight:500;letter-spacing:-.015em}
 .chain p{margin-top:6px;font-size:14px;color:var(--muted)}
+.chain.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
 .trio article{padding:28px clamp(20px,2.2vw,30px) 30px;background:var(--mist);border-top:2px solid var(--teal)}
 .trio small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
 .trio h3{margin:12px 0 8px;font-size:19px;font-weight:500;letter-spacing:-.02em}
 .trio p{font-size:14.5px;color:var(--muted)}
+.trio .points strong{font-weight:500;color:var(--ink)}
 .trio .points{margin-top:12px}.trio .points li{font-size:14.5px}
 .notice{margin-top:clamp(28px,3vw,40px);padding:24px clamp(20px,2.6vw,34px);background:var(--teal-tint);border-left:2px solid var(--teal);color:var(--on-dark-muted)}
 .notice strong{display:block;font-size:15.5px;font-weight:500;color:var(--ink)}
@@ -480,13 +482,15 @@ html.js:not(.ready){scroll-behavior:auto}
 @media (max-width:560px){
   .hdr-cta{display:none}
   .lang{margin-left:auto}
-  .found-grid,.values.four,.cats,.chain,.type-pick,.fieldset{grid-template-columns:minmax(0,1fr)}
+  .found-grid,.values.four,.cats,.chain,.chain.c3,.type-pick,.fieldset{grid-template-columns:minmax(0,1fr)}
   .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
 }
 .kicker{font:500 11.5px/1.4 var(--display);letter-spacing:.26em;color:var(--teal)}
 .aud p.kicker{font-size:11.5px;color:var(--teal)}
 .process-fig{display:grid;grid-template-columns:minmax(0,498px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin:clamp(36px,4vw,56px) 0 0;padding:clamp(18px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
 .process-fig img{width:100%;height:auto;border-radius:2px}
+.wide-fig{margin:clamp(32px,4vw,52px) 0 0;padding:clamp(12px,1.6vw,22px);background:var(--mist);border:1px solid var(--line)}
+.wide-fig img{display:block;width:100%;height:auto;border-radius:2px}
 .process-fig h3{margin:10px 0 18px;font-size:22px;font-weight:500;letter-spacing:-.02em}
 .proc-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
 .proc-steps .step-n{font:400 12px/1.9 var(--display);letter-spacing:.16em;color:var(--teal)}
@@ -919,12 +923,21 @@ html.js:not(.ready){scroll-behavior:auto}
       <div data-reveal>
         <p class="label"><b>02</b><span>NK CELLS</span></p>
         <h2 class="title sm" id="nk-title">NK 면역세포</h2>
+        <p class="intro" style="margin-top:18px;max-width:640px">CIML NK 기반 정밀 면역항암 연구 — 기억유사 NK 세포와 환자 유래 암 오가노이드를 연결합니다.</p>
       </div>
+      <figure class="wide-fig" data-reveal>
+        <img src="assets/nk-ciml-overview.jpg" width="1663" height="763" loading="lazy" alt="CIML NK 기반 정밀 면역항암 개념도: 01 NK 세포의 작용(암세포 직접 공격, 항체 의존성 세포독성), 02 기억유사 NK 세포(CIML NK, 재자극 시 강화된 면역반응), 03 환자 맞춤형 연구(환자 유래 암 오가노이드, 환자·면역세포 AI 매칭). 고순도 NK 세포 제조 연구, CIML NK 기능 평가, 환자별 면역치료 후보 탐색으로 이어지는 연구 흐름.">
+      </figure>
       <div class="trio">
-        <article data-reveal><small>WHAT IT IS</small><h3>어떤 세포인가</h3><p>NK(자연살해) 세포는 선천면역을 담당하는 림프구로, 미리 감작되지 않아도 암세포나 감염된 세포를 인식해 제거합니다.</p></article>
-        <article data-reveal style="--d:.08s"><small>WHAT WE STUDY</small><h3>무엇을 연구하는가</h3><ul class="points"><li>혈액에서 분리한 NK 세포의 확장배양</li><li>세포독성, 사이토카인 분비, 활성 수용체 등 기능평가</li><li>종양 모델과의 공동배양 평가</li></ul></article>
-        <article data-reveal style="--d:.16s"><small>NEXT GENERATION</small><h3>어떤 역량을 구축하는가</h3><p>CIML(사이토카인 유도 기억 유사) NK처럼 사이토카인 자극으로 기능을 강화한 차세대 NK 세포 연구로 확장합니다.</p></article>
+        <article data-reveal><small>01 · HOW NK CELLS WORK</small><h3>NK 세포의 작용</h3><p>NK(자연살해) 세포는 선천면역을 담당하는 림프구로, 미리 감작되지 않아도 암세포를 인식해 제거합니다.</p><ul class="points"><li><strong>암세포 직접 공격</strong> — 퍼포린·그랜자임 등 세포독성 과립을 방출해 표적 세포를 제거합니다.</li><li><strong>항체 의존성 세포독성(ADCC)</strong> — 암세포에 결합한 항체를 CD16 수용체로 인식해 공격합니다.</li></ul></article>
+        <article data-reveal style="--d:.08s"><small>02 · MEMORY-LIKE NK</small><h3>기억유사 NK 세포 (CIML NK)</h3><p>Cytokine-Induced Memory-Like NK Cells. IL-12·IL-15·IL-18 등 사이토카인으로 사전 자극한 NK 세포는, 재자극을 받았을 때 더 강화된 면역반응을 보입니다.</p><ul class="points"><li>재자극 시 강화된 면역반응</li><li>항종양 활성과 기능 지속성 연구</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>03 · PERSONALIZED RESEARCH</small><h3>환자 맞춤형 연구</h3><p>환자마다 다른 암의 특성을 반영해, 어떤 면역세포가 잘 반응하는지 탐색합니다.</p><ul class="points"><li><strong>환자 유래 암 오가노이드</strong> — NK 세포와 공동배양해 종양 살상 효과를 평가합니다.</li><li><strong>환자·면역세포 AI 매칭 연구</strong> — 평가 데이터를 바탕으로 환자와 면역세포의 조합을 분석합니다.</li></ul></article>
       </div>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>고순도 NK 세포 제조 연구</strong><p>혈액에서 분리한 NK 세포의 확장배양과 순도 관리</p></li>
+        <li><span class="step-n">02</span><strong>CIML NK 기능 평가</strong><p>세포독성, 사이토카인 분비, 활성 수용체 분석</p></li>
+        <li><span class="step-n">03</span><strong>환자별 면역치료 후보 탐색</strong><p>오가노이드 공동배양과 데이터 기반 매칭</p></li>
+      </ol>
     </div>
   </section>
 
@@ -933,12 +946,25 @@ html.js:not(.ready){scroll-behavior:auto}
       <div data-reveal>
         <p class="label"><b>03</b><span>EXTRACELLULAR VESICLES</span></p>
         <h2 class="title sm" id="ev-title">EV·엑소좀 연구</h2>
+        <p class="intro" style="margin-top:18px;max-width:680px">MSC-엑소좀 Priming Series — 배양 조건(프라이밍)을 달리한 MSC-엑소좀의 분비인자 20종을 분석해, 조건별 기능적 특성을 데이터로 해석합니다.</p>
       </div>
       <div class="trio">
-        <article data-reveal><small>WHAT IT IS</small><h3>어떤 물질인가</h3><p>세포외소포체(EV)는 세포가 분비하는 막으로 싸인 작은 입자입니다. 엑소좀을 포함하며, 단백질과 RNA 등을 다른 세포로 전달합니다.</p></article>
-        <article data-reveal style="--d:.08s"><small>WHAT WE STUDY</small><h3>무엇을 연구하는가</h3><ul class="points"><li>배양액에서 EV를 분리·정제하는 방법</li><li>입자 크기·농도, 형태, 표지 단백질(CD9·CD63·CD81) 분석</li><li>세포 종류와 배양 조건에 따른 특성 비교</li></ul></article>
-        <article data-reveal style="--d:.16s"><small>CAPABILITIES</small><h3>어떤 역량을 구축하는가</h3><p>EV의 기능평가 방법을 세우고, 재생·면역 분야의 응용 연구로 연결합니다.</p></article>
+        <article data-reveal><small>01 · WHAT IT IS</small><h3>어떤 물질인가</h3><p>세포외소포체(EV)는 세포가 분비하는 막으로 싸인 작은 입자입니다. 엑소좀을 포함하며, 성장인자·사이토카인·RNA 등을 다른 세포로 전달합니다. 중간엽줄기세포(MSC)가 분비하는 엑소좀은 조직 회복과 면역 조절 연구에 활용됩니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>02 · PRIMING SERIES</small><h3>무엇을 연구하는가</h3><p>MSC를 서로 다른 자극으로 프라이밍하면, 분비되는 엑소좀의 인자 구성이 뚜렷하게 달라집니다.</p><ul class="points"><li><strong>4가지 프라이밍 조건</strong> — TNF, IFN-γ, Metformin, NMN(200 μM)</li><li><strong>성장인자 11종</strong> — TGF-β1, EGF, EPO, G-CSF, GM-CSF, HGF, M-CSF, SCF, FGF-basic, VEGF 등</li><li><strong>사이토카인·면역조절 인자</strong> — IFN-γ, IL-2, IL-4, IL-6, IL-10, IL-17A, TNF</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>03 · EV PRODUCTS</small><h3>EV 제품</h3><p>프라이밍 조건별 분비인자 프로파일을 바탕으로 4가지 기능별 MSC-엑소좀 제품 콘셉트를 설계했습니다.</p><ul class="points"><li><strong>Regen™</strong> — 조직 재생·회복 (G-CSF 31배, FGF-basic 6.8배 증가)</li><li><strong>Pain™</strong> — 통증 완화·신경 보호 (항염증성 IL-10 생성)</li><li><strong>Balance™</strong> — 대사 균형·항상성 유지 (염증 신호 IL-6 감소)</li><li><strong>Longevity™</strong> — 항노화·세포 기능 유지 (G-CSF 3.8배, FGF-basic 3.5배 증가)</li></ul></article>
       </div>
+      <figure class="wide-fig" data-reveal>
+        <a href="assets/ev-priming-data.jpg" target="_blank" rel="noopener"><img src="assets/ev-priming-data.jpg" width="1412" height="254" loading="lazy" alt="프라이밍 조건별 MSC-엑소좀 분비인자 분석 데이터. ① 주요 성장인자 11종의 Control 대비 배수 히트맵: Regen(TNF) G-CSF 31.0배, FGF-basic 6.8배; Pain(IFN-γ) G-CSF 0.047배, FGF-basic 0.14배, M-CSF 1.8배; Balance(Metformin) TGF-β1 0.13배; Longevity(NMN 200 μM) G-CSF 3.8배, FGF-basic 3.5배, M-CSF 1.6배, SCF 0.072배. ② 사이토카인 및 면역조절 인자 측정값: Control IL-6 3,638.59, Regen IL-6 25,118.02(6.90배)·IL-4 64.64 검출, Pain IL-6 4,111.30(1.13배)·IL-10 12.52 검출, Balance IL-6 2,623.69(0.72배)·IL-4 36.31 검출, Longevity IL-6 미검출. IFN-γ, IL-2, IL-17A, TNF는 모든 조건에서 변화 없음."></a>
+        <figcaption class="fig-note">분비인자 분석 데이터 — ① 성장인자 11종(Control 대비 배수), ② 사이토카인·면역조절 인자 7종(측정값 및 Control 대비 변화). 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+      </figure>
+      <figure class="wide-fig" data-reveal>
+        <img src="assets/ev-priming-products.jpg" width="1415" height="372" loading="lazy" alt="프라이밍 조건별 MSC-엑소좀 제품 콘셉트 4종. Regen: 조직 재생·회복(G-CSF 31.0배, FGF-basic 6.8배, EPO 1.2배, IL-6 6.90배 증가, IL-4 검출), 데이터 기반 신뢰도 높음. Pain: 통증 완화·신경 보호(GM-CSF 0.28배, G-CSF 0.047배, FGF-basic 0.14배 감소, IL-10 검출), 신뢰도 중간~높음. Balance: 대사 균형·항상성 유지(TGF-β1 0.13배, IL-6 0.72배 감소, IL-4 검출), 신뢰도 중간. Longevity: 항노화·세포 기능 유지(G-CSF 3.8배, FGF-basic 3.5배, M-CSF 1.6배 증가, SCF 0.072배 감소), 신뢰도 중간.">
+      </figure>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>기능 검증</strong><p>세포증식·이동, 염증·통증 모델(IL-6, COX-2), 대사 기능(AMPK, ATP), 노화 지표(p16/p21, SA-β-gal)</p></li>
+        <li><span class="step-n">02</span><strong>EV 특성 정규화</strong><p>입자 수(NTA), EV 마커(CD63·CD81), 가용성 단백질 혼재 여부 확인</p></li>
+        <li><span class="step-n">03</span><strong>효능 평가</strong><p>in vitro 효능 → in vivo 모델 → 임상 검증 단계로 확장</p></li>
+      </ol>
     </div>
   </section>
 
