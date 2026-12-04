@@ -441,6 +441,8 @@ html.js:not(.ready){scroll-behavior:auto}
 .target{display:flex;flex-direction:column;padding:28px clamp(20px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
 .target header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .target h3{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.target header{align-items:center}
+.target-art{flex:none;width:92px;height:auto;margin:-10px -4px -10px 0}
 .chip{flex:none;padding:5px 9px;border:1px solid var(--teal);font-size:11.5px;font-weight:500;line-height:1;color:var(--teal)}
 .target>p{margin-top:12px;font-size:14.5px;color:var(--muted)}
 .target dl{margin:auto 0 0;padding-top:18px}
@@ -1226,12 +1228,12 @@ html.js:not(.ready){scroll-behavior:auto}
         <p class="intro">검토 중인 보관 대상을 소개합니다. 실제 접수가 가능한 항목은 확정되는 대로 ‘접수 가능’으로 표시합니다.</p>
       </div>
       <div class="targets">
-        <article class="target" data-reveal><header><h3>골수 유래 세포</h3><span class="chip">검토 중</span></header><p>골수에서 분리한 단핵세포와 중간엽줄기세포 등이 대상입니다.</p><dl><dt>안내 예정</dt><dd>보관하려는 세포 종류, 채취 과정, 분리·보관 형태</dd></dl></article>
-        <article class="target" data-reveal style="--d:.06s"><header><h3>지방 유래 세포</h3><span class="chip">검토 중</span></header><p>지방조직 자체를 보관하는 방식과, 조직에서 세포를 분리해 보관하는 방식이 있습니다.</p><dl><dt>안내 예정</dt><dd>조직 보관과 분리 세포 보관의 차이, 처리·품질관리 방식</dd></dl></article>
-        <article class="target" data-reveal style="--d:.12s"><header><h3>제대혈</h3><span class="chip">검토 중</span></header><p>출산 때 탯줄과 태반에 남은 혈액으로, 조혈모세포를 포함합니다. 국내에서는 「제대혈 관리 및 연구에 관한 법률」에 따라 허가받은 제대혈은행이 보관합니다.</p><dl><dt>안내 예정</dt><dd>보관 대상의 특성, 서비스 제공 주체와 운영 방식</dd></dl></article>
-        <article class="target" data-reveal><header><h3>제대 조직·유래 세포</h3><span class="chip">검토 중</span></header><p>탯줄 조직과 그 조직에서 얻은 중간엽줄기세포로, 혈액인 제대혈과는 다른 대상입니다.</p><dl><dt>안내 예정</dt><dd>제대혈과의 차이, 조직 또는 분리 세포의 보관 형태</dd></dl></article>
-        <article class="target" data-reveal style="--d:.06s"><header><h3>치수 유래 세포</h3><span class="chip">검토 중</span></header><p>빠진 유치나 발치한 사랑니 등의 치수에서 얻는 줄기세포입니다.</p><dl><dt>안내 예정</dt><dd>채취 가능한 상황, 세포 확보 조건, 보관 대상 기준</dd></dl></article>
-        <article class="target" data-reveal style="--d:.12s"><header><h3>모낭 유래 세포</h3><span class="chip">연구 단계</span></header><p>모낭에서 얻는 세포로, 현재 연구 단계에서 확보·검증 방법을 검토합니다.</p><dl><dt>안내 예정</dt><dd>세포 확보·검증 계획, 연구 단계와 향후 서비스 검토 방향</dd></dl></article>
+        <article class="target" data-reveal><header><h3>골수 유래 세포</h3><img class="target-art" src="assets/cb-bone.png" width="120" height="120" loading="lazy" alt="골수 뼈 단면과 세포 일러스트"></header><p>골수에서 분리한 단핵세포와 중간엽줄기세포 등이 대상입니다.</p><dl><dt>안내 예정</dt><dd>보관하려는 세포 종류, 채취 과정, 분리·보관 형태</dd></dl></article>
+        <article class="target" data-reveal style="--d:.06s"><header><h3>지방 유래 세포</h3><img class="target-art" src="assets/cb-fat.png" width="120" height="120" loading="lazy" alt="지방세포 덩어리와 세포 일러스트"></header><p>지방조직 자체를 보관하는 방식과, 조직에서 세포를 분리해 보관하는 방식이 있습니다.</p><dl><dt>안내 예정</dt><dd>조직 보관과 분리 세포 보관의 차이, 처리·품질관리 방식</dd></dl></article>
+        <article class="target" data-reveal style="--d:.12s"><header><h3>제대혈</h3><img class="target-art" src="assets/cb-cordblood.png" width="120" height="120" loading="lazy" alt="혈액 방울과 적혈구, 세포 일러스트"></header><p>출산 때 탯줄과 태반에 남은 혈액으로, 조혈모세포를 포함합니다. 국내에서는 「제대혈 관리 및 연구에 관한 법률」에 따라 허가받은 제대혈은행이 보관합니다.</p><dl><dt>안내 예정</dt><dd>보관 대상의 특성, 서비스 제공 주체와 운영 방식</dd></dl></article>
+        <article class="target" data-reveal><header><h3>제대 조직·유래 세포</h3><img class="target-art" src="assets/cb-cordtissue.png" width="120" height="120" loading="lazy" alt="탯줄 조직과 세포 일러스트"></header><p>탯줄 조직과 그 조직에서 얻은 중간엽줄기세포로, 혈액인 제대혈과는 다른 대상입니다.</p><dl><dt>안내 예정</dt><dd>제대혈과의 차이, 조직 또는 분리 세포의 보관 형태</dd></dl></article>
+        <article class="target" data-reveal style="--d:.06s"><header><h3>치수 유래 세포</h3><img class="target-art" src="assets/cb-dental.png" width="120" height="120" loading="lazy" alt="치아 단면의 치수와 세포 일러스트"></header><p>빠진 유치나 발치한 사랑니 등의 치수에서 얻는 줄기세포입니다.</p><dl><dt>안내 예정</dt><dd>채취 가능한 상황, 세포 확보 조건, 보관 대상 기준</dd></dl></article>
+        <article class="target" data-reveal style="--d:.12s"><header><h3>모낭 유래 세포</h3><img class="target-art" src="assets/cb-hair.png" width="120" height="120" loading="lazy" alt="피부 단면의 모낭과 세포 일러스트"></header><p>모낭에서 얻는 세포로, 현재 연구 단계에서 확보·검증 방법을 검토합니다.</p><dl><dt>안내 예정</dt><dd>세포 확보·검증 계획, 연구 단계와 향후 서비스 검토 방향</dd></dl></article>
       </div>
     </div>
   </section>
@@ -1365,6 +1367,7 @@ html.js:not(.ready){scroll-behavior:auto}
           <thead><tr><th scope="col">프로그램</th><th scope="col">분야</th><th scope="col">목표</th><th scope="col">단계</th></tr></thead>
           <tbody>
             <tr class="group"><td colspan="4">CURRENT PROGRAMS</td></tr>
+            <tr><td>질환 맞춤형 줄기세포</td><td>재생의료 · 줄기세포</td><td>프라이밍 기술을 통한 줄기세포의 기능 강화 및 질환별 맞춤형 줄기세포 제조 기술 개발</td><td>진행 중</td></tr>
             <tr><td>차세대 NK</td><td>재생의료 · 면역세포</td><td>CIML NK 등 기능을 강화한 NK 세포 연구</td><td>진행 중</td></tr>
             <tr><td>EV 기반 연구</td><td>재생의료</td><td>EV의 특성 분석과 기능평가, 응용 연구</td><td>진행 중</td></tr>
             <tr><td>Onco-PDO</td><td>정밀항암</td><td>환자 유래 오가노이드 기반 항암제 반응평가 플랫폼</td><td>진행 중</td></tr>
