@@ -6,22 +6,24 @@
 <meta name="theme-color" content="#030b16">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="세포와 오가노이드 기술을 바탕으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업.">
-<title>레트로셀랩바이오 | 재생의료 · 정밀항암 · 셀뱅킹</title>
-<link rel="icon" type="image/png" href="assets/logo.png">
+<title>셀라이언스 | 재생의료 · 정밀항암 · 셀뱅킹</title>
+<link rel="icon" type="image/png" href="assets/celliance-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500&display=swap">
 <style>
 :root{
   /* Layout: full-bleed cinematic bands alternate with a 1240px paper column; hairlines carry structure, not cards */
-  /* palette: deep navy + mint + teal only. teal = accent on light grounds, mint / teal-soft = accent on dark grounds */
-  --night:#030b16; --navy:#06192b; --navy-2:#0a2438; --paper:#05121d; --mist:#0a1c2a;
-  --ink:#e6f1f3; --muted:#9ab3bd; --line:rgba(150,210,215,.15); --rule:rgba(150,210,215,.38); --line-dark:rgba(150,220,220,.17); --on-dark:#e6f3f4; --on-dark-muted:#9bb8c2;
-  --teal:#3cc0b4; --teal-deep:#0b4552; --teal-tint:#0f2a31; --mint:#79e5cc; --teal-soft:#86d7cf;
+  /* palette: light blue-white ground taken from the Celliance logo (logo blue #1c477c, cobalt accent).
+     The old dark-theme names are kept so every rule below follows: teal / mint / teal-soft are now blue accents,
+     navy / night / mist are pale blue grounds, on-dark is ordinary ink. */
+  --night:#e2ebf5; --navy:#eaf1f9; --navy-2:#dbe7f3; --paper:#f6f9fc; --mist:#ecf2f9;
+  --ink:#16314f; --muted:#51667b; --line:rgba(28,71,124,.12); --rule:rgba(28,71,124,.26); --line-dark:rgba(28,71,124,.12); --on-dark:#16314f; --on-dark-muted:#51667b;
+  --teal:#1f5fae; --teal-deep:#cfe0f2; --teal-tint:#e2ecf8; --mint:#1f5fae; --teal-soft:#2f6fbd; --logo-blue:#1c477c; --soft-note:#6a7d90;
   --display:'Jost','Noto Sans KR',system-ui,sans-serif; --body:'Noto Sans KR','Jost',system-ui,-apple-system,'Malgun Gothic',sans-serif; --serif:'Noto Serif KR','Jost',Georgia,serif;
   --wrap:1240px; --gutter:clamp(20px,4.4vw,64px); --header-h:88px; --ease:cubic-bezier(.22,.61,.36,1);
   --img-hero:url(assets/hero-digital-twin.webp); --img-organoid:url(assets/organoid-nk.webp); --img-msc:url(assets/msc-cells.webp); --img-twin:url(assets/twin-platform.webp); --img-cellbank:url(assets/cellbank.jpg);
-  color-scheme:dark;
+  color-scheme:light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
@@ -492,9 +494,56 @@ html.js:not(.ready){scroll-behavior:auto}
 .proc-steps p{margin-top:2px;font-size:14px;color:var(--muted)}
 .fig-note{margin-top:16px;font-size:12.5px;color:#7f99a4}
 @media (max-width:860px){.process-fig{grid-template-columns:minmax(0,1fr)}}
-/* single deep-navy ground: sections separate with a hairline, not a color change */
+/* single light ground: sections separate with a hairline, not a color change */
 .section,.section.alt,.foundation{background:var(--paper)}
 .section+.section{background:linear-gradient(var(--line),var(--line)) top center / min(100% - var(--gutter)*2,var(--wrap)) 1px no-repeat var(--paper)}
+/* Celliance logo: transparent PNG placed straight on the light header / footer, no badge */
+.brand-badge{display:inline-flex;align-items:center;padding:0;background:none;line-height:0}
+.brand-badge img{width:auto;height:46px}
+@media (max-width:560px){.brand-badge img{height:36px}}
+
+/* light theme: rules above that were written for dark grounds (white text, black washes) */
+.skip{color:var(--ink)}
+.preview{background:var(--logo-blue);color:#fff}
+.site-header{color:var(--ink)}
+.site-header::before{background:linear-gradient(180deg,rgba(246,249,252,.9),rgba(246,249,252,0))}
+.site-header.is-scrolled::before,.site-header:has(.gnb:hover)::before,.site-header:has(.gnb:focus-within)::before,html.nav-open .site-header::before{background:rgba(246,249,252,.95);box-shadow:0 1px 0 var(--line)}
+.gnb-top>li>a{color:rgba(22,49,79,.82)}
+.gnb-top>li:hover>a,.gnb-top>li:focus-within>a,.gnb-top>li.is-current>a{color:var(--ink)}
+.gnb-sub a{color:var(--muted)}
+.gnb-panel{background:rgba(246,249,252,.97)}
+.lang i{background:var(--rule)}
+.lang-btn{color:rgba(22,49,79,.45)}
+.lang-btn.is-active,.lang-btn:hover{color:var(--ink)}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{background:var(--ink)}
+.hdr-cta{border-color:var(--rule);color:var(--ink)}
+.hdr-cta:hover{color:#fff}
+.on-dark .label b{color:var(--ink)}
+.btn-light{color:var(--ink);border-color:var(--rule)}.btn-light:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-mint,.btn-solid{color:#fff}
+.btn-mint:hover,.btn-solid:hover{background:var(--logo-blue);border-color:var(--logo-blue);color:#fff}
+/* hero + page banners: the photos fade into the light ground from the left instead of into black */
+.hero,.page-hero{color:var(--ink)}
+.hero::before{background:linear-gradient(90deg,rgba(246,249,252,.94) 0%,rgba(246,249,252,.8) 28%,rgba(246,249,252,.2) 56%,rgba(246,249,252,0) 78%),linear-gradient(0deg,rgba(246,249,252,.95) 0%,rgba(246,249,252,.72) 15%,rgba(246,249,252,0) 32%)}
+.page-hero::before{background:linear-gradient(90deg,rgba(246,249,252,.93) 0%,rgba(246,249,252,.78) 30%,rgba(246,249,252,.15) 58%,rgba(246,249,252,0) 80%),linear-gradient(0deg,rgba(246,249,252,.7) 0%,rgba(246,249,252,0) 28%)}
+/* the photo itself stays at full strength on the right; only the text side is washed */
+.hero-desc,.page-sub{color:#3d536a}
+.tlink{border-bottom-color:var(--rule)}
+.hero-foot{border-top-color:var(--line)}
+.motto{color:var(--muted)}.motto small{color:var(--soft-note)}
+.scene-nav button{color:var(--soft-note)}
+.scene-nav button::before{background:var(--rule)}
+.scene-nav button.is-active{color:var(--ink)}
+.crumb a:hover,.subnav a:hover{color:var(--ink)}
+.subnav{background:rgba(246,249,252,.72)}
+.focus-grid h3,.found-grid h3,.sitemap h3{color:var(--ink)}
+.statement{color:var(--ink)}
+.disclaimer,.contact .note,.form-note,.fig-note{color:var(--soft-note)}
+.field input::placeholder,.field textarea::placeholder{color:#8a9bad}
+.tbd{background:rgba(31,95,174,.06)}
+.person .ph{background:repeating-linear-gradient(135deg,#e3ebf5 0 10px,#edf3f9 10px 20px);color:var(--soft-note)}
+.to-top{border-color:var(--rule);background:rgba(246,249,252,.92);color:var(--ink)}
+.to-top:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -503,7 +552,7 @@ html.js:not(.ready){scroll-behavior:auto}
 
 <header class="site-header" id="top">
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="RetroCellLab Bio Home"><img src="assets/logo-on-dark.png" alt="RETROCELL LAB BIO" width="221" height="68"></a>
+    <a class="brand brand-badge" href="#top" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
     <nav class="gnb" id="gnb" aria-label="Primary">
       <ul class="gnb-top">
         <li><a href="#about" data-i18n="navCompany">회사소개</a>
@@ -580,7 +629,7 @@ html.js:not(.ready){scroll-behavior:auto}
       <div class="hero-copy">
         <p class="eyebrow">REGENERATION · ONCOLOGY · CELL BANKING</p>
         <h1 id="hero-title">세포를 이해하고,<br><em>개인의 미래를 준비합니다.</em></h1>
-        <p class="hero-desc">재생의료에서 정밀항암, 세포 보관까지. 레트로셀랩바이오는 세포와 오가노이드 기술을 바탕으로 개인에게 더 적합한 의료를 위한 과학적 기반을 만들어갑니다.</p>
+        <p class="hero-desc">재생의료에서 정밀항암, 세포 보관까지. 셀라이언스는 세포와 오가노이드 기술을 바탕으로 개인에게 더 적합한 의료를 위한 과학적 기반을 만들어갑니다.</p>
         <div class="hero-cta">
           <a class="btn btn-light" href="#home-business"><span>사업 분야 보기</span><span class="arr"></span></a>
           <a class="tlink" href="#inquiry" data-inquiry="hospital"><span>협력 문의</span><span class="arr"></span></a>
@@ -704,7 +753,7 @@ html.js:not(.ready){scroll-behavior:auto}
   <section class="statement" data-page="home" aria-label="핵심 메시지">
     <div class="wrap" data-reveal>
       <p class="eyebrow">OUR DIRECTION</p>
-      <p class="say">레트로셀랩바이오는 재생의료, 정밀항암, 셀뱅킹을 연결하는 <span>세포 기반 바이오 플랫폼</span>을 구축합니다.</p>
+      <p class="say">셀라이언스는 재생의료, 정밀항암, 셀뱅킹을 연결하는 <span>세포 기반 바이오 플랫폼</span>을 구축합니다.</p>
     </div>
   </section>
 
@@ -746,7 +795,7 @@ html.js:not(.ready){scroll-behavior:auto}
           <h2 class="title" id="about-title">세포 과학을<br><span>개인 맞춤형 의료의<br>가능성으로 연결합니다.</span></h2>
         </div>
         <div class="about-copy" data-reveal style="--d:.1s">
-          <p class="lead">레트로셀랩바이오는 세포 및 오가노이드 기술을 기반으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업입니다.</p>
+          <p class="lead">셀라이언스는 세포 및 오가노이드 기술을 기반으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업입니다.</p>
           <p class="intro" style="margin-top:22px">세포 제조와 기능 평가 역량을 발전시키고, 의료기관 및 기술 파트너와의 협력을 통해 연구 성과가 실제 의료 현장에서 활용될 수 있는 기반을 구축하고자 합니다.</p>
           <blockquote class="quote">From cell science to personalized care.</blockquote>
         </div>
@@ -809,7 +858,7 @@ html.js:not(.ready){scroll-behavior:auto}
         <h2 class="title sm" id="facts-title">회사 현황</h2>
       </div>
       <dl class="facts" data-reveal>
-        <div><dt>회사명</dt><dd>레트로셀랩바이오 (RetroCellLab Bio)</dd></div>
+        <div><dt>회사명</dt><dd>셀라이언스 (Celliance)</dd></div>
         <div><dt>설립</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
         <div><dt>대표자</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
         <div><dt>주요 사업</dt><dd>재생의료 · 정밀항암 · 셀뱅킹</dd></div>
@@ -900,7 +949,7 @@ html.js:not(.ready){scroll-behavior:auto}
         <h2 class="title sm" id="rp-title">의료기관 협력</h2>
       </div>
       <div class="split2">
-        <article data-reveal><small>RETROCELL LAB BIO</small><h3>회사의 역할</h3><p>세포 연구, 제조, 품질평가를 맡습니다.</p></article>
+        <article data-reveal><small>셀라이언스</small><h3>회사의 역할</h3><p>세포 연구, 제조, 품질평가를 맡습니다.</p></article>
         <article data-reveal style="--d:.08s"><small>PARTNER HOSPITALS</small><h3>의료기관의 역할</h3><p>진료와 임상연구를 맡으며, 관련 법령과 심의 절차에 따라 진행합니다.</p></article>
       </div>
       <div class="cta-row" data-reveal><a class="btn btn-solid" href="#inquiry" data-inquiry="hospital"><span>의료기관 협력 문의</span><span class="arr"></span></a></div>
@@ -927,7 +976,7 @@ html.js:not(.ready){scroll-behavior:auto}
           <p class="label"><span>OVERVIEW</span></p>
           <h2 class="title" id="onc-title">환자마다 다른 암,<br><span>반응의 차이에서 시작합니다.</span></h2>
         </div>
-        <p class="intro">레트로셀랩바이오는 환자 유래 종양 모델을 활용해 항암제 반응을 평가하고, 면역세포 및 병용치료 연구로 확장하는 정밀항암 플랫폼을 개발합니다.</p>
+        <p class="intro">셀라이언스는 환자 유래 종양 모델을 활용해 항암제 반응을 평가하고, 면역세포 및 병용치료 연구로 확장하는 정밀항암 플랫폼을 개발합니다.</p>
       </div>
       <ol class="chain" data-reveal>
         <li><span class="step-n">01</span><strong>종양 모델</strong><p>환자 유래 종양 조직으로 오가노이드를 만듭니다.</p></li>
@@ -1266,7 +1315,7 @@ html.js:not(.ready){scroll-behavior:auto}
     <div class="wrap">
       <p class="eyebrow">NEWS &amp; CONTACT</p>
       <h1 class="page-title" data-i18n="navNews">소식·문의</h1>
-      <p class="page-sub" data-i18n="phNews">레트로셀랩바이오의 소식을 전하고, 목적별 문의를 받습니다.</p>
+      <p class="page-sub" data-i18n="phNews">셀라이언스의 소식을 전하고, 목적별 문의를 받습니다.</p>
       <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>NEWS &amp; CONTACT</p>
     </div>
     <nav class="subnav" aria-label="소식·문의 하위 메뉴"><div class="wrap">
@@ -1357,7 +1406,7 @@ html.js:not(.ready){scroll-behavior:auto}
   <div class="wrap">
     <div class="f-top">
       <div class="f-brand">
-        <a href="#top" aria-label="RetroCellLab Bio Home"><img src="assets/logo-on-dark.png" alt="RETROCELL LAB BIO" width="221" height="68"></a>
+        <a class="brand-badge" href="#top" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
         <p data-i18n="footerTagline">재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼</p>
         <p class="loc" data-i18n="footerLocation">대한민국 · 상세 기업정보 확인 후 반영 예정</p>
       </div>
@@ -1372,7 +1421,7 @@ html.js:not(.ready){scroll-behavior:auto}
     </div>
     <p class="f-legal"><span data-i18n="footerDisclaimer">이 사이트는 공개 전 검토용 시안입니다. 소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.</span> <span data-i18n="footerTrademarks">제품·플랫폼 명칭의 상표권은 각 권리자에게 있습니다.</span></p>
     <div class="f-bottom">
-      <small>© <span id="year">2026</span> RetroCellLab Bio. All rights reserved.</small>
+      <small>© <span id="year">2026</span> <span data-i18n="brand">셀라이언스</span>. All rights reserved.</small>
       <a href="#top" data-to-top>BACK TO TOP ↑</a>
     </div>
   </div>
