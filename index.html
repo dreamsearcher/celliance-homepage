@@ -82,6 +82,7 @@ html.nav-open .nav-toggle span::after{transform:translateY(-8px) rotate(-45deg)}
 .title{font-family:var(--serif);font-weight:300;font-size:clamp(29px,3.5vw,50px);line-height:1.42;letter-spacing:-.03em;margin-top:26px}
 .title span{color:var(--teal)}
 .on-dark .title span{color:var(--mint)}
+.title span.t1{color:inherit}
 :lang(en) .title{font-family:var(--display);font-weight:300;line-height:1.2;letter-spacing:-.015em}
 .section{padding:clamp(84px,10vw,156px) 0}
 .split-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,110px);align-items:end}
@@ -274,6 +275,7 @@ html.js [data-reveal].is-in{animation:rise 1s var(--ease) both;animation-delay:v
 .sitemap{grid-template-columns:repeat(3,minmax(0,1fr))}
 /* page view: one menu page at a time (hash routing in site.js; without JS every section shows) */
 html.js [data-page]:not(.is-page){display:none}
+html.js .tab-off{display:none}
 html.js:not(.ready){scroll-behavior:auto}
 .section.alt{background:var(--mist)}
 .title.sm{font-size:clamp(26px,2.8vw,40px)}
@@ -383,6 +385,11 @@ html.js:not(.ready){scroll-behavior:auto}
 .chain p{margin-top:6px;font-size:14px;color:var(--muted)}
 .chain.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chain-art{margin:4px 0 20px}
+.chain-link{display:block;color:inherit}
+.chain-link .more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:500;color:var(--teal);transition:gap .3s}
+.chain-link:hover .found-art{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(12,38,70,.6)}
+.chain-link:hover strong{color:var(--teal)}
+.chain-link:hover .more{gap:16px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
 .trio article{padding:28px clamp(20px,2.2vw,30px) 30px;background:var(--mist);border-top:2px solid var(--teal)}
 .trio small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
@@ -497,6 +504,9 @@ html.js:not(.ready){scroll-behavior:auto}
 .process-fig img{width:100%;height:auto;border-radius:2px}
 .wide-fig{margin:clamp(32px,4vw,52px) 0 0;padding:clamp(12px,1.6vw,22px);background:var(--mist);border:1px solid var(--line)}
 .wide-fig img{display:block;width:100%;height:auto;border-radius:2px}
+.priming-head{margin-top:clamp(64px,7vw,104px);padding-top:clamp(40px,4.5vw,64px);border-top:1px solid var(--rule)}
+.priming-head .title{margin-top:18px}
+.priming-head .intro{max-width:680px;margin-top:18px}
 .process-fig h3{margin:10px 0 18px;font-size:22px;font-weight:500;letter-spacing:-.02em}
 .proc-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
 .proc-steps .step-n{font:400 12px/1.9 var(--display);letter-spacing:.16em;color:var(--teal)}
@@ -546,6 +556,7 @@ html.js:not(.ready){scroll-behavior:auto}
 .scene-nav button.is-active{color:var(--ink)}
 .crumb a:hover,.subnav a:hover{color:var(--ink)}
 .subnav{background:rgba(246,249,252,.72)}
+.subnav a.is-current{color:var(--ink);border-color:var(--teal);font-weight:500}
 .focus-grid h3,.found-grid h3,.sitemap h3{color:var(--ink)}
 .statement{color:var(--ink)}
 .disclaimer,.contact .note,.form-note,.fig-note{color:var(--soft-note)}
@@ -774,7 +785,7 @@ html.js:not(.ready){scroll-behavior:auto}
   </section>
 
   <!-- ================= REGENERATION ================= -->
-  <section class="page-hero ph-regeneration" data-page="regeneration" data-page-hero aria-label="재생의료">
+  <section class="page-hero ph-regeneration" data-page="regeneration" data-page-hero data-tabs aria-label="재생의료">
     <div class="wrap">
       <p class="eyebrow">REGENERATIVE MEDICINE</p>
       <h1 class="page-title" data-i18n="navRegen">재생의료</h1>
@@ -796,9 +807,9 @@ html.js:not(.ready){scroll-behavior:auto}
         <p class="intro">줄기세포와 면역세포의 배양 및 기능 평가 기술을 고도화하고, 협력 의료기관과 함께 재생의료 분야의 연구 기반을 넓혀갑니다.</p>
       </div>
       <ol class="chain" data-reveal>
-        <li><div class="found-art chain-art" style="background-image:url(assets/regen-stem.jpg)" role="img" aria-label="배양 접시 위에 퍼져 있는 중간엽줄기세포 일러스트"></div><span class="step-n">01</span><strong>줄기세포</strong><p>배양·특성 분석과 기능 개선 연구</p></li>
-        <li><div class="found-art chain-art" style="background-image:url(assets/regen-nk.jpg)" role="img" aria-label="NK 세포가 암세포에 세포독성 과립을 전달하는 일러스트"></div><span class="step-n">02</span><strong>NK 면역세포</strong><p>확장배양·기능평가와 차세대 NK 연구</p></li>
-        <li><div class="found-art chain-art" style="background-image:url(assets/regen-ev.jpg)" role="img" aria-label="막 단백질과 RNA를 담은 엑소좀 단면 일러스트"></div><span class="step-n">03</span><strong>EV·엑소좀</strong><p>분리·정제, 특성 분석과 기능평가</p></li>
+        <li><a class="chain-link" href="#stem-cell"><div class="found-art chain-art" style="background-image:url(assets/regen-stem.jpg)" role="img" aria-label="배양 접시 위에 퍼져 있는 중간엽줄기세포 일러스트"></div><span class="step-n">01</span><strong>줄기세포</strong><p>배양·특성 분석과 기능 개선 연구</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
+        <li><a class="chain-link" href="#nk-cell"><div class="found-art chain-art" style="background-image:url(assets/regen-nk.jpg)" role="img" aria-label="NK 세포가 암세포에 세포독성 과립을 전달하는 일러스트"></div><span class="step-n">02</span><strong>NK 면역세포</strong><p>확장배양·기능평가와 차세대 NK 연구</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
+        <li><a class="chain-link" href="#ev-research"><div class="found-art chain-art" style="background-image:url(assets/regen-ev.jpg)" role="img" aria-label="막 단백질과 RNA를 담은 엑소좀 단면 일러스트"></div><span class="step-n">03</span><strong>EV·엑소좀</strong><p>분리·정제, 특성 분석과 기능평가</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
         <li><div class="found-art chain-art" style="background-image:url(assets/regen-qc.jpg)" role="img" aria-label="연구원이 태블릿으로 유세포 분석 결과와 품질 체크리스트를 확인하는 모습"></div><span class="step-n">04</span><strong>품질관리</strong><p>세포 정체성·안전성 평가 기준 수립</p></li>
       </ol>
     </div>
@@ -824,6 +835,14 @@ html.js:not(.ready){scroll-behavior:auto}
         <li><span class="step-n">02</span><strong>분화 및 기능 활성화</strong><p>배양·프라이밍 조건을 조절해 분화능과 기능을 높입니다.</p></li>
         <li><span class="step-n">03</span><strong>손상 조직 재생 및 기능 회복</strong><p>조직 재생과 기능 회복 효과를 평가합니다.</p></li>
       </ol>
+      <div class="priming-head" data-reveal>
+        <p class="label"><span>OUR TECHNOLOGY · MSC PRIMING</span></p>
+        <h3 class="title sm"><span class="t1" data-i18n="primingT1">MSC Priming 기술 기반의</span><br><span data-i18n="primingT2">질환 맞춤형 줄기세포</span></h3>
+        <p class="intro" data-i18n="primingIntro">배양 환경과 생물학적 신호(프라이밍)를 정밀하게 조절해, 환자의 질환 특성에 맞게 기능을 강화한 MSC(Primed MSC)를 개발합니다.</p>
+      </div>
+      <figure class="wide-fig" data-reveal>
+        <img src="assets/msc-priming.jpg" data-src-en="assets/msc-priming-en.jpg" data-alt-en="MSC priming technology overview. 01 Mesenchymal stem cells (MSC): self-renewal, immunomodulation, secretion of bioactive factors. 02 MSC priming technology: immune, regenerative, metabolic and functional-maintenance priming to optimize culture conditions and enhance function. 03 Disease-specific primed MSCs: Immune MSC, Regen MSC, Balance MSC, Longevity MSC. Flow: MSC culture and expansion, functional priming, disease-specific function validation (R&amp;D)." width="1774" height="727" loading="lazy" alt="MSC Priming 기술 개념도. 01 중간엽줄기세포(MSC): 자가복제, 면역조절, 분비 기능(성장인자·사이토카인). 02 MSC Priming 기술: 면역조절·재생 회복·대사 균형·세포기능 유지 신호로 배양 환경을 최적화하고 분비인자 프로파일과 면역·재생 기능을 조절. 03 질환 맞춤형 Primed MSC: Immune MSC(면역조절 특화), Regen MSC(조직재생 특화), Balance MSC(대사·항상성 특화), Longevity MSC(세포 기능 유지 특화). MSC 배양·증식, 기능 맞춤형 Priming, 질환별 기능 검증(연구개발)으로 이어지는 흐름.">
+      </figure>
       <div class="notice" data-reveal>
         <strong>품질 관리 기준</strong>
         <ul class="points"><li>세포 수와 생존율</li><li>표면 표지자 (CD73·CD90·CD105 양성, CD34·CD45 음성)</li><li>무균·마이코플라스마·내독소 시험</li><li>분화능</li></ul>

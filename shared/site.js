@@ -33,6 +33,7 @@
       copyFormat: '셀라이언스 문의', formKind: '문의 유형',
       footerTagline: '재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼',
       footerLocation: '대한민국',
+      primingT1: 'MSC Priming 기술 기반의', primingT2: '질환 맞춤형 줄기세포', primingIntro: '배양 환경과 생물학적 신호(프라이밍)를 정밀하게 조절해, 환자의 질환 특성에 맞게 기능을 강화한 MSC(Primed MSC)를 개발합니다.',
       footerDisclaimer: '소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.',
       footerTrademarks: '제품·플랫폼 명칭의 상표권은 각 권리자에게 있습니다.',
       menuOpen: '메뉴 열기', menuClose: '메뉴 닫기', toTop: '맨 위로'
@@ -63,6 +64,7 @@
       copyFormat: 'Celliance inquiry', formKind: 'Inquiry type',
       footerTagline: 'A cell-based bio platform connecting regenerative medicine, precision oncology and cell banking',
       footerLocation: 'Republic of Korea',
+      primingT1: 'MSC priming technology for', primingT2: 'disease-specific stem cells', primingIntro: 'We develop functionally enhanced MSCs (Primed MSCs) by precisely controlling culture conditions and biological cues (priming) to match disease-specific needs.',
       footerDisclaimer: 'Services and research described here are in development or under review; clinical validity, regulatory approval and service availability are not asserted.',
       footerTrademarks: 'Product and platform trademarks belong to their respective owners.',
       menuOpen: 'Open menu', menuClose: 'Close menu', toTop: 'Back to top'
@@ -89,6 +91,13 @@
     document.documentElement.lang = lang;
     $$('[data-i18n]').forEach(function (el) { var v = d[el.getAttribute('data-i18n')]; if (v != null) el.textContent = v; });
     $$('[data-i18n-aria]').forEach(function (el) { var v = d[el.getAttribute('data-i18n-aria')]; if (v != null) el.setAttribute('aria-label', v); });
+    /* images with an English version: data-src-en / data-alt-en, the Korean ones are kept on first use */
+    $$('img[data-src-en]').forEach(function (img) {
+      if (!img.hasAttribute('data-src-ko')) { img.setAttribute('data-src-ko', img.getAttribute('src')); img.setAttribute('data-alt-ko', img.getAttribute('alt') || ''); }
+      var en = lang === 'en';
+      img.setAttribute('src', img.getAttribute(en ? 'data-src-en' : 'data-src-ko'));
+      img.setAttribute('alt', img.getAttribute(en && img.hasAttribute('data-alt-en') ? 'data-alt-en' : 'data-alt-ko'));
+    });
     $$('.lang-btn').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
@@ -206,8 +215,25 @@
       }
       /* the page's first content block (what the main menu links to) opens at the banner */
       var target = id && document.getElementById(id);
-      var first = pageEls.filter(function (el) { return el.getAttribute('data-page') === page && !el.hasAttribute('data-page-hero'); })[0];
+      var blocks = pageEls.filter(function (el) { return el.getAttribute('data-page') === page; });
+      var hero = blocks.filter(function (el) { return el.hasAttribute('data-page-hero'); })[0];
+      var content = blocks.filter(function (el) { return !el.hasAttribute('data-page-hero'); });
+      var first = content[0];
       var how = changed || reduceMotion ? 'instant' : 'smooth';
+      /* a page whose banner has data-tabs shows one sub-section at a time, picked by the hash */
+      if (hero && hero.hasAttribute('data-tabs')) {
+        var box = target && target.closest('[data-page]');
+        var tab = box && content.indexOf(box) > -1 ? box : first;
+        var tabChanged = tab.classList.contains('tab-off');
+        content.forEach(function (el) { el.classList.toggle('tab-off', el !== tab); });
+        $$('.subnav a', hero).forEach(function (a) {
+          var on = a.getAttribute('href').slice(1) === tab.id;
+          a.classList.toggle('is-current', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        window.scrollTo({ top: 0, behavior: changed || tabChanged || reduceMotion ? 'instant' : 'smooth' });
+        return;
+      }
       if (!target || target === first || target.id === 'top') window.scrollTo({ top: 0, behavior: how });
       else target.scrollIntoView({ behavior: how, block: 'start' });
     }
