@@ -387,6 +387,17 @@ html.js:not(.ready){scroll-behavior:auto}
 .chain p{margin-top:6px;font-size:14px;color:var(--muted)}
 .chain.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .chain-art{margin:4px 0 20px}
+.onc-flow{margin:clamp(40px,5vw,64px) 0 0}
+.onc-flow img{width:100%;height:auto;border-radius:8px}
+.focus-grid p:has(+ .fg-art){margin-bottom:24px}
+.focus-grid .fg-art{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;margin:auto 0 0;border-radius:6px;box-shadow:0 14px 32px -18px rgba(12,38,70,.45)}
+/* workflow with pictures: equal columns (gap + divider line) so every picture is the same size */
+.workflow.has-art{column-gap:clamp(28px,3vw,44px)}
+.workflow.has-art li,.workflow.has-art li:first-child{position:relative;padding:30px 0 34px}
+.workflow.has-art li+li{border-left:0}
+.workflow.has-art li+li::before{content:'';position:absolute;top:0;bottom:0;left:calc(clamp(28px,3vw,44px) / -2);width:1px;background:var(--line)}
+.workflow.has-art .chain-art{margin:0 0 24px}
+@media (max-width:860px){.workflow.has-art{row-gap:8px}.workflow.has-art li+li::before{display:none}}
 .chain-link{display:block;color:inherit}
 .chain-link .more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:500;color:var(--teal);transition:gap .3s}
 .chain-link:hover .found-art{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(12,38,70,.6)}
@@ -1090,12 +1101,7 @@ html.js:not(.ready){scroll-behavior:auto}
         </div>
         <p class="intro">셀라이언스는 환자 유래 종양 모델을 활용해 항암제 반응을 평가하고, 면역세포 및 병용치료 연구로 확장하는 정밀항암 플랫폼을 개발합니다.</p>
       </div>
-      <ol class="chain" data-reveal>
-        <li><span class="step-n">01</span><strong>종양 모델</strong><p>환자 유래 종양 조직으로 오가노이드를 만듭니다.</p></li>
-        <li><span class="step-n">02</span><strong>약물 반응 평가</strong><p>항암제별 반응을 같은 조건에서 비교합니다.</p></li>
-        <li><span class="step-n">03</span><strong>면역 반응 평가</strong><p>면역항암제와 면역세포의 작용을 함께 봅니다.</p></li>
-        <li><span class="step-n">04</span><strong>병용·내성 연구</strong><p>병용 전략과 내성 기전 연구로 확장합니다.</p></li>
-      </ol>
+      <figure class="onc-flow" data-reveal><img src="assets/onc-flow.jpg" width="1920" height="819" loading="lazy" alt="정밀항암 연구 4단계. 01 종양 모델: 환자 유래 종양 조직으로 오가노이드를 만듭니다. 02 약물 반응 평가: 항암제별 반응을 같은 조건에서 비교합니다. 03 면역 반응 평가: 면역항암제와 면역세포의 작용을 함께 봅니다. 04 병용·내성 연구: 병용 전략과 내성 기전 연구로 확장합니다."></figure>
     </div>
   </section>
 
@@ -1113,11 +1119,11 @@ html.js:not(.ready){scroll-behavior:auto}
       <dl class="meta" data-reveal>
         <div><dt>적용 목적</dt><dd>항암제 반응의 기능적 평가 연구</dd></div>
       </dl>
-      <ol class="workflow" aria-label="Onco-PDO 진행 과정">
-        <li data-reveal><p class="n">01</p><h3>검체 확보</h3><p>협력 의료기관에서 동의와 심의 절차를 거친 종양 검체를 받습니다.</p></li>
-        <li data-reveal style="--d:.07s"><p class="n">02</p><h3>오가노이드 배양</h3><p>종양 세포를 3차원으로 배양하고 원래 종양과의 유사성을 확인합니다.</p></li>
-        <li data-reveal style="--d:.14s"><p class="n">03</p><h3>약물 처리</h3><p>여러 항암제를 농도별로 처리해 같은 조건에서 비교합니다.</p></li>
-        <li data-reveal style="--d:.21s"><p class="n">04</p><h3>반응 분석</h3><p>세포 생존율 등 반응 지표를 분석하고 연구 결과로 정리합니다.</p></li>
+      <ol class="workflow has-art" aria-label="Onco-PDO 진행 과정">
+        <li data-reveal><div class="found-art chain-art" style="background-image:url(assets/pdo-sample.jpg)" role="img" aria-label="의사가 바코드가 붙은 종양 검체 용기를 연구원에게 전달하고, 동의서와 심의 문서가 책상에 놓인 일러스트"></div><p class="n">01</p><h3>검체 확보</h3><p>협력 의료기관에서 동의와 심의 절차를 거친 종양 검체를 받습니다.</p></li>
+        <li data-reveal style="--d:.07s"><div class="found-art chain-art" style="background-image:url(assets/pdo-culture.jpg)" role="img" aria-label="웰 플레이트에서 3차원으로 배양된 종양 오가노이드와 확대된 오가노이드 구조 일러스트"></div><p class="n">02</p><h3>오가노이드 배양</h3><p>종양 세포를 3차원으로 배양하고 원래 종양과의 유사성을 확인합니다.</p></li>
+        <li data-reveal style="--d:.14s"><div class="found-art chain-art" style="background-image:url(assets/pdo-drug.jpg)" role="img" aria-label="멀티채널 피펫과 서로 다른 항암제가 표시된 오가노이드 웰 플레이트 일러스트"></div><p class="n">03</p><h3>약물 처리</h3><p>여러 항암제를 농도별로 처리해 같은 조건에서 비교합니다.</p></li>
+        <li data-reveal style="--d:.21s"><div class="found-art chain-art" style="background-image:url(assets/pdo-analysis.jpg)" role="img" aria-label="오가노이드 플레이트 앞에 용량 반응 곡선과 히트맵 분석 결과가 떠 있는 일러스트"></div><p class="n">04</p><h3>반응 분석</h3><p>세포 생존율 등 반응 지표를 분석하고 연구 결과로 정리합니다.</p></li>
       </ol>
       <div class="notice" data-reveal>
         <strong>평가의 한계</strong>
@@ -1143,11 +1149,7 @@ html.js:not(.ready){scroll-behavior:auto}
       <dl class="meta" data-reveal>
         <div><dt>적용 목적</dt><dd>면역항암제 반응평가 연구</dd></div>
       </dl>
-      <div class="trio">
-        <article data-reveal><small>PLATFORM</small><h3>eLive 도입·검증</h3><p>eLive 플랫폼의 도입과 자체 검증 방향을 수립합니다.</p></article>
-        <article data-reveal style="--d:.08s"><small>RESPONSE</small><h3>면역항암제 반응평가 연구</h3><p>면역항암제 처리 후 종양과 면역세포의 반응을 함께 측정하는 연구를 진행합니다.</p></article>
-        <article data-reveal style="--d:.16s"><small>MICROENVIRONMENT</small><h3>종양 미세환경 고려</h3><p>종양을 둘러싼 면역·기질 환경이 반응에 미치는 영향을 고려합니다.</p></article>
-      </div>
+      <figure class="onc-flow" data-reveal><img src="assets/io-response.jpg" width="1920" height="819" loading="lazy" alt="면역항암 반응평가의 세 가지 축. PLATFORM 면역항암 플랫폼 도입·검증: 면역항암 플랫폼의 도입과 자체 검증 방향을 수립합니다(플랫폼 도입, 운영 최적화, 자체 검증). RESPONSE 면역항암제 반응평가 연구: 면역항암제 처리 후 종양과 면역세포의 반응을 함께 측정하는 연구를 진행합니다. MICROENVIRONMENT 종양 미세환경 고려: 종양을 둘러싼 면역·기질 환경이 반응에 미치는 영향을 고려합니다."></figure>
     </div>
   </section>
 
@@ -1164,9 +1166,9 @@ html.js:not(.ready){scroll-behavior:auto}
         <div><dt>적용 목적</dt><dd>면역세포 기반 병용 전략 연구</dd></div>
       </dl>
       <div class="focus-grid">
-        <article data-reveal><small>RESEARCH 01</small><h3>NK 세포 단독·병용 평가</h3><p>NK 세포를 단독으로, 또는 항암제와 함께 처리했을 때의 종양 반응을 비교합니다.</p><p class="readout">NK · CO-CULTURE · CYTOTOXICITY</p></article>
-        <article data-reveal style="--d:.08s"><small>RESEARCH 02</small><h3>항체 병용 연구</h3><p>면역세포와 항체를 함께 사용할 때의 효과를 평가하는 연구를 진행합니다.</p><p class="readout">ANTIBODY · COMBINATION</p></article>
-        <article data-reveal style="--d:.16s"><small>RESEARCH 03</small><h3>내성 분석</h3><p>반응하지 않는 경우의 원인을 분석해 다음 연구 과제로 연결합니다.</p><p class="readout">RESISTANCE · FOLLOW-UP RESEARCH</p></article>
+        <article data-reveal><small>RESEARCH 01</small><h3>NK 세포 단독·병용 평가</h3><p>NK 세포를 단독으로, 또는 항암제와 함께 처리했을 때의 종양 반응을 비교합니다.</p><img class="fg-art" src="assets/ior-nk.jpg" width="600" height="490" loading="lazy" alt="NK 세포가 항암제와 함께 종양 오가노이드를 공격하는 일러스트. NK · CO-CULTURE · CYTOTOXICITY"></article>
+        <article data-reveal style="--d:.08s"><small>RESEARCH 02</small><h3>항체 병용 연구</h3><p>면역세포와 항체를 함께 사용할 때의 효과를 평가하는 연구를 진행합니다.</p><img class="fg-art" src="assets/ior-antibody.jpg" width="600" height="490" loading="lazy" alt="T 세포·NK 세포 등 면역세포와 면역항암 항체가 종양 오가노이드에 함께 작용하는 일러스트. ANTIBODY · COMBINATION"></article>
+        <article data-reveal style="--d:.16s"><small>RESEARCH 03</small><h3>내성 분석</h3><p>반응하지 않는 경우의 원인을 분석해 다음 연구 과제로 연결합니다.</p><img class="fg-art" src="assets/ior-resistance.jpg" width="600" height="490" loading="lazy" alt="반응하지 않는 내성 종양세포를 유전체·데이터로 분석하는 일러스트. RESISTANCE · FOLLOW-UP RESEARCH"></article>
       </div>
     </div>
   </section>
