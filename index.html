@@ -374,6 +374,7 @@ html.js:not(.ready){scroll-behavior:auto}
 .points li::before{content:'';position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--teal)}
 .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .meta div{padding:18px 20px 18px 0}
+.meta div:only-child{grid-column:1/-1}
 .meta div+div{padding-left:20px;border-left:1px solid var(--line)}
 .meta dt{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
 .meta dd{margin:8px 0 0;font-size:14.5px;font-weight:500;line-height:1.7}
@@ -596,7 +597,6 @@ html.js:not(.ready){scroll-behavior:auto}
             <li><a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li>
             <li><a href="#pipeline" data-i18n="subPipeline">파이프라인</a></li>
             <li><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li>
-            <li><a href="#achievements" data-i18n="subAchievements">연구성과</a></li>
           </ul>
         </li>
         <li><a href="#news" data-i18n="navNews">소식·문의</a>
@@ -743,9 +743,9 @@ html.js:not(.ready){scroll-behavior:auto}
         <div data-reveal style="--d:.1s">
           <h3 class="sub-h">협력 네트워크</h3>
           <ul class="rows">
-            <li><span class="n">A</span><div><strong>기술개발 파트너</strong><p>오가노이드·면역세포·분석 기술의 공동 개발과 검증 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
-            <li><span class="n">B</span><div><strong>임상연구 의료기관</strong><p>연구 프로토콜, 검체, 임상 적용 가능성 연구 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
-            <li><span class="n">C</span><div><strong>제조·품질관리 협력</strong><p>세포 제조, 품질시험, 보관 체계 운영 <span class="tbd">기관명 확인 후 게시</span></p></div></li>
+            <li><span class="n">A</span><div><strong>기술개발 파트너</strong><p>오가노이드·면역세포·분석 기술의 공동 개발과 검증</p></div></li>
+            <li><span class="n">B</span><div><strong>임상연구 의료기관</strong><p>연구 프로토콜, 검체, 임상 적용 가능성 연구</p></div></li>
+            <li><span class="n">C</span><div><strong>제조·품질관리 협력</strong><p>세포 제조, 품질시험, 보관 체계 운영</p></div></li>
           </ul>
         </div>
       </div>
@@ -941,9 +941,7 @@ html.js:not(.ready){scroll-behavior:auto}
         </div>
       </div>
       <dl class="meta" data-reveal>
-        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
         <div><dt>적용 목적</dt><dd>항암제 반응의 기능적 평가 연구</dd></div>
-        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
       </dl>
       <ol class="workflow" aria-label="Onco-PDO 진행 과정">
         <li data-reveal><p class="n">01</p><h3>검체 확보</h3><p>협력 의료기관에서 동의와 심의 절차를 거친 종양 검체를 받습니다.</p></li>
@@ -973,9 +971,7 @@ html.js:not(.ready){scroll-behavior:auto}
         <p class="intro">면역항암제는 암세포를 직접 공격하기보다 면역세포의 작용을 돕습니다. 그래서 종양과 면역세포가 함께 있는 환경에서 반응을 평가하는 방법이 필요합니다.</p>
       </div>
       <dl class="meta" data-reveal>
-        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
         <div><dt>적용 목적</dt><dd>면역항암제 반응평가 연구</dd></div>
-        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
       </dl>
       <div class="trio">
         <article data-reveal><small>PLATFORM</small><h3>eLive 도입·검증</h3><p>eLive 플랫폼의 도입과 자체 검증 방향을 수립합니다.</p></article>
@@ -995,9 +991,7 @@ html.js:not(.ready){scroll-behavior:auto}
         <p class="intro">NK 세포와 항체를 활용한 병용 전략을 환자 유래 모델에서 평가하고, 내성 분석을 통해 후속 연구 방향을 찾습니다.</p>
       </div>
       <dl class="meta" data-reveal>
-        <div><dt>개발 단계</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
         <div><dt>적용 목적</dt><dd>면역세포 기반 병용 전략 연구</dd></div>
-        <div><dt>문의 가능한 협력 범위</dt><dd><span class="tbd">확인 후 기재</span></dd></div>
       </dl>
       <div class="focus-grid">
         <article data-reveal><small>RESEARCH 01</small><h3>NK 세포 단독·병용 평가</h3><p>NK 세포를 단독으로, 또는 항암제와 함께 처리했을 때의 종양 반응을 비교합니다.</p><p class="readout">NK · CO-CULTURE · CYTOTOXICITY</p></article>
@@ -1117,7 +1111,7 @@ html.js:not(.ready){scroll-behavior:auto}
       <div class="values four">
         <div class="value" data-reveal><p class="n">01</p><h3>전담 상담</h3><p>보관 대상과 절차를 한 명의 담당자가 안내합니다.</p></div>
         <div class="value" data-reveal style="--d:.06s"><p class="n">02</p><h3>보관 현황 안내</h3><p>보관 상태와 이력을 정기적으로 알려드립니다.</p></div>
-        <div class="value" data-reveal style="--d:.12s"><p class="n">03</p><h3>의료기관 상담 연계</h3><p>협력 의료기관의 건강상담으로 연결합니다. <span class="tbd">연계 기관 확정 후 안내</span></p></div>
+        <div class="value" data-reveal style="--d:.12s"><p class="n">03</p><h3>의료기관 상담 연계</h3><p>협력 의료기관의 건강상담으로 연결합니다.</p></div>
         <div class="value" data-reveal style="--d:.18s"><p class="n">04</p><h3>정기 안내</h3><p>보관 갱신 시점과 필요한 절차를 미리 알려드립니다.</p></div>
       </div>
       <div class="notice" data-reveal>
@@ -1155,7 +1149,7 @@ html.js:not(.ready){scroll-behavior:auto}
       <p class="crumb"><a href="#top">HOME</a><span aria-hidden="true">/</span>R&amp;D</p>
     </div>
     <nav class="subnav" aria-label="연구개발 하위 메뉴"><div class="wrap">
-      <a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a><a href="#pipeline" data-i18n="subPipeline">파이프라인</a><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a><a href="#achievements" data-i18n="subAchievements">연구성과</a>
+      <a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a><a href="#pipeline" data-i18n="subPipeline">파이프라인</a><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a>
     </div></nav>
   </section>
 
@@ -1200,10 +1194,10 @@ html.js:not(.ready){scroll-behavior:auto}
           <thead><tr><th scope="col">프로그램</th><th scope="col">분야</th><th scope="col">목표</th><th scope="col">단계</th></tr></thead>
           <tbody>
             <tr class="group"><td colspan="4">CURRENT PROGRAMS</td></tr>
-            <tr><td>차세대 NK</td><td>재생의료 · 면역세포</td><td>CIML NK 등 기능을 강화한 NK 세포 연구</td><td><span class="tbd">확인 후 기재</span></td></tr>
-            <tr><td>EV 기반 연구</td><td>재생의료</td><td>EV의 특성 분석과 기능평가, 응용 연구</td><td><span class="tbd">확인 후 기재</span></td></tr>
-            <tr><td>Onco-PDO</td><td>정밀항암</td><td>환자 유래 오가노이드 기반 항암제 반응평가 플랫폼</td><td><span class="tbd">확인 후 기재</span></td></tr>
-            <tr><td>면역항암 평가</td><td>정밀항암</td><td>eLive 등을 활용한 면역항암제 반응평가</td><td><span class="tbd">확인 후 기재</span></td></tr>
+            <tr><td>차세대 NK</td><td>재생의료 · 면역세포</td><td>CIML NK 등 기능을 강화한 NK 세포 연구</td><td>진행 중</td></tr>
+            <tr><td>EV 기반 연구</td><td>재생의료</td><td>EV의 특성 분석과 기능평가, 응용 연구</td><td>진행 중</td></tr>
+            <tr><td>Onco-PDO</td><td>정밀항암</td><td>환자 유래 오가노이드 기반 항암제 반응평가 플랫폼</td><td>진행 중</td></tr>
+            <tr><td>면역항암 평가</td><td>정밀항암</td><td>eLive 등을 활용한 면역항암제 반응평가</td><td>진행 중</td></tr>
             <tr class="group"><td colspan="4">LONG-TERM VISION</td></tr>
             <tr><td>DC·NK 연계 면역치료</td><td>면역세포</td><td>수지상세포(DC)와 NK 세포를 연계한 면역치료 연구</td><td>장기 비전</td></tr>
             <tr><td>EV 기반 내성 분석</td><td>정밀항암</td><td>EV를 활용해 치료 내성의 원인을 분석</td><td>장기 비전</td></tr>
@@ -1231,24 +1225,6 @@ html.js:not(.ready){scroll-behavior:auto}
         <article data-reveal style="--d:.08s"><small>LIVER ORGANOID</small><h3>독성평가</h3><p>간 오가노이드에서 후보 물질의 간독성을 평가하는 연구서비스</p></article>
       </div>
       <div class="cta-row" data-reveal><a class="btn btn-solid" href="#inquiry" data-inquiry="research"><span>연구서비스 문의</span><span class="arr"></span></a></div>
-    </div>
-  </section>
-
-  <section class="section" id="achievements" data-page="rnd" aria-labelledby="ac-title">
-    <div class="wrap">
-      <div class="split-head" data-reveal>
-        <div>
-          <p class="label"><b>04</b><span>PUBLICATIONS &amp; IP</span></p>
-          <h2 class="title sm" id="ac-title">연구성과</h2>
-        </div>
-        <p class="intro">공개 가능한 논문, 특허, 학회 발표, 연구 과제를 소개합니다.</p>
-      </div>
-      <div class="cats">
-        <article data-reveal><h3>논문</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
-        <article data-reveal style="--d:.06s"><h3>특허</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
-        <article data-reveal style="--d:.12s"><h3>학회 발표</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
-        <article data-reveal style="--d:.18s"><h3>연구 과제</h3><p><span class="tbd">공개 가능 항목 확인 후 게시</span></p></article>
-      </div>
     </div>
   </section>
 
@@ -1350,13 +1326,13 @@ html.js:not(.ready){scroll-behavior:auto}
       <div class="f-brand">
         <a class="brand-badge" href="#top" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
         <p data-i18n="footerTagline">재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼</p>
-        <p class="loc" data-i18n="footerLocation">대한민국 · 상세 기업정보 확인 후 반영 예정</p>
+        <p class="loc" data-i18n="footerLocation">대한민국</p>
       </div>
       <nav class="sitemap" aria-label="Sitemap">
         <div><h3 data-i18n="navRegen">재생의료</h3><ul><li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li><li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li><li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li><li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li></ul></div>
         <div><h3 data-i18n="navOncology">정밀항암</h3><ul><li><a href="#oncology" data-i18n="subOverview">사업 소개</a></li><li><a href="#onco-pdo">Onco-PDO</a></li><li><a href="#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li><li><a href="#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li></ul></div>
         <div><h3 data-i18n="navCellbank">셀뱅킹</h3><ul><li><a href="#cellbank" data-i18n="subOverview">사업 소개</a></li><li><a href="#storage-targets" data-i18n="subTargets">보관 대상</a></li><li><a href="#storage-quality" data-i18n="subQuality">보관·품질관리</a></li><li><a href="#private-care" data-i18n="subPrivate">프라이빗 케어</a></li><li><a href="#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li></ul></div>
-        <div><h3 data-i18n="navRnd">연구개발</h3><ul><li><a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li><li><a href="#pipeline" data-i18n="subPipeline">파이프라인</a></li><li><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li><li><a href="#achievements" data-i18n="subAchievements">연구성과</a></li></ul></div>
+        <div><h3 data-i18n="navRnd">연구개발</h3><ul><li><a href="#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li><li><a href="#pipeline" data-i18n="subPipeline">파이프라인</a></li><li><a href="#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li></ul></div>
         <div><h3 data-i18n="navNews">소식·문의</h3><ul><li><a href="#news" data-i18n="subNews">회사 소식</a></li><li><a href="#resources" data-i18n="subResources">자료실</a></li><li><a href="#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a></li><li><a href="#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a></li></ul></div>
       </nav>
     </div>

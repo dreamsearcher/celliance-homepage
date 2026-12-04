@@ -32,7 +32,7 @@
       copyFailure: '자동 복사를 사용할 수 없습니다. 아래 내용을 직접 복사해 주세요.',
       copyFormat: '셀라이언스 문의', formKind: '문의 유형',
       footerTagline: '재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼',
-      footerLocation: '대한민국 · 상세 기업정보 확인 후 반영 예정',
+      footerLocation: '대한민국',
       footerDisclaimer: '이 사이트는 공개 전 검토용 시안입니다. 소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.',
       footerTrademarks: '제품·플랫폼 명칭의 상표권은 각 권리자에게 있습니다.',
       menuOpen: '메뉴 열기', menuClose: '메뉴 닫기', toTop: '맨 위로'
@@ -62,7 +62,7 @@
       copyFailure: 'Automatic copy is unavailable. Please copy the text below manually.',
       copyFormat: 'Celliance inquiry', formKind: 'Inquiry type',
       footerTagline: 'A cell-based bio platform connecting regenerative medicine, precision oncology and cell banking',
-      footerLocation: 'Republic of Korea · Company details to be verified',
+      footerLocation: 'Republic of Korea',
       footerDisclaimer: 'This is a preview for review before publication. Services and research described here are in development or under review; clinical validity, regulatory approval and service availability are not asserted.',
       footerTrademarks: 'Product and platform trademarks belong to their respective owners.',
       menuOpen: 'Open menu', menuClose: 'Close menu', toTop: 'Back to top'
