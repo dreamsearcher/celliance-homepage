@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030b16">
+<meta name="description" content="셀라이언스(Celliance)의 재생의료 연구: 중간엽줄기세포(MSC) 배양·특성 분석과 품질평가, CIML NK(기억유사 NK) 세포 연구, MSC-엑소좀 등 EV·엑소좀 분석과 기능평가, 의료기관 협력.">
+<title>재생의료 — 줄기세포 · CIML NK · EV·엑소좀 연구 | 셀라이언스(Celliance)</title>
+<link rel="canonical" href="https://www.celliance.kr/regenerative-medicine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="셀라이언스(Celliance)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="재생의료 — 줄기세포 · CIML NK · EV·엑소좀 연구 | 셀라이언스(Celliance)">
+<meta property="og:description" content="셀라이언스(Celliance)의 재생의료 연구: 중간엽줄기세포(MSC) 배양·특성 분석과 품질평가, CIML NK(기억유사 NK) 세포 연구, MSC-엑소좀 등 EV·엑소좀 분석과 기능평가, 의료기관 협력.">
+<meta property="og:url" content="https://www.celliance.kr/regenerative-medicine/">
+<meta property="og:image" content="https://www.celliance.kr/assets/celliance-logo.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "셀라이언스", "item": "https://www.celliance.kr/"}, {"@type": "ListItem", "position": 2, "name": "재생의료", "item": "https://www.celliance.kr/regenerative-medicine/"}]}</script>
+<link rel="icon" type="image/png" href="../assets/celliance-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@300;400;500&display=swap">
+<style>
+:root{
+  /* Layout: full-bleed cinematic bands alternate with a 1240px paper column; hairlines carry structure, not cards */
+  /* palette: light blue-white ground taken from the Celliance logo (logo blue #1c477c, cobalt accent).
+     The old dark-theme names are kept so every rule below follows: teal / mint / teal-soft are now blue accents,
+     navy / night / mist are pale blue grounds, on-dark is ordinary ink. */
+  --night:#e2ebf5; --navy:#eaf1f9; --navy-2:#dbe7f3; --paper:#f6f9fc; --mist:#ecf2f9;
+  --ink:#16314f; --muted:#51667b; --line:rgba(28,71,124,.12); --rule:rgba(28,71,124,.26); --line-dark:rgba(28,71,124,.12); --on-dark:#16314f; --on-dark-muted:#51667b;
+  --teal:#1f5fae; --teal-deep:#cfe0f2; --teal-tint:#e2ecf8; --mint:#1f5fae; --teal-soft:#2f6fbd; --logo-blue:#1c477c; --soft-note:#6a7d90;
+  --display:'Jost','Noto Sans KR',system-ui,sans-serif; --body:'Noto Sans KR','Jost',system-ui,-apple-system,'Malgun Gothic',sans-serif; --serif:'Noto Serif KR','Jost',Georgia,serif;
+  --wrap:1240px; --gutter:clamp(20px,4.4vw,64px); --header-h:88px; --ease:cubic-bezier(.22,.61,.36,1);
+  --img-hero:url(../assets/hero-digital-twin.webp); --img-organoid:url(../assets/organoid-nk.webp); --img-msc:url(../assets/msc-cells.webp); --img-twin:url(../assets/twin-platform.webp); --img-cellbank:url(../assets/cellbank.jpg);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.85;font-weight:400;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.wrap{width:min(100% - var(--gutter)*2,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;background:#fff;color:var(--night);padding:12px 18px;font-size:14px}
+.skip:focus{top:12px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:60;height:var(--header-h);margin-bottom:calc(var(--header-h)*-1);color:#fff}
+.site-header::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,11,20,.62),rgba(4,11,20,0));transition:background .45s,box-shadow .45s;pointer-events:none}
+.site-header.is-scrolled::before,.site-header:has(.gnb:hover)::before,.site-header:has(.gnb:focus-within)::before,html.nav-open .site-header::before{background:rgba(4,11,20,.93);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-dark)}
+.bar{position:relative;height:100%;display:flex;align-items:center;gap:20px}
+.brand{position:relative;z-index:3;flex:none;display:block}
+.brand img{width:178px;height:auto}
+.gnb{margin-left:auto;height:100%}
+.gnb-top{display:flex;height:100%}
+.gnb-top>li{position:relative;height:100%;display:flex;align-items:center}
+.gnb-top>li>a{position:relative;display:flex;align-items:center;height:100%;padding:0 clamp(14px,1.9vw,28px);font:500 13px/1 var(--display);letter-spacing:.22em;color:rgba(255,255,255,.88);transition:color .3s}
+.gnb-top>li>a::after{content:'';position:absolute;left:clamp(14px,1.9vw,28px);right:clamp(14px,1.9vw,28px);bottom:27px;height:1px;background:var(--mint);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.gnb-top>li:hover>a,.gnb-top>li:focus-within>a{color:#fff}
+.gnb-top>li:hover>a::after,.gnb-top>li:focus-within>a::after{transform:scaleX(1)}
+.gnb-sub{position:absolute;top:100%;left:clamp(14px,1.9vw,28px);z-index:2;display:grid;gap:13px;padding-top:30px;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .45s var(--ease),visibility .3s}
+.gnb-sub .cap{font:500 11px/1.4 var(--display);letter-spacing:.24em;color:var(--teal-soft);margin-bottom:6px}
+.gnb-sub a{font-size:14.5px;line-height:1.5;color:rgba(233,241,241,.7);transition:color .25s}
+.gnb-sub a:hover,.gnb-sub a:focus-visible{color:var(--mint)}
+.gnb-panel{position:absolute;left:0;right:0;top:100%;z-index:1;height:0;overflow:hidden;background:rgba(4,11,20,.96);border-bottom:1px solid transparent;transition:height .5s var(--ease),border-color .3s}
+.gnb:hover .gnb-panel,.gnb:focus-within .gnb-panel{height:262px;border-color:var(--line-dark)}
+.gnb:hover .gnb-sub,.gnb:focus-within .gnb-sub{opacity:1;visibility:visible;transform:none}
+.lang{position:relative;z-index:3;display:flex;align-items:center;gap:10px;margin-left:8px}
+.lang i{width:1px;height:11px;background:rgba(255,255,255,.3)}
+.lang-btn{background:none;border:0;padding:8px 2px;font:500 12px/1 var(--display);letter-spacing:.2em;color:rgba(255,255,255,.5);transition:color .25s}
+.lang-btn.is-active,.lang-btn:hover{color:#fff}
+.nav-toggle{position:relative;z-index:3;display:none;width:44px;height:44px;margin-right:-10px;background:none;border:0;align-items:center;justify-content:center}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{display:block;width:24px;height:1px;background:#fff;transition:transform .35s var(--ease),background .2s}
+.nav-toggle span{position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0}
+.nav-toggle span::before{top:-8px}.nav-toggle span::after{top:8px}
+html.nav-open .nav-toggle span{background:transparent}
+html.nav-open .nav-toggle span::before{transform:translateY(8px) rotate(45deg)}
+html.nav-open .nav-toggle span::after{transform:translateY(-8px) rotate(-45deg)}
+
+/* shared pieces */
+.label{display:flex;align-items:center;gap:16px;font:500 12px/1.4 var(--display);letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
+.label::before{content:'';flex:none;width:44px;height:1px;background:currentColor}
+.label b{font-weight:500;color:var(--ink);letter-spacing:.2em}
+.on-dark .label{color:var(--teal-soft)}.on-dark .label b{color:#fff}
+.title{font-family:var(--serif);font-weight:300;font-size:clamp(29px,3.5vw,50px);line-height:1.42;letter-spacing:-.03em;margin-top:26px}
+.title span{color:var(--teal)}
+.on-dark .title span{color:var(--mint)}
+.title span.t1{color:inherit}
+:lang(en) .title{font-family:var(--display);font-weight:300;line-height:1.2;letter-spacing:-.015em}
+.section{padding:clamp(84px,10vw,156px) 0}
+.split-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,110px);align-items:end}
+.intro{color:var(--muted);font-size:15.5px;line-height:1.95}
+.on-dark{color:var(--on-dark)}.on-dark .intro{color:var(--on-dark-muted)}
+.btn{display:inline-flex;align-items:center;gap:22px;min-height:54px;padding:14px 26px 14px 28px;border:1px solid currentColor;background:transparent;font-size:14px;font-weight:500;letter-spacing:.01em;line-height:1.3;transition:background .35s,color .35s,border-color .35s}
+.arr{position:relative;flex:none;width:26px;height:1px;background:currentColor;transition:width .35s var(--ease)}
+.arr::after{content:'';position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .arr,.more:hover .arr,a:hover>.more .arr{width:40px}
+.btn-light{color:#fff;border-color:rgba(255,255,255,.6)}.btn-light:hover{background:#fff;color:var(--navy);border-color:#fff}
+.btn-mint{background:var(--mint);border-color:var(--mint);color:#04212a}.btn-mint:hover{background:#fff;border-color:#fff}
+.btn-ink{color:var(--ink)}.btn-ink:hover{background:var(--ink);color:var(--paper)}
+.btn-solid{background:var(--mint);border-color:var(--mint);color:#04212a}.btn-solid:hover{background:#fff;border-color:#fff}
+.more{display:inline-flex;align-items:center;gap:16px;font:500 12px/1 var(--display);letter-spacing:.32em}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 10.5px/1 var(--display);letter-spacing:.14em;padding:7px 10px;border:1px solid var(--line);color:var(--muted)}
+html.js [data-reveal].is-in{animation:rise 1s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:.001;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(700px,100vh,1000px);padding-bottom:150px;background:var(--navy);color:#fff;overflow:hidden}
+.scenes{position:absolute;inset:0;z-index:-2}
+.scene{position:absolute;inset:0;background-size:cover;background-position:66% 38%;opacity:0;transition:opacity 1.8s ease}
+.scene.is-active{opacity:1;animation:kenburns 14s ease-out both}
+.s1{background-image:var(--img-hero)}.s2{background-image:var(--img-organoid);background-position:70% 50%}.s3{background-image:var(--img-msc);background-position:62% 50%}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,11,20,.95) 0%,rgba(4,11,20,.8) 28%,rgba(4,11,20,.28) 60%,rgba(4,11,20,.08) 100%),linear-gradient(0deg,rgba(4,11,20,.92) 0%,rgba(4,11,20,0) 36%)}
+.hero-body{padding:calc(var(--header-h) + 76px) 0 64px}
+.hero-copy{max-width:680px}
+.eyebrow{display:flex;align-items:center;gap:16px;font:500 12px/1.5 var(--display);letter-spacing:.3em;color:var(--teal-soft)}
+.eyebrow::before{content:'';flex:none;width:44px;height:1px;background:currentColor}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.1vw,76px);line-height:1.27;letter-spacing:-.03em;margin:30px 0 30px}
+.hero h1 em{font-style:normal;color:var(--mint)}
+:lang(en) .hero h1{font-family:var(--display);font-weight:200;font-size:clamp(38px,5.2vw,78px);line-height:1.1;letter-spacing:-.015em}
+.hero-desc{max-width:520px;font-size:clamp(15px,1.25vw,17.5px);line-height:1.95;font-weight:300;color:rgba(233,241,241,.8)}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;margin-top:42px}
+.tlink{display:inline-flex;align-items:center;gap:14px;padding:8px 0;font-size:14px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .3s,color .3s}
+.tlink:hover{border-color:var(--mint);color:var(--mint)}
+.hero-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding-top:26px;border-top:1px solid rgba(255,255,255,.16)}
+.motto{font:400 11px/1.6 var(--display);letter-spacing:.3em;color:rgba(255,255,255,.6)}
+.motto small{display:block;font-size:11px;letter-spacing:.06em;font-style:italic;font-weight:300;color:rgba(255,255,255,.46);margin-top:6px}
+.scene-nav{display:flex;gap:clamp(14px,2vw,30px)}
+.scene-nav button{position:relative;min-width:clamp(96px,12vw,172px);padding:16px 0 0;background:none;border:0;text-align:left;font:500 11px/1.5 var(--display);letter-spacing:.22em;color:rgba(255,255,255,.46);transition:color .4s}
+.scene-nav button::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.24)}
+.scene-nav button i{position:absolute;left:0;top:0;width:0;height:1px;background:var(--mint)}
+.scene-nav button.is-active{color:#fff}
+.scene-nav button.is-active i{width:100%;transition:width 7s linear}
+.scene-nav button span{color:var(--mint);margin-right:10px}
+
+/* about */
+.about{padding-top:clamp(56px,7vw,104px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,124px);align-items:start}
+.lead{font-size:clamp(18px,1.65vw,22.5px);line-height:1.8;font-weight:500;letter-spacing:-.025em}
+.about-copy{padding-top:clamp(0px,4vw,62px)}
+.about-copy .intro{margin-top:22px}
+.quote{position:relative;margin-top:46px;padding:32px 0 0 54px;border-top:1px solid var(--line);font:italic 300 clamp(20px,2vw,27px)/1.5 var(--display);color:var(--mint)}
+.quote::before{content:'\201C';position:absolute;left:0;top:22px;font:300 64px/1 var(--display);color:var(--teal)}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(60px,8vw,116px);border-top:1px solid var(--rule)}
+.value{padding:36px clamp(18px,2.6vw,40px) 4px}
+.value:first-child{padding-left:0}
+.value+.value{border-left:1px solid var(--line)}
+.value .n{font:200 46px/1 var(--display);color:var(--teal)}
+.value h3{font:400 23px/1.3 var(--display);letter-spacing:.005em;margin:24px 0 10px}
+.value p{color:var(--muted);font-size:15px;line-height:1.85}
+
+/* business pillars */
+.business{background:var(--mist)}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,36px);margin-top:clamp(48px,6vw,84px)}
+.pillar{background:var(--paper);display:flex;flex-direction:column}
+.pillar-art{position:relative;aspect-ratio:21 / 10;background-size:cover}
+.pillar-art.a-onc{background-image:var(--img-organoid);background-position:60% 50%}
+.pillar-art.a-msc{background-image:var(--img-msc);background-position:60% 50%}
+.pillar-art::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,11,20,.72),rgba(4,11,20,0) 60%)}
+.pillar-art span{position:absolute;left:clamp(22px,3vw,40px);bottom:22px;z-index:1;font:500 11.5px/1 var(--display);letter-spacing:.28em;color:#fff}
+.pillar-head{padding:34px clamp(22px,3vw,40px) 30px}
+.pillar-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.3vw,33px);line-height:1.38;letter-spacing:-.03em}
+:lang(en) .pillar-head h3{font-family:var(--display);letter-spacing:-.01em;line-height:1.22}
+.pillar-head p{margin-top:10px;color:var(--muted);font-size:15px}
+.platforms{padding:0 clamp(22px,3vw,40px) 12px}
+.platforms>li{padding:28px 0 30px;border-top:1px solid var(--line)}
+.over{font:500 10.5px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.platforms h4{display:flex;align-items:center;gap:12px;font:400 27px/1.2 var(--display);letter-spacing:-.005em;margin:10px 0 10px}
+.concept{font:500 10px/1 var(--display);letter-spacing:.2em;padding:6px 9px;border:1px solid var(--teal);color:var(--teal)}
+.platforms p{color:var(--muted);font-size:14.5px;line-height:1.85}
+.platforms .tags{margin-top:16px}
+.pillar-flow{margin:auto clamp(22px,3vw,40px) clamp(22px,3vw,40px);padding:26px 28px 28px;background:var(--mist)}
+.pillar-flow ol{display:grid;gap:0;counter-reset:none}
+.pillar-flow li{position:relative;display:flex;align-items:baseline;gap:16px;padding:9px 0;font-size:14.5px;font-weight:500}
+.pillar-flow .step-n{font:400 12px/1 var(--display);letter-spacing:.14em;color:var(--teal)}
+.pillar-flow .more{margin-top:20px;color:var(--ink);letter-spacing:.04em;font:500 13.5px/1.3 var(--body)}
+
+/* precision-msc */
+.status{margin-top:22px;padding:14px 18px;border-left:2px solid var(--teal);background:var(--teal-tint);font-size:13.5px;font-weight:500;line-height:1.7;color:var(--on-dark)}
+.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+.workflow li{padding:30px clamp(16px,2vw,30px) 34px}
+.workflow li:first-child{padding-left:0}
+.workflow li+li{border-left:1px solid var(--line)}
+.workflow .n{font:200 40px/1 var(--display);color:var(--teal)}
+.workflow h3{font:400 21px/1.3 var(--display);margin:22px 0 10px}
+.workflow p{font-size:14.5px;color:var(--muted);line-height:1.85}
+.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(20px,3vw,36px)}
+.focus-grid article{display:flex;flex-direction:column;padding:32px clamp(22px,2.4vw,34px) 30px;background:var(--mist);border:1px solid var(--line);color:var(--on-dark)}
+.focus-grid small{font:500 10.5px/1 var(--display);letter-spacing:.28em;color:var(--teal-soft)}
+.focus-grid h3{font:400 23px/1.3 var(--display);margin:20px 0 12px;color:#fff}
+.focus-grid p{font-size:14.5px;line-height:1.85;color:var(--on-dark-muted)}
+.focus-grid .readout{margin-top:auto;padding-top:26px;font:500 10.5px/1.7 var(--display);letter-spacing:.18em;color:var(--mint)}
+.summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px);padding:clamp(26px,3vw,40px) clamp(22px,3.2vw,46px);background:var(--mist);border-top:1px solid var(--teal)}
+.summary strong{display:block;font-size:18px;font-weight:500;letter-spacing:-.02em}
+.summary p{margin-top:10px;font-size:14.5px;color:var(--muted);max-width:60em}
+.disclaimer{margin-top:20px;font-size:12.5px;line-height:1.9;color:#7f99a4}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(36px,7vw,120px);align-items:start}
+.contact .intro{margin-top:24px;font-size:16px}
+.contact .note{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:#7f99a4;max-width:30em}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,2.4vw,34px)}
+.field{display:block}.field.full{grid-column:1 / -1}
+.field>span{display:block;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;margin-top:6px;padding:11px 0 12px;border:0;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;font-size:15.5px;color:var(--ink);transition:border-color .25s}
+.field textarea{resize:vertical;min-height:120px;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:#6f8b97}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-bottom-color:var(--teal);box-shadow:0 1px 0 var(--teal)}
+.form .btn{justify-content:space-between;width:100%}
+.form-status{min-height:22px;font-size:13.5px;color:var(--teal)}
+
+/* footer */
+.site-footer{background:var(--night);color:var(--on-dark-muted);font-size:13.5px}
+.f-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);gap:clamp(36px,6vw,110px);padding:clamp(56px,6vw,88px) 0 clamp(40px,5vw,64px)}
+.f-brand img{width:178px;height:auto}
+.f-brand p{margin-top:22px;font:300 15px/1.7 var(--display);letter-spacing:.02em;color:var(--on-dark)}
+.f-brand .loc{margin-top:14px;font:400 13px/1.8 var(--body);color:var(--on-dark-muted)}
+.sitemap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.sitemap h3{font:500 12px/1 var(--display);letter-spacing:.24em;color:#fff;margin-bottom:18px}
+.sitemap li{margin-top:10px}
+.sitemap a{transition:color .25s}.sitemap a:hover{color:var(--mint)}
+.f-legal{padding:26px 0;border-top:1px solid var(--line-dark);font-size:12.5px;line-height:1.9}
+.f-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:22px 0 30px;border-top:1px solid var(--line-dark);font-size:12px}
+.f-bottom a{font:500 11px/1 var(--display);letter-spacing:.26em;color:var(--on-dark)}
+.to-top{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:50;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(4,11,20,.82);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility .35s,background .3s}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--teal)}
+
+/* responsive */
+@media (max-width:1180px){
+  :root{--header-h:76px}
+  .nav-toggle{display:flex}
+  .lang{margin-left:auto}
+  .gnb{position:fixed;inset:0;z-index:-1;height:auto;margin:0;padding:calc(var(--header-h) + 60px) var(--gutter) 48px;background:var(--night);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .35s,transform .45s var(--ease),visibility .35s}
+  html.nav-open{overflow:hidden}
+  html.nav-open .gnb{opacity:1;visibility:visible;transform:none}
+  .gnb-top{flex-direction:column;height:auto}
+  .gnb-top>li{display:block;height:auto;padding:22px 0;border-bottom:1px solid var(--line-dark)}
+  .gnb-top>li>a{height:auto;padding:0;font-size:19px;letter-spacing:.18em}
+  .gnb-top>li>a::after{display:none}
+  .gnb-sub{position:static;display:flex;flex-wrap:wrap;gap:8px 22px;padding-top:14px;opacity:1;visibility:inherit;transform:none;white-space:normal}
+  .gnb:hover .gnb-sub,.gnb:focus-within .gnb-sub{visibility:inherit}
+  .gnb-sub .cap{width:100%;margin-bottom:0}
+  .gnb-panel{display:none}
+}
+@media (max-width:860px){
+  .split-head,.about-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .about-copy{padding-top:0}
+  .hero{min-height:0;padding-bottom:0}
+  .hero-body{padding-bottom:48px}
+  .hero-foot{padding-bottom:30px}
+  .motto{display:none}
+  .scene-nav{width:100%}.scene-nav li{flex:1}.scene-nav button{min-width:0;width:100%;font-size:10px;letter-spacing:.14em}
+  .pillars{grid-template-columns:minmax(0,1fr)}
+  .values,.focus-grid{grid-template-columns:minmax(0,1fr)}
+  .value{padding:28px 0 26px}.value+.value{border-left:0;border-top:1px solid var(--line)}
+  .workflow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow li{padding:26px 18px 28px 0}.workflow li+li{border-left:0}
+  .workflow li:nth-child(n+3){border-top:1px solid var(--line)}
+  .summary{grid-template-columns:minmax(0,1fr)}
+  .f-top{grid-template-columns:minmax(0,1fr)}
+  .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .brand img{width:148px}
+  .hero-body{padding-top:calc(var(--header-h) + 48px)}
+  .hero-cta .btn{width:100%;justify-content:space-between}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .workflow{grid-template-columns:minmax(0,1fr)}
+  .workflow li+li{border-top:1px solid var(--line)}
+  .scene-nav button{font-size:0;padding-top:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+}
+.sitemap{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* page view: one menu page at a time (hash routing in site.js; without JS every section shows) */
+html.js [data-page]:not(.is-page){display:none}
+html.js .tab-off{display:none}
+html.js:not(.ready){scroll-behavior:auto}
+.section.alt{background:var(--mist)}
+.title.sm{font-size:clamp(26px,2.8vw,40px)}
+.tbd{display:inline-block;padding:1px 8px;border:1px dashed var(--teal);background:rgba(60,192,180,.08);color:var(--teal);font-size:12.5px;font-weight:500;line-height:1.7;letter-spacing:0}
+.on-dark .tbd{border-color:var(--teal-soft);color:var(--teal-soft);background:transparent}
+
+/* header: Korean top labels, header CTA, mega menu columns that wrap inside their own track */
+.gnb-top>li>a{padding:0 clamp(10px,1.4vw,22px)}
+.gnb-top>li>a::after{left:clamp(10px,1.4vw,22px);right:clamp(10px,1.4vw,22px)}
+:lang(ko) .gnb-top>li>a{font:500 15px/1 var(--body);letter-spacing:.02em}
+:lang(en) .gnb-top>li>a{font-size:12px;letter-spacing:.12em}
+.gnb-top>li{min-width:clamp(96px,8.4vw,122px)}
+.gnb-sub{left:clamp(10px,1.4vw,22px);width:calc(100% - clamp(10px,1.4vw,22px) - 6px);gap:10px;white-space:normal}
+.gnb-sub a{display:block;font-size:14px;line-height:1.45}
+.gnb:hover .gnb-panel,.gnb:focus-within .gnb-panel{height:var(--panel-h,300px)}
+.gnb-top>li.is-current>a{color:#fff}
+.gnb-top>li.is-current>a::after{transform:scaleX(1)}
+:lang(ko) .more{font:500 14px/1.3 var(--body);letter-spacing:.01em}
+:lang(ko) .sub-h{font:500 14px/1.4 var(--body);letter-spacing:.02em}
+:lang(ko) .target dt,:lang(ko) .meta dt{font:500 12.5px/1.4 var(--body);letter-spacing:.02em}
+.hdr-cta{position:relative;z-index:3;flex:none;display:inline-flex;align-items:center;min-height:38px;margin-left:6px;padding:0 16px;border:1px solid rgba(255,255,255,.5);font-size:13px;font-weight:500;color:#fff;transition:background .3s,color .3s,border-color .3s}
+.hdr-cta:hover{background:var(--mint);border-color:var(--mint);color:#04212a}
+
+/* page banners + in-page tabs */
+.page-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(380px,50vh,500px);padding-top:calc(var(--header-h) + 56px);background:var(--navy) var(--ph-img,none) center/cover no-repeat;color:#fff;overflow:hidden}
+.page-hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,11,20,.94) 0%,rgba(4,11,20,.78) 38%,rgba(4,11,20,.35) 100%),linear-gradient(0deg,rgba(4,11,20,.85) 0%,rgba(4,11,20,0) 55%)}
+.page-hero>.wrap{padding-bottom:44px}
+.page-title{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,60px);line-height:1.25;letter-spacing:-.03em;margin-top:22px}
+:lang(en) .page-title{font-family:var(--display);font-weight:200;letter-spacing:-.015em}
+.page-sub{margin-top:14px;max-width:40em;font-size:clamp(15px,1.3vw,17.5px);font-weight:300;color:rgba(233,241,241,.84)}
+.crumb{display:flex;gap:12px;margin-top:24px;font:500 11.5px/1.4 var(--display);letter-spacing:.24em;color:var(--on-dark-muted)}
+.crumb a{color:var(--on-dark-muted);transition:color .3s}.crumb a:hover{color:#fff}
+.crumb span{opacity:.5}
+.subnav{border-top:1px solid var(--line-dark);background:rgba(4,11,20,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.subnav a{flex:none;padding:17px 16px 15px;border-bottom:2px solid transparent;font-size:14px;color:var(--on-dark-muted);transition:color .25s,border-color .25s}
+.subnav a:first-child{padding-left:0}
+.subnav a:hover{color:#fff;border-color:var(--mint)}
+.ph-company{--ph-img:var(--img-hero)}.ph-oncology{--ph-img:var(--img-organoid)}.ph-regeneration{--ph-img:var(--img-msc)}.ph-rnd{--ph-img:var(--img-twin)}
+.ph-cellbank{--ph-img:linear-gradient(90deg,#0b1c2c 0%,#2a4558 28%,#9fb3be 44%,#cddbe1 58%,#e3ecef 100%)}
+.ph-cellbank::after{content:"";position:absolute;top:0;right:0;bottom:0;z-index:-2;aspect-ratio:4/3;max-width:100%;background:url(../assets/cellbank-banner.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+.ph-news{background-image:linear-gradient(120deg,var(--night),var(--navy-2))}
+
+/* home: three businesses */
+.biz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(44px,5vw,72px)}
+.biz{display:flex;flex-direction:column;background:var(--mist)}
+.biz .pillar-art{aspect-ratio:16 / 10}
+.pillar-art.a-cb{background:var(--img-cellbank) 74% 66% / 150% var(--navy)}
+.biz-body{display:flex;flex-direction:column;flex:1;padding:30px clamp(22px,2.4vw,34px) 34px}
+.biz-body h3{font-family:var(--serif);font-weight:300;font-size:clamp(25px,2.2vw,31px);letter-spacing:-.03em;line-height:1.35}
+.biz-body p{margin:12px 0 0;color:var(--muted);font-size:15px}
+.biz-body .more{margin-top:auto;padding-top:28px;color:var(--ink)}
+
+/* home: shared foundation */
+.foundation{background:var(--navy)}
+.found-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--line-dark)}
+.found-grid{column-gap:clamp(20px,2.4vw,36px)}
+.found-grid li{padding:34px 0 6px}
+
+.found-art{aspect-ratio:4/3;border-radius:6px;background:#e6eef6 center / cover no-repeat;box-shadow:0 14px 32px -18px rgba(12,38,70,.55);transition:transform .5s ease,box-shadow .5s ease}
+.found-grid li:hover .found-art{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(12,38,70,.6)}
+.fa-culture{background-image:url(../assets/found-culture.jpg)}
+.fa-assay{background-image:url(../assets/found-assay.jpg)}
+.fa-organoid{background-image:url(../assets/found-organoid.jpg)}
+.fa-storage{background-image:url(../assets/found-storage.jpg)}
+.found-grid h3{margin:22px 0 8px;font-size:19px;font-weight:500;color:#fff;letter-spacing:-.02em}
+.found-grid p{font-size:14.5px;color:var(--on-dark-muted)}
+
+/* home: central message band */
+.statement{background:linear-gradient(120deg,var(--navy) 0%,var(--teal-deep) 100%);color:#eaf6f7;padding:clamp(64px,8vw,116px) 0}
+.statement p.say{margin-top:26px;max-width:22em;font-family:var(--serif);font-weight:300;font-size:clamp(25px,3vw,42px);line-height:1.5;letter-spacing:-.03em}
+.statement p.say span{color:var(--mint)}
+.direction-fig{display:block;width:100%;height:auto;margin-top:clamp(36px,4.5vw,64px);border-radius:8px;box-shadow:0 24px 60px -30px rgba(12,38,70,.45)}
+
+/* two-column lists */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,64px)}
+.sub-h{padding-bottom:16px;border-bottom:1px solid var(--rule);font:500 12px/1.4 var(--display);letter-spacing:.26em;color:var(--teal)}
+.rows li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows .n{font:300 22px/1.3 var(--display);color:var(--teal)}
+.rows strong{display:block;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.rows p{margin-top:4px;font-size:14.5px;color:var(--muted)}
+.duo-foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 30px}
+.duo-foot .more{color:var(--ink)}
+
+/* audience cards */
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(40px,5vw,64px)}
+.aud a{display:flex;flex-direction:column;gap:10px;min-height:230px;padding:30px clamp(22px,2.4vw,32px);border:1px solid var(--line);background:var(--mist);transition:border-color .3s}
+.aud a:hover{border-color:var(--teal)}
+.aud h3{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.aud p{font-size:14.5px;color:var(--muted)}
+.aud .more{margin-top:auto;padding-top:16px;color:var(--ink)}
+
+/* body copy blocks */
+.copy{display:grid;gap:16px;max-width:44em}
+.copy p{font-size:16px;line-height:1.95;color:var(--muted)}
+.points{display:grid;gap:10px;margin-top:20px}
+.points li{position:relative;padding-left:22px;font-size:15px;line-height:1.8}
+.points li::before{content:'';position:absolute;left:0;top:.85em;width:10px;height:1px;background:var(--teal)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(28px,3vw,40px) 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:18px 20px 18px 0}
+.meta div:only-child{grid-column:1/-1}
+.meta div+div{padding-left:20px;border-left:1px solid var(--line)}
+.meta dt{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.meta dd{margin:8px 0 0;font-size:14.5px;font-weight:500;line-height:1.7}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(14px,1.6vw,22px);margin-top:clamp(40px,5vw,64px)}
+.chain li{padding-top:20px;border-top:1px solid var(--rule)}
+.chain .step-n{font:400 12px/1 var(--display);letter-spacing:.16em;color:var(--teal)}
+.chain strong{display:block;margin-top:10px;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.chain p{margin-top:6px;font-size:14px;color:var(--muted)}
+.chain.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chain-art{margin:4px 0 20px}
+.onc-flow{margin:clamp(40px,5vw,64px) 0 0}
+.onc-flow img{width:100%;height:auto;border-radius:8px}
+.focus-grid p:has(+ .fg-art){margin-bottom:24px}
+.focus-grid .fg-art{display:block;width:100%;height:auto;aspect-ratio:6/5;object-fit:cover;margin:auto 0 0;border-radius:6px;box-shadow:0 14px 32px -18px rgba(12,38,70,.45)}
+/* workflow with pictures: equal columns (gap + divider line) so every picture is the same size */
+.workflow.has-art{column-gap:clamp(28px,3vw,44px)}
+.workflow.has-art li,.workflow.has-art li:first-child{position:relative;padding:30px 0 34px}
+.workflow.has-art li+li{border-left:0}
+.workflow.has-art li+li::before{content:'';position:absolute;top:0;bottom:0;left:calc(clamp(28px,3vw,44px) / -2);width:1px;background:var(--line)}
+.workflow.has-art .chain-art{margin:0 0 24px}
+@media (max-width:860px){.workflow.has-art{row-gap:8px}.workflow.has-art li+li::before{display:none}}
+.chain-link{display:block;color:inherit}
+.chain-link .more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:500;color:var(--teal);transition:gap .3s}
+.chain-link:hover .found-art{transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(12,38,70,.6)}
+.chain-link:hover strong{color:var(--teal)}
+.chain-link:hover .more{gap:16px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.trio article{padding:28px clamp(20px,2.2vw,30px) 30px;background:var(--mist);border-top:2px solid var(--teal)}
+.trio small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.trio h3{margin:12px 0 8px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.trio p{font-size:14.5px;color:var(--muted)}
+.trio .points strong{font-weight:500;color:var(--ink)}
+.trio .points{margin-top:12px}.trio .points li{font-size:14.5px}
+.notice{margin-top:clamp(28px,3vw,40px);padding:24px clamp(20px,2.6vw,34px);background:var(--teal-tint);border-left:2px solid var(--teal);color:var(--on-dark-muted)}
+.notice strong{display:block;font-size:15.5px;font-weight:500;color:var(--ink)}
+.notice p{margin-top:8px;font-size:14.5px}
+.notice .points li{font-size:14.5px}.notice .points li::before{background:var(--teal)}
+.split2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.split2 article{padding:30px clamp(22px,2.6vw,36px);background:var(--mist);border:1px solid var(--line)}
+.split2 small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.split2 h3{margin:12px 0 4px;font-size:20px;font-weight:500;letter-spacing:-.02em}
+.split2 p{font-size:14.5px;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,3vw,40px)}
+
+/* company */
+.values.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.person{background:var(--mist);border:1px solid var(--line)}
+.person .ph{display:grid;place-items:center;aspect-ratio:4 / 3;background:repeating-linear-gradient(135deg,#0c2131 0 10px,#0a1c2a 10px 20px);font:500 11px/1 var(--display);letter-spacing:.24em;color:#6f8b97}
+.person .pb{padding:24px clamp(20px,2.2vw,28px) 28px}
+.person small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.person dl{display:grid;gap:10px;margin:14px 0 0}
+.person dt{font-size:12.5px;font-weight:500;color:var(--muted)}
+.person dd{margin:2px 0 0}
+.facts{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:14px;font-weight:500;color:var(--muted)}
+.facts dd{margin:0;font-size:15.5px}
+
+/* cell banking */
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.target{display:flex;flex-direction:column;padding:28px clamp(20px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
+.target header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.target h3{font-size:19px;font-weight:500;letter-spacing:-.02em}
+.target header{align-items:center}
+.target-art{flex:none;width:92px;height:auto;margin:-10px -4px -10px 0}
+.chip{flex:none;padding:5px 9px;border:1px solid var(--teal);font-size:11.5px;font-weight:500;line-height:1;color:var(--teal)}
+.target>p{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.target dl{margin:auto 0 0;padding-top:18px}
+.target dt{font:500 11px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.target dd{margin:6px 0 0;font-size:14px}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.qgrid li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.qgrid li:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+.qgrid .n{font:300 22px/1.3 var(--display);color:var(--teal)}
+.qgrid strong{display:block;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.qgrid p{margin-top:6px;font-size:14.5px;color:var(--muted)}
+.faq{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;list-style:none;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';flex:none;font:300 26px/1 var(--display);color:var(--teal);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:52em;padding:0 0 24px;font-size:15px;color:var(--muted)}
+
+/* R&D */
+.table-wrap{margin-top:clamp(36px,4vw,56px);overflow-x:auto}
+.pipe{width:100%;min-width:720px;border-collapse:collapse;font-size:14.5px}
+.pipe th{padding:0 16px 14px 0;border-bottom:1px solid var(--rule);text-align:left;font:500 11px/1.4 var(--display);letter-spacing:.2em;color:var(--teal)}
+.pipe td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.pipe td:first-child{font-size:16px;font-weight:500;white-space:nowrap}
+.pipe tr.group td{padding:30px 0 10px;border-bottom:1px solid var(--line);font:500 11px/1.4 var(--display);letter-spacing:.24em;color:var(--teal)}
+.empty{margin-top:clamp(36px,4vw,56px);padding:clamp(40px,5vw,64px) 24px;border:1px dashed var(--rule);text-align:center;color:var(--muted);font-size:14.5px}
+.empty strong{display:block;margin-bottom:6px;font-size:17px;font-weight:500;color:var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(36px,4vw,56px)}
+.cats article{padding:26px 22px 28px;border-top:2px solid var(--rule);background:var(--mist)}
+.cats h3{font-size:18px;font-weight:500}
+.cats p{margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* inquiry form */
+.pick-label{grid-column:1 / -1;font-size:12.5px;font-weight:500;color:var(--muted)}
+.type-pick{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-16px}
+.type-pick label{position:relative;display:flex;flex-direction:column;gap:2px;padding:15px 18px;border:1px solid var(--rule);background:var(--mist);cursor:pointer;transition:border-color .25s,background .25s}
+.type-pick input{position:absolute;opacity:0;pointer-events:none}
+.type-pick label:has(input:checked){border-color:var(--teal);background:var(--teal-tint)}
+.type-pick label:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+.type-pick strong{font-size:15px;font-weight:500}
+.type-pick span{font-size:13px;color:var(--muted)}
+.fieldset{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(18px,2.4vw,34px);min-width:0;margin:0;padding:0;border:0}
+.fieldset[hidden]{display:none}
+.form-note{grid-column:1 / -1;font-size:13px;color:#7f99a4}
+
+@media (max-width:1180px){
+  .hdr-cta{margin-left:auto}
+  .lang{margin-left:14px}
+  .gnb-sub{width:auto}
+  .gnb-top>li{min-width:0}
+  :lang(ko) .gnb-top>li>a{font-size:19px}
+}
+@media (max-width:860px){
+  .sitemap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .biz3,.aud,.duo,.trio,.targets,.people,.qgrid,.meta,.split2{grid-template-columns:minmax(0,1fr)}
+  .found-grid,.values.four,.cats,.chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .found-grid li,.found-grid li+li{padding:28px 0 18px;border-left:0}
+  .chain{row-gap:24px}
+  .meta div,.meta div+div{padding:14px 0;border-left:0}
+  .meta div+div{border-top:1px solid var(--line)}
+  .qgrid li:nth-child(even){padding-left:0;border-left:0}
+  .values.four .value{padding:28px 0 26px}
+}
+@media (max-width:560px){
+  .hdr-cta{display:none}
+  .lang{margin-left:auto}
+  .found-grid,.values.four,.cats,.chain,.chain.c3,.type-pick,.fieldset{grid-template-columns:minmax(0,1fr)}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+.kicker{font:500 11.5px/1.4 var(--display);letter-spacing:.26em;color:var(--teal)}
+.aud p.kicker{font-size:11.5px;color:var(--teal)}
+.process-fig{display:grid;grid-template-columns:minmax(0,498px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin:clamp(36px,4vw,56px) 0 0;padding:clamp(18px,2.2vw,30px);background:var(--mist);border:1px solid var(--line)}
+.process-fig img{width:100%;height:auto;border-radius:2px}
+.wide-fig{margin:clamp(32px,4vw,52px) 0 0;padding:clamp(12px,1.6vw,22px);background:var(--mist);border:1px solid var(--line)}
+.wide-fig img{display:block;width:100%;height:auto;border-radius:2px}
+.how-sub{margin:clamp(56px,6vw,84px) 0 0;font-size:clamp(19px,1.6vw,22px);font-weight:500;letter-spacing:-.02em}
+.how-sub+.chain,.how-sub+.wide-fig,.how-sub+.care-grid,.how-sub+.how-sub-intro{margin-top:22px}
+.how-sub-intro{max-width:720px}
+.how-sub-intro+.trio{margin-top:28px}
+.how-basic{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:center;margin-top:clamp(32px,4vw,52px)}
+.how-art{margin:0;padding:clamp(10px,1.2vw,16px);background:var(--mist);border:1px solid var(--line)}
+.how-art img{display:block;width:100%;height:auto;border-radius:2px}
+.how-text h4{margin:8px 0 20px;font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.02em}
+.how-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.how-compare div{padding:18px 18px 20px;background:var(--mist);border-top:2px solid var(--rule)}
+.how-compare .is-right{background:var(--teal-tint);border-top-color:var(--teal)}
+.how-compare small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.how-compare .is-right small{color:var(--teal)}
+.how-compare p{margin-top:8px;font-size:14px;line-height:1.75;color:var(--ink)}
+.how-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:20px}
+.how-flow li{padding:8px 14px;border:1px solid var(--rule);border-radius:999px;font-size:13px;font-weight:500;background:var(--paper)}
+.how-flow li+li::before{content:'→';margin:0 10px 0 -2px;color:var(--teal)}
+.how-flow li+li{border:0;padding-left:0;background:none}
+.how-key{margin-top:18px;font-size:15.5px;font-weight:500;color:var(--teal)}
+.chain.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,24px)}
+.care{display:flex;flex-direction:column;background:var(--mist);border:1px solid var(--line)}
+.care-art{aspect-ratio:16/10;background:#fff;border-bottom:1px solid var(--line)}
+.care-art img{display:block;width:100%;height:100%;object-fit:contain}
+.care-body{padding:24px clamp(20px,2.2vw,30px) 28px}
+.care-body small{font:500 11px/1.4 var(--display);letter-spacing:.22em;color:var(--teal)}
+.care-body h5{margin:8px 0 6px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.care-body .lead{font-size:14.5px;color:var(--muted)}
+.care-body dl{display:grid;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.care-body dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px}
+.care-body dt{font-size:13px;font-weight:500;color:var(--teal)}
+.care-body dd{margin:0;font-size:14px;line-height:1.7}
+.how-quote{margin-top:28px;padding:22px clamp(20px,2.6vw,34px);border-left:2px solid var(--teal);background:var(--paper);font-size:15.5px;line-height:1.8}
+.how-quote b{font-weight:500;color:var(--teal)}
+@media (max-width:860px){.how-basic,.care-grid{grid-template-columns:minmax(0,1fr)}.chain.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.how-compare,.chain.c5{grid-template-columns:minmax(0,1fr)}.care-body dl div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:clamp(24px,3vw,40px) clamp(16px,2.4vw,34px)}
+.stats div+div{border-left:1px solid var(--line)}
+.stats dd{margin:0;font:300 clamp(52px,6vw,84px)/1 var(--display);letter-spacing:-.02em;color:var(--teal)}
+.stats dt{font-size:15px;font-weight:500;color:var(--ink)}
+.stats dt span{display:block;margin-bottom:4px;font:500 11px/1.4 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.ac-head{margin-top:clamp(64px,7vw,96px)}
+.ac-head h3{margin:10px 0 8px;font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em}
+.ac-head p:last-child{font-size:15px;color:var(--muted)}
+.ip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,24px);margin-top:28px}
+.ip,.paper{display:flex;flex-direction:column;background:var(--mist);border:1px solid var(--line)}
+.ip-art{aspect-ratio:4/3;overflow:hidden;background:#e6eef6}
+.ip-art img,.paper-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.ip:hover .ip-art img,.paper:hover .paper-art img{transform:scale(1.04)}
+.ip-body,.paper-body{padding:24px clamp(20px,2.2vw,28px) 28px}
+.ip-meta{display:flex;align-items:center;gap:12px}
+.ip-meta .n{font:400 12px/1 var(--display);letter-spacing:.16em;color:var(--teal)}
+.badge{display:inline-block;padding:5px 11px;border:1px solid var(--teal);border-radius:999px;font-size:12px;font-weight:500;line-height:1.2;color:var(--teal)}
+.ip h4,.paper h4{margin:14px 0 6px;font-size:18px;font-weight:500;line-height:1.5;letter-spacing:-.02em}
+.ip .en,.paper .en{margin-bottom:14px;font-size:13px;line-height:1.6;color:var(--muted);font-style:italic}
+.ip-body p:not(.ip-meta):not(.en),.paper-body p:not(.ip-meta):not(.en){font-size:14.5px;line-height:1.8;color:var(--muted)}
+.ip-body p+p:not(.en),.paper-body p+p:not(.en){margin-top:8px}
+.paper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:28px}
+.paper-art{min-height:100%;overflow:hidden;background:#0b1c2c}
+.paper-art img{object-position:72% 50%}
+.paper-body{align-self:center;padding:clamp(26px,3vw,44px)}
+.paper h4{font-size:clamp(18px,1.6vw,21px)}
+@media (max-width:860px){.ip-grid,.paper{grid-template-columns:minmax(0,1fr)}.paper-art{aspect-ratio:16/9}}
+@media (max-width:560px){.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{border-left:0;border-top:1px solid var(--line)}}
+.priming-head{margin-top:clamp(64px,7vw,104px);padding-top:clamp(40px,4.5vw,64px);border-top:1px solid var(--rule)}
+.priming-head .title{margin-top:18px}
+.priming-head .intro{max-width:680px;margin-top:18px}
+.process-fig h3{margin:10px 0 18px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.proc-steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.proc-steps .step-n{font:400 12px/1.9 var(--display);letter-spacing:.16em;color:var(--teal)}
+.proc-steps strong{display:block;font-size:16px;font-weight:500}
+.proc-steps p{margin-top:2px;font-size:14px;color:var(--muted)}
+.fig-note{margin-top:16px;font-size:12.5px;color:#7f99a4}
+@media (max-width:860px){.process-fig{grid-template-columns:minmax(0,1fr)}}
+/* single light ground: sections separate with a hairline, not a color change */
+.section,.section.alt,.foundation{background:var(--paper)}
+.section+.section{background:linear-gradient(var(--line),var(--line)) top center / min(100% - var(--gutter)*2,var(--wrap)) 1px no-repeat var(--paper)}
+/* Celliance logo: transparent PNG placed straight on the light header / footer, no badge */
+.brand-badge{display:inline-flex;align-items:center;padding:0;background:none;line-height:0}
+.brand-badge img{width:auto;height:56px}
+@media (max-width:560px){.brand-badge img{height:44px}}
+
+/* light theme: rules above that were written for dark grounds (white text, black washes) */
+.skip{color:var(--ink)}
+.site-header{color:var(--ink)}
+.site-header::before{background:linear-gradient(180deg,rgba(246,249,252,.9),rgba(246,249,252,0))}
+.site-header.is-scrolled::before,.site-header:has(.gnb:hover)::before,.site-header:has(.gnb:focus-within)::before,html.nav-open .site-header::before{background:rgba(246,249,252,.95);box-shadow:0 1px 0 var(--line)}
+.gnb-top>li>a{color:rgba(22,49,79,.82)}
+.gnb-top>li:hover>a,.gnb-top>li:focus-within>a,.gnb-top>li.is-current>a{color:var(--ink)}
+.gnb-sub a{color:var(--muted)}
+.gnb-panel{background:rgba(246,249,252,.97)}
+.lang i{background:var(--rule)}
+.lang-btn{color:rgba(22,49,79,.45)}
+.lang-btn.is-active,.lang-btn:hover{color:var(--ink)}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{background:var(--ink)}
+.hdr-cta{border-color:var(--rule);color:var(--ink)}
+.hdr-cta:hover{color:#fff}
+.on-dark .label b{color:var(--ink)}
+.btn-light{color:var(--ink);border-color:var(--rule)}.btn-light:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-mint,.btn-solid{color:#fff}
+.btn-mint:hover,.btn-solid:hover{background:var(--logo-blue);border-color:var(--logo-blue);color:#fff}
+/* hero + page banners: the photos fade into the light ground from the left instead of into black */
+.hero,.page-hero{color:var(--ink)}
+.hero::before{background:linear-gradient(90deg,rgba(246,249,252,.94) 0%,rgba(246,249,252,.8) 28%,rgba(246,249,252,.2) 56%,rgba(246,249,252,0) 78%),linear-gradient(0deg,rgba(246,249,252,.95) 0%,rgba(246,249,252,.72) 15%,rgba(246,249,252,0) 32%)}
+.page-hero::before{background:linear-gradient(90deg,rgba(246,249,252,.93) 0%,rgba(246,249,252,.78) 30%,rgba(246,249,252,.15) 58%,rgba(246,249,252,0) 80%),linear-gradient(0deg,rgba(246,249,252,.7) 0%,rgba(246,249,252,0) 28%)}
+/* the photo itself stays at full strength on the right; only the text side is washed */
+.hero-desc,.page-sub{color:#3d536a}
+.hero-desc{color:var(--ink);font-weight:500;text-shadow:0 0 18px rgba(255,255,255,.85),0 0 4px rgba(255,255,255,.7)}
+.tlink{border-bottom-color:var(--rule)}
+.hero-foot{border-top-color:var(--line)}
+.motto{color:var(--muted)}.motto small{color:var(--soft-note)}
+.scene-nav button{color:var(--soft-note)}
+.scene-nav button::before{background:var(--rule)}
+.scene-nav button.is-active{color:var(--ink)}
+.crumb a:hover,.subnav a:hover{color:var(--ink)}
+.subnav{background:rgba(246,249,252,.72)}
+.subnav a.is-current{color:var(--ink);border-color:var(--teal);font-weight:500}
+.focus-grid h3,.found-grid h3,.sitemap h3{color:var(--ink)}
+.statement{color:var(--ink)}
+.disclaimer,.contact .note,.form-note,.fig-note{color:var(--soft-note)}
+.field input::placeholder,.field textarea::placeholder{color:#8a9bad}
+.tbd{background:rgba(31,95,174,.06)}
+.person .ph{background:repeating-linear-gradient(135deg,#e3ebf5 0 10px,#edf3f9 10px 20px);color:var(--soft-note)}
+.to-top{border-color:var(--rule);background:rgba(246,249,252,.92);color:var(--ink)}
+.to-top:hover{color:#fff}
+</style>
+</head>
+<body data-default-page="regeneration">
+<a class="skip" href="#main" data-i18n="skip">본문 바로가기</a>
+
+<header class="site-header" id="top">
+  <div class="wrap bar">
+    <a class="brand brand-badge" href="../" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="../assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
+    <nav class="gnb" id="gnb" aria-label="Primary">
+      <ul class="gnb-top">
+        <li><a href="#regeneration" data-nav="regeneration" data-i18n="navRegen">재생의료</a>
+          <ul class="gnb-sub">
+            <li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li>
+            <li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li>
+            <li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li>
+          </ul>
+        </li>
+        <li><a href="../precision-oncology/" data-nav="oncology" data-i18n="navOncology">정밀항암</a>
+          <ul class="gnb-sub">
+            <li><a href="../precision-oncology/" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="../precision-oncology/#onco-pdo">Onco-PDO</a></li>
+            <li><a href="../precision-oncology/#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li>
+            <li><a href="../precision-oncology/#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li>
+          </ul>
+        </li>
+        <li><a href="../cell-banking/" data-nav="cellbank" data-i18n="navCellbank">셀뱅킹</a>
+          <ul class="gnb-sub">
+            <li><a href="../cell-banking/" data-i18n="subOverview">사업 소개</a></li>
+            <li><a href="../cell-banking/#storage-targets" data-i18n="subTargets">보관 대상</a></li>
+            <li><a href="../cell-banking/#storage-quality" data-i18n="subQuality">보관·품질관리</a></li>
+            <li><a href="../cell-banking/#private-care" data-i18n="subPrivate">프라이빗 케어</a></li>
+            <li><a href="../cell-banking/#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li>
+          </ul>
+        </li>
+        <li><a href="../research/" data-nav="rnd" data-i18n="navRnd">연구개발</a>
+          <ul class="gnb-sub">
+            <li><a href="../research/#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li>
+            <li><a href="../research/#pipeline" data-i18n="subPipeline">파이프라인</a></li>
+            <li><a href="../research/#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li><li><a href="../research/#achievements" data-i18n="subAchievements">연구성과</a></li>
+          </ul>
+        </li>
+        <li><a href="../#news" data-nav="news" data-i18n="navNews">소식·문의</a>
+          <ul class="gnb-sub">
+            <li><a href="../#news" data-i18n="subNews">회사 소식</a></li>
+            <li><a href="../#resources" data-i18n="subResources">자료실</a></li>
+            <li><a href="../#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a></li>
+            <li><a href="../#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a></li>
+          </ul>
+        </li>
+      </ul>
+      <div class="gnb-panel" aria-hidden="true"></div>
+    </nav>
+    <a class="hdr-cta" href="../#inquiry" data-i18n="ctaInquiry">문의하기</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="lang-btn is-active" type="button" data-lang="ko" aria-pressed="true">KR</button><i></i>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="nav-toggle" type="button" aria-controls="gnb" aria-expanded="false" aria-label="메뉴 열기"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= REGENERATION ================= -->
+  <section class="page-hero ph-regeneration" data-page="regeneration" data-page-hero data-tabs aria-label="재생의료">
+    <div class="wrap">
+      <p class="eyebrow">REGENERATIVE MEDICINE</p>
+      <h1 class="page-title" data-i18n="navRegen">재생의료</h1>
+      <p class="page-sub" data-i18n="phRegen">세포의 가능성을 연구하고, 품질을 바탕으로 발전시킵니다.</p>
+      <p class="crumb"><a href="../">HOME</a><span aria-hidden="true">/</span>REGENERATION</p>
+    </div>
+    <nav class="subnav" aria-label="재생의료 하위 메뉴"><div class="wrap">
+      <a href="#regeneration" data-i18n="subOverview">사업 소개</a><a href="#stem-cell" data-i18n="subStem">줄기세포</a><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a><a href="#regen-partner" data-i18n="subHospital">의료기관 협력</a>
+    </div></nav>
+  </section>
+
+  <section class="section" id="regeneration" data-page="regeneration" aria-labelledby="rg-title">
+    <div class="wrap">
+      <div class="split-head" data-reveal>
+        <div>
+          <p class="label"><span>OVERVIEW</span></p>
+          <h2 class="title" id="rg-title">세포의 가능성을 연구하고,<br><span>품질을 바탕으로 발전시킵니다.</span></h2>
+        </div>
+        <p class="intro">줄기세포와 면역세포의 배양 및 기능 평가 기술을 고도화하고, 협력 의료기관과 함께 재생의료 분야의 연구 기반을 넓혀갑니다.</p>
+      </div>
+      <ol class="chain" data-reveal>
+        <li><a class="chain-link" href="#stem-cell"><div class="found-art chain-art" style="background-image:url(../assets/regen-stem.jpg)" role="img" aria-label="배양 접시 위에 퍼져 있는 중간엽줄기세포 일러스트"></div><span class="step-n">01</span><strong>줄기세포</strong><p>배양·특성 분석과 기능 개선 연구</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
+        <li><a class="chain-link" href="#nk-cell"><div class="found-art chain-art" style="background-image:url(../assets/regen-nk.jpg)" role="img" aria-label="NK 세포가 암세포에 세포독성 과립을 전달하는 일러스트"></div><span class="step-n">02</span><strong>NK 면역세포</strong><p>확장배양·기능평가와 차세대 NK 연구</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
+        <li><a class="chain-link" href="#ev-research"><div class="found-art chain-art" style="background-image:url(../assets/regen-ev.jpg)" role="img" aria-label="막 단백질과 RNA를 담은 엑소좀 단면 일러스트"></div><span class="step-n">03</span><strong>EV·엑소좀</strong><p>분리·정제, 특성 분석과 기능평가</p><span class="more">자세히 보기<span class="arr"></span></span></a></li>
+        <li><div class="found-art chain-art" style="background-image:url(../assets/regen-qc.jpg)" role="img" aria-label="연구원이 태블릿으로 유세포 분석 결과와 품질 체크리스트를 확인하는 모습"></div><span class="step-n">04</span><strong>품질관리</strong><p>세포 정체성·안전성 평가 기준 수립</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="stem-cell" data-page="regeneration" aria-labelledby="sc-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>01</b><span>STEM CELLS</span></p>
+        <h2 class="title sm" id="sc-title">줄기세포</h2>
+        <p class="intro" style="margin-top:18px;max-width:680px">스스로 증식하고 여러 세포로 분화할 수 있는 줄기세포의 특성을 연구해, 손상된 조직의 재생과 기능 회복으로 연결합니다.</p>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>01 · CHARACTERISTICS</small><h3>줄기세포의 특징</h3><p>중간엽줄기세포(MSC)는 골수, 지방, 제대 등 여러 조직에서 얻을 수 있는 세포로, 세 가지 특성 덕분에 재생의료 연구에 널리 쓰입니다.</p><ul class="points"><li><strong>자가복제</strong> — 스스로 증식해 세포 수를 늘립니다.</li><li><strong>다분화 능력</strong> — 여러 종류의 세포로 변화할 수 있습니다.</li><li><strong>면역조절</strong> — 염증을 조절하고 면역 균형에 관여하는 물질을 분비합니다.</li></ul></article>
+        <article data-reveal style="--d:.08s"><small>02 · DIFFERENTIATION</small><h3>분화 가능성</h3><p>배양 환경과 자극 조건에 따라 다양한 조직의 세포로 분화하는 능력을 연구합니다.</p><ul class="points"><li>뼈세포·연골세포 — 골·연골 재생</li><li>근육세포 — 근육 회복</li><li>피부세포 — 피부 재생</li><li>혈관세포 — 혈관 재생</li><li>신경세포 — 신경 재생</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>03 · REGENERATION</small><h3>조직 재생 및 기능 회복</h3><p>분화와 분비인자의 작용을 통해 손상된 조직이 재생되고 기능을 회복하는 과정을 연구합니다.</p><ul class="points"><li>조직별 세포의 배양 조건과 특성 분석</li><li>배양 환경과 프라이밍 조건에 따른 기능 개선 연구</li><li>면역조절·조직재생 관련 기능 비교</li></ul></article>
+      </div>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>줄기세포 채취·배양</strong><p>골수·지방·제대 등에서 세포를 분리하고 확장배양합니다.</p></li>
+        <li><span class="step-n">02</span><strong>분화 및 기능 활성화</strong><p>배양·프라이밍 조건을 조절해 분화능과 기능을 높입니다.</p></li>
+        <li><span class="step-n">03</span><strong>손상 조직 재생 및 기능 회복</strong><p>조직 재생과 기능 회복 효과를 평가합니다.</p></li>
+      </ol>
+      <div class="priming-head" data-reveal>
+        <p class="label"><span>HOW MSC WORKS</span></p>
+        <h3 class="title sm"><span class="t1">줄기세포는 어떻게</span><br><span>몸의 회복을 돕나요</span></h3>
+        <p class="intro">MSC는 손상 조직을 직접 새 조직으로 바꾸기보다, 회복을 돕는 신호를 보내는 역할로 이해할 수 있습니다.</p>
+      </div>
+      <div class="how-basic" data-reveal>
+        <figure class="how-art"><img src="../assets/msc-how-signal.jpg" width="1000" height="668" loading="lazy" alt="MSC가 성장인자, 엑소좀, 항염증 인자를 분비해 손상된 조직 주변에 회복 신호를 보내는 일러스트"></figure>
+        <div class="how-text">
+          <p class="kicker">MSC의 기본 작용</p>
+          <h4>직접 대체보다 회복 환경 조성</h4>
+          <div class="how-compare">
+            <div><small>오해하기 쉬운 설명</small><p>‘세포를 넣으면 새 조직이 만들어진다’처럼 단순하게 이해하기 쉽습니다.</p></div>
+            <div class="is-right"><small>현재 더 잘 알려진 설명</small><p>MSC가 성장인자, 엑소좀, 항염증 인자 등을 분비해 몸이 스스로 회복하기 쉬운 환경을 조성합니다.</p></div>
+          </div>
+          <ol class="how-flow"><li>MSC</li><li>생리활성 물질 분비</li><li>염증·면역·혈류 환경 조절</li><li>회복이 쉬운 조건 형성</li></ol>
+          <p class="how-key">핵심: 직접 대체보다 ‘회복 신호 조절’</p>
+        </div>
+      </div>
+      <h4 class="how-sub" data-reveal>MSC의 다섯 가지 핵심 기능</h4>
+      <ol class="chain c5" data-reveal>
+        <li><span class="step-n">01</span><strong>염증 조절</strong><p>붓고 아픈 반응을 가라앉히는 방향</p></li>
+        <li><span class="step-n">02</span><strong>조직 회복 촉진</strong><p>손상된 부위가 회복하기 쉬운 환경</p></li>
+        <li><span class="step-n">03</span><strong>혈관 생성 지원</strong><p>혈류와 산소 공급이 좋아질 수 있는 조건</p></li>
+        <li><span class="step-n">04</span><strong>면역 균형 회복</strong><p>과한 면역 반응은 낮추고 필요한 방어는 유지</p></li>
+        <li><span class="step-n">05</span><strong>신호 전달 개선</strong><p>세포들이 회복 방향으로 대화하도록 도움</p></li>
+      </ol>
+      <h4 class="how-sub" data-reveal>전체 회복 경로</h4>
+      <figure class="wide-fig" data-reveal>
+        <img src="../assets/msc-how-path.jpg" width="1800" height="612" loading="lazy" alt="전체 회복 경로: 줄기세포 투여, 회복 신호 분비(성장인자·엑소좀·항염증 인자), 몸에서 일어나는 변화(염증 감소·면역 균형 회복·혈관 생성 지원·조직 재생 촉진·세포 간 신호 개선), 손상 조직 회복, 환자가 체감하는 변화, 삶의 질 향상.">
+        <figcaption class="fig-note">줄기세포가 몸을 직접 바꾸기보다, 회복 신호를 통해 몸이 좋아질 조건을 만드는 흐름입니다.</figcaption>
+      </figure>
+      <h4 class="how-sub" data-reveal>분야별로 보는 회복 경로</h4>
+      <div class="care-grid">
+        <article class="care" data-reveal>
+          <div class="care-art"><img src="../assets/msc-care-vitality.jpg" width="1000" height="732" loading="lazy" alt="염증과 산화스트레스가 줄고 미토콘드리아 에너지 생산이 회복되며 활력이 높아지는 과정 일러스트"></div>
+          <div class="care-body"><small>REJUVENATION</small><h5>활력 회복 및 항노화</h5><p class="lead">만성염증을 낮추고 에너지 생산이 회복되면 피로가 줄고 컨디션 개선을 기대할 수 있습니다.</p>
+            <dl><div><dt>이런 분들에게</dt><dd>쉽게 피곤함 · 회복이 느림 · 잠을 자도 개운하지 않음</dd></div><div><dt>MSC의 작용</dt><dd>항염증 신호와 엑소좀을 통해 조직이 회복하기 쉬운 환경을 조성할 수 있습니다.</dd></div><div><dt>변화의 흐름</dt><dd>염증 감소 → 에너지 생산 증가 → 회복 속도 증가 → 피로 감소 → 활력 증가</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal style="--d:.06s">
+          <div class="care-art"><img src="../assets/msc-care-joint.jpg" width="1000" height="506" loading="lazy" alt="무릎 관절에서 염증성 사이토카인이 줄고 연골세포 회복과 통증 완화 환경이 만들어지는 일러스트"></div>
+          <div class="care-body"><small>JOINT REGENERATION</small><h5>관절 및 통증</h5><p class="lead">관절 내 염증을 낮추고, 연골세포가 회복하기 쉬운 환경을 조성하는 과정입니다.</p>
+            <dl><div><dt>이런 분들에게</dt><dd>무릎이 아프거나, 허리·관절 움직임이 불편하거나, 연골이 닳았다는 이야기를 들은 경우</dd></div><div><dt>MSC의 작용</dt><dd>관절을 새것처럼 바꾼다고 단정하기보다, 항염증 인자·엑소좀으로 염증을 줄이고 연골세포가 회복하기 쉬운 환경을 만듭니다.</dd></div><div><dt>기대효과</dt><dd>손상 진행 완화, 통증 감소와 움직임 개선, 운동 범위 증가 가능성</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal>
+          <div class="care-art"><img src="../assets/msc-care-immune.jpg" width="1000" height="746" loading="lazy" alt="MSC가 항염증 신호로 과도한 면역반응과 균형 잡힌 면역반응 사이를 조절하는 저울 일러스트"></div>
+          <div class="care-body"><small>IMMUNE BALANCE</small><h5>면역 균형 회복</h5><p class="lead">과한 반응은 낮추고, 필요한 방어는 유지하도록 돕는 회복 환경입니다.</p>
+            <dl><div><dt>증상</dt><dd>자가면역, 만성염증, 반복되는 염증으로 몸이 예민하게 반응할 수 있습니다.</dd></div><div><dt>MSC의 작용</dt><dd>면역세포 사이의 신호를 조절해 과도한 면역반응을 낮추는 방향을 돕습니다.</dd></div><div><dt>기대효과</dt><dd>면역 균형 회복 → 염증 감소 → 통증 감소, 염증 환경 완화 가능성</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal style="--d:.06s">
+          <div class="care-art"><img src="../assets/msc-care-heart.jpg" width="1000" height="906" loading="lazy" alt="MSC가 VEGF 등 신호로 미세혈관 형성과 산소 공급을 돕는 심장·혈관 일러스트"></div>
+          <div class="care-body"><small>CIRCULATION &amp; HEART</small><h5>혈관 및 심장 건강</h5><p class="lead">혈액순환이 좋아지면 산소 공급과 조직 회복 환경이 함께 개선될 수 있습니다.</p>
+            <dl><div><dt>증상</dt><dd>손발이 차고, 운동 시 쉽게 피로하며, 회복이 더디게 느껴질 수 있습니다.</dd></div><div><dt>MSC의 작용</dt><dd>VEGF 등 회복 신호를 통해 새로운 미세혈관 형성과 혈관 기능 회복을 도울 수 있습니다.</dd></div><div><dt>기대효과</dt><dd>냉감 완화 가능성, 운동 후 피로 감소 가능성, 조직 회복 촉진</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal>
+          <div class="care-art"><img src="../assets/msc-care-nerve.jpg" width="1000" height="898" loading="lazy" alt="MSC가 신경 성장인자와 항염증 인자를 분비해 손상된 신경 주변의 회복 환경을 만드는 일러스트"></div>
+          <div class="care-body"><small>NEUROREGENERATION</small><h5>신경 회복</h5><p class="lead">손상된 신경이 스스로 회복하기 좋은 주변 환경을 만드는 과정입니다.</p>
+            <dl><div><dt>증상</dt><dd>저림, 감각 둔화, 회복 지연, 기능 저하를 느낄 수 있습니다.</dd></div><div><dt>MSC의 작용</dt><dd>신경 성장인자와 항염증 인자를 분비해 손상 부위 주변의 환경을 조절할 수 있습니다.</dd></div><div><dt>기대효과</dt><dd>염증 부담 감소 → 신경 주변 보호 → 재생 신호 활성화, 기능 회복 가능성</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal style="--d:.06s">
+          <div class="care-art"><img src="../assets/msc-care-skin.jpg" width="1000" height="718" loading="lazy" alt="피부 단면에서 콜라겐, 섬유아세포, 미세혈관이 표시된 일러스트"></div>
+          <div class="care-body"><small>SKIN REJUVENATION</small><h5>피부 및 미용</h5><p class="lead">피부가 스스로 회복하기 좋은 환경을 만드는 과정입니다.</p>
+            <dl><div><dt>증상</dt><dd>탄력 저하 · 칙칙한 톤 · 회복이 느린 피부</dd></div><div><dt>MSC의 작용</dt><dd>콜라겐 생성 촉진, 섬유아세포 활성화, 혈관 생성 지원</dd></div><div><dt>기대효과</dt><dd>탄력 증가, 주름 개선 가능성, 피부 톤 개선, 상처 회복 촉진 가능성</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal>
+          <div class="care-art"><img src="../assets/msc-care-men.jpg" width="1000" height="805" loading="lazy" alt="MSC가 VEGF, HGF, IGF-1을 분비해 혈관 내피 회복과 미세혈관 형성, 산소 공급을 돕는 혈관 단면 일러스트"></div>
+          <div class="care-body"><small>MEN'S HEALTH</small><h5>남성 건강</h5><p class="lead">혈류와 조직 회복 환경을 개선해 기능 회복 가능성을 설명합니다.</p>
+            <dl><div><dt>증상</dt><dd>혈액순환이 예전 같지 않거나, 남성 기능 저하를 느낄 수 있습니다.</dd></div><div><dt>MSC의 작용</dt><dd>VEGF, HGF, IGF-1 등 성장인자를 통해 혈관 내피세포 회복과 미세혈관 형성을 도울 수 있습니다.</dd></div><div><dt>기대효과</dt><dd>혈류 증가 → 산소 공급 증가 → 조직 회복 환경 개선, 기능 개선 가능성</dd></div></dl></div>
+        </article>
+        <article class="care" data-reveal style="--d:.06s">
+          <div class="care-art"><img src="../assets/msc-care-women.jpg" width="1000" height="803" loading="lazy" alt="여성 골반 부위의 혈류 개선, 염증 완화, 콜라겐 생성을 표시한 일러스트"></div>
+          <div class="care-body"><small>WOMEN'S HEALTH</small><h5>여성 건강</h5><p class="lead">혈류와 회복 환경이 좋아지면 조직 기능이 회복될 수 있는 조건이 만들어집니다.</p>
+            <dl><div><dt>증상</dt><dd>갱년기 변화, 피부 탄력 저하, 회복력 감소를 느낄 수 있습니다.</dd></div><div><dt>MSC의 작용</dt><dd>혈류 개선, 염증 완화, 조직 회복 신호 전달을 도울 수 있습니다.</dd></div><div><dt>기대효과</dt><dd>갱년기 증상 완화 가능성, 피부 탄력 개선, 조직 회복. 난소 기능 개선은 연구가 진행 중입니다.</dd></div></dl></div>
+        </article>
+      </div>
+      <h4 class="how-sub" data-reveal>질환명이 아니라 삶의 질 변화로</h4>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>몸 안의 변화</strong><p>염증 감소 · 혈류 개선 · 면역 균형 · 회복 신호</p></li>
+        <li><span class="step-n">02</span><strong>체감 변화</strong><p>통증 감소 · 피로 감소 · 움직임 개선 · 피부 회복</p></li>
+        <li><span class="step-n">03</span><strong>삶의 질 향상</strong><p>일상 활동 · 수면과 컨디션 · 회복 속도</p></li>
+      </ol>
+      <p class="fig-note" data-reveal>※ 기대효과는 개인 상태, 질환, 치료 프로토콜, 연구 근거 수준에 따라 달라질 수 있으며, 일부 영역은 연구가 진행 중입니다.</p>
+      <div class="priming-head" data-reveal>
+        <p class="label"><span>OUR TECHNOLOGY · MSC PRIMING</span></p>
+        <h3 class="title sm"><span class="t1" data-i18n="primingT1">MSC Priming 기술 기반의</span><br><span data-i18n="primingT2">질환 맞춤형 줄기세포</span></h3>
+        <p class="intro" data-i18n="primingIntro">배양 환경과 생물학적 신호(프라이밍)를 정밀하게 조절해, 환자의 질환 특성에 맞게 기능을 강화한 MSC(Primed MSC)를 개발합니다.</p>
+      </div>
+      <figure class="wide-fig" data-reveal>
+        <img src="../assets/msc-priming.jpg" data-src-en="assets/msc-priming-en.jpg" data-alt-en="MSC priming technology overview. 01 Mesenchymal stem cells (MSC): self-renewal, immunomodulation, secretion of bioactive factors. 02 MSC priming technology: immune, regenerative, metabolic and functional-maintenance priming to optimize culture conditions and enhance function. 03 Disease-specific primed MSCs: Immune MSC, Regen MSC, Balance MSC, Longevity MSC. Flow: MSC culture and expansion, functional priming, disease-specific function validation (R&amp;D)." width="1774" height="727" loading="lazy" alt="MSC Priming 기술 개념도. 01 중간엽줄기세포(MSC): 자가복제, 면역조절, 분비 기능(성장인자·사이토카인). 02 MSC Priming 기술: 면역조절·재생 회복·대사 균형·세포기능 유지 신호로 배양 환경을 최적화하고 분비인자 프로파일과 면역·재생 기능을 조절. 03 질환 맞춤형 Primed MSC: Immune MSC(면역조절 특화), Regen MSC(조직재생 특화), Balance MSC(대사·항상성 특화), Longevity MSC(세포 기능 유지 특화). MSC 배양·증식, 기능 맞춤형 Priming, 질환별 기능 검증(연구개발)으로 이어지는 흐름.">
+      </figure>
+      <h4 class="how-sub" data-reveal>Activation · Priming · Exosome 강화</h4>
+      <p class="intro how-sub-intro" data-reveal>같은 줄기세포라도 어떤 상태로 준비되고 활성화되었는지가 회복 환경의 질을 좌우할 수 있습니다. 셀라이언스는 회복 신호의 질과 방향성을 더 정교하게 설계합니다.</p>
+      <div class="trio">
+        <article data-reveal><small>ACTIVATION</small><h3>세포 상태를 준비합니다</h3><p>항산화 관점에서 세포의 상태를 준비합니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>PRIMING</small><h3>반응성을 조율합니다</h3><p>필요한 회복 방향으로 세포의 반응성을 조율합니다.</p></article>
+        <article data-reveal style="--d:.16s"><small>EXOSOME 강화</small><h3>전달 신호를 높입니다</h3><p>세포 간 전달 신호의 밀도와 방향성을 높입니다.</p></article>
+      </div>
+      <p class="how-quote" data-reveal>단순 투여가 아니라, <b>염증 · 산화스트레스 · 면역 균형 · 혈관 생성 · 재생 신호</b>를 함께 고려하는 회복 설계입니다.</p>
+      <div class="notice" data-reveal>
+        <strong>품질 관리 기준</strong>
+        <ul class="points"><li>세포 수와 생존율</li><li>표면 표지자 (CD73·CD90·CD105 양성, CD34·CD45 음성)</li><li>무균·마이코플라스마·내독소 시험</li><li>분화능</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="nk-cell" data-page="regeneration" aria-labelledby="nk-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>02</b><span>NK CELLS</span></p>
+        <h2 class="title sm" id="nk-title">NK 면역세포</h2>
+        <p class="intro" style="margin-top:18px;max-width:640px">CIML NK 기반 정밀 면역항암 연구 — 기억유사 NK 세포와 환자 유래 암 오가노이드를 연결합니다.</p>
+      </div>
+      <figure class="wide-fig" data-reveal>
+        <img src="../assets/nk-ciml-overview.jpg" width="1663" height="763" loading="lazy" alt="CIML NK 기반 정밀 면역항암 개념도: 01 NK 세포의 작용(암세포 직접 공격, 항체 의존성 세포독성), 02 기억유사 NK 세포(CIML NK, 재자극 시 강화된 면역반응), 03 환자 맞춤형 연구(환자 유래 암 오가노이드, 환자·면역세포 AI 매칭). 고순도 NK 세포 제조 연구, CIML NK 기능 평가, 환자별 면역치료 후보 탐색으로 이어지는 연구 흐름.">
+      </figure>
+      <div class="trio">
+        <article data-reveal><small>01 · HOW NK CELLS WORK</small><h3>NK 세포의 작용</h3><p>NK(자연살해) 세포는 선천면역을 담당하는 림프구로, 미리 감작되지 않아도 암세포를 인식해 제거합니다.</p><ul class="points"><li><strong>암세포 직접 공격</strong> — 퍼포린·그랜자임 등 세포독성 과립을 방출해 표적 세포를 제거합니다.</li><li><strong>항체 의존성 세포독성(ADCC)</strong> — 암세포에 결합한 항체를 CD16 수용체로 인식해 공격합니다.</li></ul></article>
+        <article data-reveal style="--d:.08s"><small>02 · MEMORY-LIKE NK</small><h3>기억유사 NK 세포 (CIML NK)</h3><p>Cytokine-Induced Memory-Like NK Cells. IL-12·IL-15·IL-18 등 사이토카인으로 사전 자극한 NK 세포는, 재자극을 받았을 때 더 강화된 면역반응을 보입니다.</p><ul class="points"><li>재자극 시 강화된 면역반응</li><li>항종양 활성과 기능 지속성 연구</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>03 · PERSONALIZED RESEARCH</small><h3>환자 맞춤형 연구</h3><p>환자마다 다른 암의 특성을 반영해, 어떤 면역세포가 잘 반응하는지 탐색합니다.</p><ul class="points"><li><strong>환자 유래 암 오가노이드</strong> — NK 세포와 공동배양해 종양 살상 효과를 평가합니다.</li><li><strong>환자·면역세포 AI 매칭 연구</strong> — 평가 데이터를 바탕으로 환자와 면역세포의 조합을 분석합니다.</li></ul></article>
+      </div>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>고순도 NK 세포 제조 연구</strong><p>혈액에서 분리한 NK 세포의 확장배양과 순도 관리</p></li>
+        <li><span class="step-n">02</span><strong>CIML NK 기능 평가</strong><p>세포독성, 사이토카인 분비, 활성 수용체 분석</p></li>
+        <li><span class="step-n">03</span><strong>환자별 면역치료 후보 탐색</strong><p>오가노이드 공동배양과 데이터 기반 매칭</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="ev-research" data-page="regeneration" aria-labelledby="ev-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>03</b><span>EXTRACELLULAR VESICLES</span></p>
+        <h2 class="title sm" id="ev-title">EV·엑소좀 연구</h2>
+        <p class="intro" style="margin-top:18px;max-width:680px">MSC-엑소좀 Priming Series — 배양 조건(프라이밍)을 달리한 MSC-엑소좀의 분비인자 20종을 분석해, 조건별 기능적 특성을 데이터로 해석합니다.</p>
+      </div>
+      <div class="trio">
+        <article data-reveal><small>01 · WHAT IT IS</small><h3>어떤 물질인가</h3><p>세포외소포체(EV)는 세포가 분비하는 막으로 싸인 작은 입자입니다. 엑소좀을 포함하며, 성장인자·사이토카인·RNA 등을 다른 세포로 전달합니다. 중간엽줄기세포(MSC)가 분비하는 엑소좀은 조직 회복과 면역 조절 연구에 활용됩니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>02 · PRIMING SERIES</small><h3>무엇을 연구하는가</h3><p>MSC를 서로 다른 자극으로 프라이밍하면, 분비되는 엑소좀의 인자 구성이 뚜렷하게 달라집니다.</p><ul class="points"><li><strong>4가지 프라이밍 조건</strong> — TNF, IFN-γ, Metformin, NMN(200 μM)</li><li><strong>성장인자 11종</strong> — TGF-β1, EGF, EPO, G-CSF, GM-CSF, HGF, M-CSF, SCF, FGF-basic, VEGF 등</li><li><strong>사이토카인·면역조절 인자</strong> — IFN-γ, IL-2, IL-4, IL-6, IL-10, IL-17A, TNF</li></ul></article>
+        <article data-reveal style="--d:.16s"><small>03 · EV PRODUCTS</small><h3>EV 제품</h3><p>프라이밍 조건별 분비인자 프로파일을 바탕으로 4가지 기능별 MSC-엑소좀 제품 콘셉트를 설계했습니다.</p><ul class="points"><li><strong>Regen™</strong> — 조직 재생·회복 (G-CSF 31배, FGF-basic 6.8배 증가)</li><li><strong>Pain™</strong> — 통증 완화·신경 보호 (항염증성 IL-10 생성)</li><li><strong>Balance™</strong> — 대사 균형·항상성 유지 (염증 신호 IL-6 감소)</li><li><strong>Longevity™</strong> — 항노화·세포 기능 유지 (G-CSF 3.8배, FGF-basic 3.5배 증가)</li></ul></article>
+      </div>
+      <figure class="wide-fig" data-reveal>
+        <a href="../assets/ev-priming-data.jpg" target="_blank" rel="noopener"><img src="../assets/ev-priming-data.jpg" width="1412" height="254" loading="lazy" alt="프라이밍 조건별 MSC-엑소좀 분비인자 분석 데이터. ① 주요 성장인자 11종의 Control 대비 배수 히트맵: Regen(TNF) G-CSF 31.0배, FGF-basic 6.8배; Pain(IFN-γ) G-CSF 0.047배, FGF-basic 0.14배, M-CSF 1.8배; Balance(Metformin) TGF-β1 0.13배; Longevity(NMN 200 μM) G-CSF 3.8배, FGF-basic 3.5배, M-CSF 1.6배, SCF 0.072배. ② 사이토카인 및 면역조절 인자 측정값: Control IL-6 3,638.59, Regen IL-6 25,118.02(6.90배)·IL-4 64.64 검출, Pain IL-6 4,111.30(1.13배)·IL-10 12.52 검출, Balance IL-6 2,623.69(0.72배)·IL-4 36.31 검출, Longevity IL-6 미검출. IFN-γ, IL-2, IL-17A, TNF는 모든 조건에서 변화 없음."></a>
+        <figcaption class="fig-note">분비인자 분석 데이터 — ① 성장인자 11종(Control 대비 배수), ② 사이토카인·면역조절 인자 7종(측정값 및 Control 대비 변화). 이미지를 누르면 크게 볼 수 있습니다.</figcaption>
+      </figure>
+      <figure class="wide-fig" data-reveal>
+        <img src="../assets/ev-priming-products.jpg" width="1415" height="372" loading="lazy" alt="프라이밍 조건별 MSC-엑소좀 제품 콘셉트 4종. Regen: 조직 재생·회복(G-CSF 31.0배, FGF-basic 6.8배, EPO 1.2배, IL-6 6.90배 증가, IL-4 검출), 데이터 기반 신뢰도 높음. Pain: 통증 완화·신경 보호(GM-CSF 0.28배, G-CSF 0.047배, FGF-basic 0.14배 감소, IL-10 검출), 신뢰도 중간~높음. Balance: 대사 균형·항상성 유지(TGF-β1 0.13배, IL-6 0.72배 감소, IL-4 검출), 신뢰도 중간. Longevity: 항노화·세포 기능 유지(G-CSF 3.8배, FGF-basic 3.5배, M-CSF 1.6배 증가, SCF 0.072배 감소), 신뢰도 중간.">
+      </figure>
+      <ol class="chain c3" data-reveal>
+        <li><span class="step-n">01</span><strong>기능 검증</strong><p>세포증식·이동, 염증·통증 모델(IL-6, COX-2), 대사 기능(AMPK, ATP), 노화 지표(p16/p21, SA-β-gal)</p></li>
+        <li><span class="step-n">02</span><strong>EV 특성 정규화</strong><p>입자 수(NTA), EV 마커(CD63·CD81), 가용성 단백질 혼재 여부 확인</p></li>
+        <li><span class="step-n">03</span><strong>효능 평가</strong><p>in vitro 효능 → in vivo 모델 → 임상 검증 단계로 확장</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="regen-partner" data-page="regeneration" aria-labelledby="rp-title">
+    <div class="wrap">
+      <div data-reveal>
+        <p class="label"><b>04</b><span>HOSPITAL COLLABORATION</span></p>
+        <h2 class="title sm" id="rp-title">의료기관 협력</h2>
+      </div>
+      <div class="split2">
+        <article data-reveal><small>셀라이언스</small><h3>회사의 역할</h3><p>세포 연구, 제조, 품질평가를 맡습니다.</p></article>
+        <article data-reveal style="--d:.08s"><small>PARTNER HOSPITALS</small><h3>의료기관의 역할</h3><p>진료와 임상연구를 맡으며, 관련 법령과 심의 절차에 따라 진행합니다.</p></article>
+      </div>
+      <div class="cta-row" data-reveal><a class="btn btn-solid" href="../#inquiry" data-inquiry="hospital"><span>의료기관 협력 문의</span><span class="arr"></span></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="brand-badge" href="../" aria-label="셀라이언스 홈" data-i18n-aria="brandHome"><img src="../assets/celliance-logo.png" alt="Celliance" width="202" height="111"></a>
+        <p data-i18n="footerTagline">재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼</p>
+        <p class="loc" data-i18n="footerLocation">대한민국</p>
+      </div>
+      <nav class="sitemap" aria-label="Sitemap">
+        <div><h3 data-i18n="navRegen">재생의료</h3><ul><li><a href="#regeneration" data-i18n="subOverview">사업 소개</a></li><li><a href="#stem-cell" data-i18n="subStem">줄기세포</a></li><li><a href="#nk-cell" data-i18n="subNk">NK 면역세포</a></li><li><a href="#ev-research" data-i18n="subEv">EV·엑소좀 연구</a></li></ul></div>
+        <div><h3 data-i18n="navOncology">정밀항암</h3><ul><li><a href="../precision-oncology/" data-i18n="subOverview">사업 소개</a></li><li><a href="../precision-oncology/#onco-pdo">Onco-PDO</a></li><li><a href="../precision-oncology/#io-response" data-i18n="subIoResponse">면역항암 반응평가</a></li><li><a href="../precision-oncology/#io-research" data-i18n="subIoResearch">맞춤형 면역치료 연구</a></li></ul></div>
+        <div><h3 data-i18n="navCellbank">셀뱅킹</h3><ul><li><a href="../cell-banking/" data-i18n="subOverview">사업 소개</a></li><li><a href="../cell-banking/#storage-targets" data-i18n="subTargets">보관 대상</a></li><li><a href="../cell-banking/#storage-quality" data-i18n="subQuality">보관·품질관리</a></li><li><a href="../cell-banking/#private-care" data-i18n="subPrivate">프라이빗 케어</a></li><li><a href="../cell-banking/#cellbank-faq" data-i18n="subFaq">자주 묻는 질문</a></li></ul></div>
+        <div><h3 data-i18n="navRnd">연구개발</h3><ul><li><a href="../research/#platforms" data-i18n="subPlatforms">핵심 플랫폼</a></li><li><a href="../research/#pipeline" data-i18n="subPipeline">파이프라인</a></li><li><a href="../research/#organoid-service" data-i18n="subOrganoidSvc">오가노이드 연구서비스</a></li><li><a href="../research/#achievements" data-i18n="subAchievements">연구성과</a></li></ul></div>
+        <div><h3 data-i18n="navNews">소식·문의</h3><ul><li><a href="../#news" data-i18n="subNews">회사 소식</a></li><li><a href="../#resources" data-i18n="subResources">자료실</a></li><li><a href="../#inquiry" data-inquiry="research" data-i18n="subInquiryBiz">사업·연구 문의</a></li><li><a href="../#inquiry" data-inquiry="cellbank" data-i18n="subInquirySvc">서비스 문의</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="f-legal"><span data-i18n="footerDisclaimer">소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.</span> <span data-i18n="footerTrademarks">제품·플랫폼 명칭의 상표권은 각 권리자에게 있습니다.</span></p>
+    <div class="f-bottom">
+      <small>© <span id="year">2026</span> <span data-i18n="brand">셀라이언스</span>. All rights reserved.</small>
+      <a href="#top" data-to-top>BACK TO TOP ↑</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" type="button" aria-label="맨 위로" data-i18n-aria="toTop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+
+<script src="../shared/site.js"></script>
+</body>
+</html>

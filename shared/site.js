@@ -9,8 +9,8 @@
   var I18N = {
     ko: {
       brand: '셀라이언스', brandHome: '셀라이언스 홈',
-      docTitle: '셀라이언스 | 재생의료 · 정밀항암 · 셀뱅킹',
-      metaDesc: '세포와 오가노이드 기술을 바탕으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업.',
+      docTitle: '셀라이언스(Celliance) | 재생의료 · 정밀항암 · 셀뱅킹 바이오 기업',
+      metaDesc: '셀라이언스(Celliance)는 세포와 오가노이드 기술을 바탕으로 재생의료, 정밀항암, 셀뱅킹 사업을 추진하는 바이오 기업입니다.',
       skip: '본문 바로가기',
       navCompany: '회사소개', navOncology: '정밀항암', navRegen: '재생의료', navCellbank: '셀뱅킹', navRnd: '연구개발', navNews: '소식·문의',
       ctaInquiry: '문의하기',
@@ -31,7 +31,7 @@
       copySuccess: '문의 내용이 복사되었습니다. 이메일 프로그램에 붙여넣어 사용해 주세요.',
       copyFailure: '자동 복사를 사용할 수 없습니다. 아래 내용을 직접 복사해 주세요.',
       copyFormat: '셀라이언스 문의', formKind: '문의 유형',
-      footerTagline: '재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 플랫폼',
+      footerTagline: '셀라이언스(Celliance) — 재생의료, 정밀항암, 셀뱅킹을 연결하는 세포 기반 바이오 기업',
       footerLocation: '대한민국',
       primingT1: 'MSC Priming 기술 기반의', primingT2: '질환 맞춤형 줄기세포', primingIntro: '배양 환경과 생물학적 신호(프라이밍)를 정밀하게 조절해, 환자의 질환 특성에 맞게 기능을 강화한 MSC(Primed MSC)를 개발합니다.',
       footerDisclaimer: '소개된 서비스와 연구는 개발·검토 단계이며, 임상적 유효성, 규제 승인 또는 서비스 제공 여부를 보장하지 않습니다.',
@@ -62,7 +62,7 @@
       copySuccess: 'Inquiry draft copied. Please paste it into your email client.',
       copyFailure: 'Automatic copy is unavailable. Please copy the text below manually.',
       copyFormat: 'Celliance inquiry', formKind: 'Inquiry type',
-      footerTagline: 'A cell-based bio platform connecting regenerative medicine, precision oncology and cell banking',
+      footerTagline: 'Celliance (셀라이언스) — a cell-based bio company connecting regenerative medicine, precision oncology and cell banking',
       footerLocation: 'Republic of Korea',
       primingT1: 'MSC priming technology for', primingT2: 'disease-specific stem cells', primingIntro: 'We develop functionally enhanced MSCs (Primed MSCs) by precisely controlling culture conditions and biological cues (priming) to match disease-specific needs.',
       footerDisclaimer: 'Services and research described here are in development or under review; clinical validity, regulatory approval and service availability are not asserted.',
@@ -102,8 +102,8 @@
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
     });
-    if (userAction) {
-      var m = $('meta[name="description"]'); if (m) m.setAttribute('content', d.metaDesc);
+    if (userAction && !document.body.hasAttribute('data-default-page')) { /* business pages keep their own description */
+      var m =$('meta[name="description"]'); if (m) m.setAttribute('content', d.metaDesc);
     }
     var status = $('#form-status'); if (status) status.textContent = '';
     var manualBox = $('#inquiry-manual'); if (manualBox) manualBox.style.display = 'none';
@@ -187,15 +187,19 @@
     }
 
     /* page view: each main menu shows only its own sections. The hash picks the page:
-       an id resolves to the [data-page] block that contains it, and empty / #top is home. */
+       an id resolves to the [data-page] block that contains it, and empty / #top is this file's own page
+       (home in index.html; a business page such as /precision-oncology/ names it on <body data-default-page>). */
     var pageEls = $$('[data-page]'), current = null;
+    var DEFAULT_PAGE = document.body.getAttribute('data-default-page') || 'home';
+    var OWN_TITLE = DEFAULT_PAGE !== 'home' ? document.title : ''; /* a business page keeps its own Korean title */
     var CAPS = { company: 'navCompany', oncology: 'navOncology', regeneration: 'navRegen', cellbank: 'navCellbank', rnd: 'navRnd', news: 'navNews' };
     function pageOf(id) {
-      if (!id || id === 'top') return 'home';
+      if (!id || id === 'top') return DEFAULT_PAGE;
       var el = document.getElementById(id), box = el && el.closest('[data-page]');
       return box ? box.getAttribute('data-page') : null;
     }
     function setTitle() {
+      if (OWN_TITLE && lang === 'ko') { document.title = OWN_TITLE; return; }
       document.title = current === 'home' || !CAPS[current] ? t('docTitle') : t(CAPS[current]) + ' | ' + t('brand');
     }
     function route(titleOnly) {
@@ -207,7 +211,7 @@
         current = page;
         pageEls.forEach(function (el) { el.classList.toggle('is-page', el.getAttribute('data-page') === page); });
         $$('.gnb-top > li').forEach(function (li) {
-          var a = li.querySelector('a'), on = pageOf(a.getAttribute('href').slice(1)) === page;
+          var a = li.querySelector('a'), on = (a.getAttribute('data-nav') || pageOf(a.getAttribute('href').slice(1))) === page;
           li.classList.toggle('is-current', on);
           if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         });
